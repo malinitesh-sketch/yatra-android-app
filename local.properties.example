@@ -1,0 +1,4 @@
+# Copy this file to local.properties (never commit local.properties or secret keys)
+# sdk.dir=C\:\\Users\\<user>\\AppData\\Local\\Android\\Sdk
+SUPABASE_URL=
+SUPABASE_ANON_KEY=

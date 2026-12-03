@@ -19,7 +19,8 @@ data class SupabaseConfig(
         get() = url.isNotBlank() &&
             anonKey.isNotBlank() &&
             (url.startsWith("https://") || url.startsWith("http://localhost")) &&
-            !anonKey.contains("service_role", ignoreCase = true)
+            !anonKey.contains("service_role", ignoreCase = true) &&
+            !anonKey.startsWith("sb_secret_", ignoreCase = true)
 
     companion object {
         fun fromBuildConfig(): SupabaseConfig = SupabaseConfig(

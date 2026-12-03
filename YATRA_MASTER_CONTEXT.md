@@ -2,16 +2,16 @@
 
 ## LATEST HANDOVER
 
-- **Current phase:** PHASE 7 - LIVE BUS TRACKING & CONSENT-BASED PASSENGER LOCATION (IN PROGRESS)
-- **Last completed task:** Phase 6 interactive 3D seat view, followed by Phase 7 tracking UI/domain/navigation, consent rules, and location SQL/RLS source.
-- **Current task:** Connect persistent GPS/location updates and family-view approval controls; live services are not configured.
-- **Build status:** Phase 7 `testDebugUnitTest assembleDebug` SUCCESS on AGP 9.3.3 / Gradle 9.5; 58 JVM tests passed, zero failures/errors.
+- **Current phase:** PHASE 7 + SUPABASE CONNECTION WIRING (branch `phase-supabase-connect`)
+- **Last completed task:** Wired clean `SUPABASE_URL` / `SUPABASE_ANON_KEY` (with `SUPABASE_PUBLISHABLE_KEY` fallback) loading from gitignored `local.properties` into `BuildConfig`, hardened `SupabaseConfig` to reject `service_role` and `sb_secret_` keys, protected `.env*` files in `.gitignore`, added `local.properties.example` and `supabase/README.md`, merged the Phase 7 `location_sessions_update_owner` `bus_number` policy fix across `supabase/phase7_location.sql` and `supabase/schema.sql`, and verified 64 passing JVM unit tests + debug APK.
+- **Current task:** Apply Supabase SQL migrations (`supabase/schema.sql` or incremental `phase4`/`phase5`/`phase7` files) in the Supabase project SQL Editor and test live auth/RLS on a connected device/emulator.
+- **Build status:** SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug` on AGP 9.3.3 / Gradle 9.5 (`compileSdk = 36`); 64 JVM tests pass across 14 suites; debug APK built.
 - **Important blockers:**
-  - Supabase URL/key are not configured in `local.properties`; live backend SQL (`schema.sql`, `phase4_booking_payments.sql`, `phase5_seats.sql`, `phase7_location.sql`) and RLS have not been exercised against a live Supabase instance.
+  - Live Supabase schema/RLS migrations have not yet been executed against the connected Supabase project database; live auth, bookings, seats, and location RPCs remain unverified against the remote database.
   - No Android emulator or connected device is available for runtime UI/instrumentation verification.
   - DNS access to `dl.google.com` may be unavailable; cached dependencies or working repository access are required.
   - SDK tooling prints a non-blocking SDK XML v4 compatibility warning.
-- **Exact next action:** Configure device GPS and Supabase location delivery, apply the Phase 7 SQL in a non-production project, and verify RLS.
+- **Exact next action:** Apply `supabase/schema.sql` in the Supabase SQL Editor, verify auth/RLS end-to-end, and merge `phase-supabase-connect` into `main`.
 
 ## 1. Project Overview
 

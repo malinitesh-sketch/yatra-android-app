@@ -4,11 +4,11 @@ Project Status: IN PROGRESS
 
 Current Phase: PHASE 4 - FAMILY BOOKING & CASH-ONLY PAYMENTS (COMPLETE)
 
-Current Task: Sync main baseline to GitHub and begin Phase 5 (2D Bus Seat Planner)
+Current Task: Apply Phase 4 SQL to a non-production Supabase project and verify server-side policies/triggers
 
 Last Updated: 2026-12-03
 
-Current Build Status: SUCCESS - Phase 4 verified; `testDebugUnitTest assembleDebug` passed (42 unit tests, 0 failures) on AGP 9.3.3 / Gradle 9.5
+Current Build Status: SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug`; 43 tests passed, 0 failures/errors; debug APK generated.
 
 ## Phase Status
 
@@ -16,7 +16,7 @@ Current Build Status: SUCCESS - Phase 4 verified; `testDebugUnitTest assembleDeb
 - Phase 1 - Android project foundation: COMPLETE
 - Phase 2 - UI foundation: PARTIAL; runtime device/emulator verification remains
 - Phase 3 - Authentication and role management: COMPLETE (client implementation and build verified; live Supabase configuration remains a deployment prerequisite)
-- Phase 4 - Family booking and cash-only payments: COMPLETE (client UI, domain math, idempotent Supabase SQL/RLS, and unit tests verified; live Supabase verification pending deployment)
+- Phase 4 - Family booking and cash-only payments: COMPLETE (implementation, 43 unit tests and debug build verified; live Supabase validation pending)
 - Phase 5 and later: NOT STARTED
 
 ## Overall Progress
@@ -27,12 +27,12 @@ Current Build Status: SUCCESS - Phase 4 verified; `testDebugUnitTest assembleDeb
 - [x] Design system
 - [x] Authentication client flows (Supabase configuration required for network use)
 - [x] Role/membership routing foundation (backend enforcement not verified)
-- [x] Family booking and payment recording
+- [x] Family booking and cash-only payment recording
 - [ ] Admin dashboard
 - [ ] Tour management
 - [ ] Passenger management
 - [x] Family booking
-- [x] Payment management
+- [x] Payment management (manual/offline only)
 - [ ] Bus management
 - [ ] 2D seat layout
 - [ ] 3D bus interior
@@ -48,7 +48,8 @@ Current Build Status: SUCCESS - Phase 4 verified; `testDebugUnitTest assembleDeb
 - [ ] Supabase backend configuration, schema and RLS verification
 - [x] Client-side role-scoped permissions (not a security boundary)
 - [ ] Testing
-- [ ] APK generation
+- [x] Phase 4 debug APK generation
+- [ ] Release APK generation
 
 ## Completed Tasks
 
@@ -74,28 +75,31 @@ Current Build Status: SUCCESS - Phase 4 verified; `testDebugUnitTest assembleDeb
 - 2026-12-03 - `.\gradlew.bat --no-daemon --offline testDebugUnitTest assembleDebug` SUCCESS; 37 tests, 0 failures/errors.
 - 2026-12-03 - `.\gradlew.bat --no-daemon :app:packageDebug --rerun-tasks` SUCCESS; `aapt` and ZIP inspection confirmed package `com.yatra.app`, label YATRA and SDK 24/36/36.
 - 2026-12-03 - Phase 3 baseline reverified with `.\gradlew.bat testDebugUnitTest assembleDebug`; build succeeded with the current locked Gradle 9.5 / AGP 9.3.3 toolchain.
+- 2026-12-03 - Phase 4 implementation added BigDecimal booking math, manual/offline payment recording, tour-scoped family booking UI and idempotent Supabase schema/RLS source.
+- 2026-12-03 - Phase 4 verified with `.\gradlew.bat testDebugUnitTest assembleDebug`: SUCCESS, 43 JVM tests passed, zero failures/errors; APK at `app/build/outputs/apk/debug/app-debug.apk`.
 
 ## In Progress
 
 - Phase 2 remains PARTIAL until navigation/splash are exercised and layouts visually checked on Android hardware.
-- Phase 3 remains PARTIAL until auth/membership are verified against a configured Supabase project with RLS.
+- Phase 3 client implementation/build is COMPLETE; live auth/membership verification remains a backend deployment prerequisite.
+- Phase 4 implementation and build/test verification are COMPLETE; live Supabase migration/RLS verification remains pending.
 
 Remaining:
 - Run `connectedDebugAndroidTest` after an API 36 emulator or connected Android device is available.
 - Inspect the Splash, Welcome and Login layouts on compact and larger displays.
-- Validate Supabase signup, OTP verification/recovery, refresh, membership reads, invite handling and RLS using a non-production backend.
+- Apply the SQL to a non-production Supabase project and verify migration, payment rollups, audit immutability and RLS.
+- Validate Supabase signup, OTP verification/recovery, refresh, membership reads and invite handling using a non-production backend.
 
 ## Pending Tasks
 
 1. Finish Phase 2 runtime UI tests and screen-size checks.
-2. Finish Phase 3 backend configuration and end-to-end auth/role verification.
+2. Apply Phase 4 SQL and verify Supabase behavior; keep the verified build baseline unchanged.
 3. Implement organizer dashboard functionality and tour management.
-4. Implement passenger, family booking and payment flows.
+4. Implement passenger roster and additional management flows.
 5. Implement bus management and configurable seat layouts.
 6. Implement itinerary, location and route progress.
 7. Implement announcements, emergency notifications and role dashboards.
-8. Integrate Supabase, database schema and RLS.
-9. Complete product testing, release verification and APK generation.
+8. Complete product testing, release verification and APK generation.
 
 ## Bugs and Issues
 
@@ -161,6 +165,7 @@ Remaining:
 - 2026-12-03 - A formatted `+91` phone-number test exposed country-code normalization; fixed and reran successfully.
 - 2026-12-03 - Instrumentation test compilation initially used unavailable `assertExists`; changed to `assertIsDisplayed`, then compilation succeeded.
 - 2026-12-03 - `aapt dump badging app\build\outputs\apk\debug\app-debug.apk` confirmed package name, label and SDK values.
+- 2026-12-03 - Phase 4 final `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS; 43 unit tests passed, zero failures/errors; debug APK generated.
 
 ## Next Action
 
@@ -170,4 +175,4 @@ Provision an API 36 Android emulator or connect a device, then:
 2. Verify splash auto-navigation and Welcome-to-Login navigation.
 3. Inspect keyboard/inset behavior on compact and larger displays.
 4. Record runtime results in this tracker and the master context.
-5. After Phase 2 is complete, begin Phase 3 authentication and role management.
+5. After Phase 2 runtime checks, apply Phase 4 SQL to a non-production Supabase project; then proceed with the next approved feature branch.

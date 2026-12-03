@@ -8,7 +8,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.text.KeyboardOptions
@@ -24,7 +23,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -251,6 +249,7 @@ private fun PaymentHistoryCard(booking: FamilyBooking) {
                         Text(payment.method.displayLabel)
                     }
                     Text(payment.paidAt, style = MaterialTheme.typography.bodySmall)
+                    Text("Recorded by: ${payment.recordedBy}", style = MaterialTheme.typography.bodySmall)
                     payment.referenceNote?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
                 }
             }
@@ -268,8 +267,16 @@ private fun BreakdownLine(
         modifier = Modifier.fillMaxWidth().padding(top = 8.dp),
         horizontalArrangement = Arrangement.SpaceBetween,
     ) {
-        Text(label, fontWeight = if (emphasized) FontWeight.SemiBold else FontWeight.Normal)
-        Text(value, fontWeight = if (emphasized) FontWeight.SemiBold else FontWeight.Normal)
+        Text(
+            label,
+            modifier = Modifier.weight(1f),
+            fontWeight = if (emphasized) FontWeight.SemiBold else FontWeight.Normal,
+        )
+        Text(
+            value,
+            modifier = Modifier.padding(start = 8.dp),
+            fontWeight = if (emphasized) FontWeight.SemiBold else FontWeight.Normal,
+        )
     }
 }
 
@@ -295,6 +302,11 @@ private fun RecordPaymentDialog(
                 verticalArrangement = Arrangement.spacedBy(10.dp),
             ) {
                 Text("Remaining balance: ${formatInr(remainingBalance)}")
+                Text(
+                    "Manual/offline entry only. Bank transfer and UPI are verification tags, not checkout options.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
                 OutlinedTextField(
                     value = amount,
                     onValueChange = { amount = it },

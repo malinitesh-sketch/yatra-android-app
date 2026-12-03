@@ -106,4 +106,19 @@ class MembershipResolverTest {
             ),
         )
     }
+
+    @Test
+    fun parserReadsExplicitPaymentRecordingCapability() {
+        val membership = TourMembershipParser.parseMembership(
+            id = "m1",
+            userId = "u1",
+            tourId = "t1",
+            tourName = "Tour",
+            rawRole = "team_member",
+            rawStatus = "approved",
+            canRecordPayments = true,
+        )
+
+        assertTrue(membership?.canRecordPayments == true)
+    }
 }

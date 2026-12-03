@@ -1,5 +1,15 @@
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
+ALTER TABLE public.tours
+    ADD COLUMN IF NOT EXISTS description text NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS start_location text NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS destination text NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS start_date date,
+    ADD COLUMN IF NOT EXISTS end_date date,
+    ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'upcoming',
+    ADD COLUMN IF NOT EXISTS bus_count integer NOT NULL DEFAULT 1,
+    ADD COLUMN IF NOT EXISTS passenger_count integer NOT NULL DEFAULT 0;
+
 ALTER TABLE public.tour_memberships
     ADD COLUMN IF NOT EXISTS can_record_payments boolean NOT NULL DEFAULT false;
 
@@ -146,35 +156,91 @@ CREATE INDEX IF NOT EXISTS payments_tour_idx
 
 DO $$
 BEGIN
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'bookings_family_tour_fkey') THEN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'bookings_family_tour_fkey'
+          AND conrelid = 'public.bookings'::regclass
+    ) THEN
         ALTER TABLE public.bookings
             ADD CONSTRAINT bookings_family_tour_fkey
             FOREIGN KEY (family_id, tour_id) REFERENCES public.families(id, tour_id) ON DELETE RESTRICT;
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'booking_passengers_booking_tour_fkey') THEN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'booking_passengers_booking_tour_fkey'
+          AND conrelid = 'public.booking_passengers'::regclass
+    ) THEN
         ALTER TABLE public.booking_passengers
             ADD CONSTRAINT booking_passengers_booking_tour_fkey
             FOREIGN KEY (booking_id, tour_id) REFERENCES public.bookings(id, tour_id) ON DELETE CASCADE;
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'payments_booking_tour_fkey') THEN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'payments_booking_tour_fkey'
+          AND conrelid = 'public.payments'::regclass
+    ) THEN
         ALTER TABLE public.payments
             ADD CONSTRAINT payments_booking_tour_fkey
             FOREIGN KEY (booking_id, tour_id) REFERENCES public.bookings(id, tour_id) ON DELETE RESTRICT;
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'bookings_payment_status_check') THEN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'bookings_payment_status_check'
+          AND conrelid = 'public.bookings'::regclass
+    ) THEN
         ALTER TABLE public.bookings ADD CONSTRAINT bookings_payment_status_check
             CHECK (payment_status IN ('PENDING', 'PARTIAL', 'PAID'));
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'bookings_seat_status_check') THEN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'bookings_seat_status_check'
+          AND conrelid = 'public.bookings'::regclass
+    ) THEN
         ALTER TABLE public.bookings ADD CONSTRAINT bookings_seat_status_check
             CHECK (seat_allocation_status IN ('AVAILABLE', 'RESERVED', 'OCCUPIED', 'BLOCKED'));
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'payments_method_check') THEN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'payments_method_check'
+          AND conrelid = 'public.payments'::regclass
+    ) THEN
         ALTER TABLE public.payments ADD CONSTRAINT payments_method_check
             CHECK (payment_method IN ('CASH', 'BANK_TRANSFER', 'UPI'));
     END IF;
-    IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname = 'payments_amount_positive_check') THEN
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'payments_amount_positive_check'
+          AND conrelid = 'public.payments'::regclass
+    ) THEN
         ALTER TABLE public.payments ADD CONSTRAINT payments_amount_positive_check CHECK (amount > 0);
+    END IF;
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'bookings_seat_count_positive_check'
+          AND conrelid = 'public.bookings'::regclass
+    ) THEN
+        ALTER TABLE public.bookings ADD CONSTRAINT bookings_seat_count_positive_check CHECK (seat_count > 0);
+    END IF;
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'bookings_price_positive_check'
+          AND conrelid = 'public.bookings'::regclass
+    ) THEN
+        ALTER TABLE public.bookings ADD CONSTRAINT bookings_price_positive_check CHECK (price_per_seat > 0);
+    END IF;
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'bookings_extras_nonnegative_check'
+          AND conrelid = 'public.bookings'::regclass
+    ) THEN
+        ALTER TABLE public.bookings ADD CONSTRAINT bookings_extras_nonnegative_check CHECK (approved_extras >= 0);
+    END IF;
+    IF NOT EXISTS (
+        SELECT 1 FROM pg_constraint
+        WHERE conname = 'bookings_discount_nonnegative_check'
+          AND conrelid = 'public.bookings'::regclass
+    ) THEN
+        ALTER TABLE public.bookings ADD CONSTRAINT bookings_discount_nonnegative_check CHECK (discount_amount >= 0);
     END IF;
 END
 $$;
@@ -229,6 +295,29 @@ REVOKE ALL ON FUNCTION public.yatra_is_payment_manager(uuid) FROM PUBLIC;
 REVOKE ALL ON FUNCTION public.yatra_is_approved_booking_passenger(uuid) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.yatra_is_payment_manager(uuid) TO authenticated;
 GRANT EXECUTE ON FUNCTION public.yatra_is_approved_booking_passenger(uuid) TO authenticated;
+
+ALTER TABLE public.tours ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.tour_memberships ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS tours_read_for_members ON public.tours;
+CREATE POLICY tours_read_for_members ON public.tours
+FOR SELECT TO authenticated
+USING (
+    EXISTS (
+        SELECT 1
+        FROM public.tour_memberships membership
+        WHERE membership.tour_id = tours.id
+          AND membership.user_id = auth.uid()
+    )
+);
+
+DROP POLICY IF EXISTS tour_memberships_read_own ON public.tour_memberships;
+CREATE POLICY tour_memberships_read_own ON public.tour_memberships
+FOR SELECT TO authenticated
+USING (user_id = auth.uid());
+
+REVOKE ALL ON public.tours, public.tour_memberships FROM anon, authenticated;
+GRANT SELECT ON public.tours, public.tour_memberships TO authenticated;
 
 CREATE OR REPLACE FUNCTION public.yatra_normalize_booking_amounts()
 RETURNS trigger
@@ -380,11 +469,18 @@ SET search_path = pg_catalog, public
 AS $$
 DECLARE
     payment_row public.payments%ROWTYPE;
+    old_payload jsonb;
+    new_payload jsonb;
 BEGIN
     IF TG_OP = 'DELETE' THEN
         payment_row := OLD;
+        old_payload := to_jsonb(OLD);
     ELSE
         payment_row := NEW;
+        new_payload := to_jsonb(NEW);
+        IF TG_OP = 'UPDATE' THEN
+            old_payload := to_jsonb(OLD);
+        END IF;
     END IF;
     INSERT INTO public.audit_logs (
         tour_id, entity_type, entity_id, action, actor_id, old_data, new_data
@@ -394,8 +490,8 @@ BEGIN
         payment_row.id,
         TG_OP,
         auth.uid(),
-        CASE WHEN TG_OP = 'INSERT' THEN NULL ELSE to_jsonb(OLD) END,
-        CASE WHEN TG_OP = 'DELETE' THEN NULL ELSE to_jsonb(NEW) END
+        old_payload,
+        new_payload
     );
     RETURN NULL;
 END;

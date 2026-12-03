@@ -28,22 +28,22 @@ fun AdminDashboardScreen(
         DashboardModuleItem(
             title = "Tour & Fleet Management",
             description = "Create/edit tours, assign buses, drivers, and manage tour schedules.",
-            phaseLabel = "Available",
+            phaseLabel = "Planned for Phase 5",
         ),
         DashboardModuleItem(
-            title = "Passenger, Family & Payment Controls",
-            description = "Manage passenger roster, family bookings, and payment collections.",
-            phaseLabel = "Phase 5",
+            title = "Passenger Roster & Booking Controls",
+            description = "Manage passenger records and additional booking workflows.",
+            phaseLabel = "Family booking/payments available • passenger tools planned for Phase 6",
         ),
         DashboardModuleItem(
             title = "2D & 3D Seat Allocation",
             description = "Configure bus layouts and assign seats separately from payment status.",
-            phaseLabel = "Planned for Phase 6",
+            phaseLabel = "Planned for Phase 7",
         ),
         DashboardModuleItem(
             title = "Team Permissions & Broadcast Alerts",
             description = "Approve join requests, scope team member permissions, and send emergency alerts.",
-            phaseLabel = "Planned for Phase 4 / Phase 8",
+            phaseLabel = "Planned for Phase 5 / Phase 9",
         ),
     )
 

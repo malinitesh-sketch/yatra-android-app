@@ -3,14 +3,15 @@
 ## LATEST HANDOVER
 
 - **Current phase:** PHASE 4 - FAMILY BOOKING & CASH-ONLY PAYMENTS (COMPLETE)
-- **Last completed task:** Implemented family booking models, cash-only manual payment recording (`CASH` / offline `BANK_TRANSFER` / `UPI`), INR balance math, idempotent Supabase schema/RLS (`supabase/schema.sql`, `supabase/phase4_booking_payments.sql`), Compose booking/payment screens, and verified 42 unit tests + debug APK.
-- **Current task:** Sync `main` to GitHub and begin Phase 5 (2D Bus Seat Planner & Reassignment Audit) on `phase-5-seats-2d`.
-- **Build status:** SUCCESS - AGP 9.3.3 / Gradle 9.5; 42 JVM unit tests pass; debug APK built.
+- **Last completed task:** Implemented family booking/payment foundation and verified Phase 4 unit tests plus debug APK build.
+- **Current task:** Apply the SQL to a non-production Supabase project and verify server-side payment rollups, audit immutability and RLS.
+- **Build status:** SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug`; 43 unit tests passed, zero failures/errors; debug APK generated.
 - **Important blockers:**
-  - Supabase URL/key are not configured in `local.properties`; live backend auth, bookings, and RLS have not been exercised against a live Supabase instance.
+  - Supabase URL/key are not configured; Phase 4 SQL source is not applied to a live project, so database/RLS behavior remains unverified.
   - No Android emulator or connected device is available for runtime UI/instrumentation verification.
+  - DNS access to `dl.google.com` may be unavailable; cached dependencies or working repository access are required.
   - SDK tooling prints a non-blocking SDK XML v4 compatibility warning.
-- **Exact next action:** Push verified Phase 4 baseline to `main`, branch `phase-5-seats-2d`, and implement Phase 5 2D bus seat layout and reassignment audit.
+- **Exact next action:** Apply `supabase/schema.sql` followed by `supabase/phase4_booking_payments.sql` to a non-production Supabase project and verify payment rollups, audit immutability and RLS; keep Phase 2 device UI verification open.
 
 ## 1. Project Overview
 
@@ -92,6 +93,7 @@ yatra/
 │       │   ├── java/com/yatra/app/
 │       │   │   ├── auth/{data,domain,presentation}/
 │       │   │   ├── core/{config,di}/
+│   │   │   ├── familybooking/{data,domain,presentation}/
 │       │   │   ├── navigation/
 │       │   │   ├── permissions/
 │       │   │   ├── profile/presentation/
@@ -112,6 +114,7 @@ yatra/
 ├── .gitignore
 ├── YATRA_MASTER_CONTEXT.md
 ├── YATRA_PROGRESS.md
+├── supabase/{schema.sql,phase4_booking_payments.sql}
 ├── YATRA_CHANGELOG.md
 ├── DEsign/
 └── planing/
@@ -167,7 +170,7 @@ Tour membership and permissions are separate from global role. A user may have d
 6. Invite-code joins create membership requests that remain gated by approval.
 7. Organization users may switch among authorized tours.
 
-Routes include Splash, Welcome, Login, Register, OTP Verification, password recovery, profile, tour selection/join/approval/restricted states, and five role dashboards.
+Routes include Splash, Welcome, Login, Register, OTP Verification, password recovery, profile, tour selection/join/approval/restricted states, five role dashboards, and permission-gated family booking list/details.
 
 ## 10. Database Architecture
 
@@ -194,7 +197,7 @@ Planned entities:
 - `invite_tokens`
 - `audit_logs`
 
-PostgreSQL foreign keys, constraints and Supabase Row Level Security are required. No production schema or live backend configuration is in place.
+Phase 4 SQL source now creates/updates `families`, `bookings`, `booking_passengers`, `payments` and immutable `audit_logs`, with payment rollups, audit triggers and RLS. The files have not been applied to a live Supabase project; live schema/RLS validation remains pending.
 
 ## 11. Authentication and Permission Model
 
@@ -204,6 +207,8 @@ PostgreSQL foreign keys, constraints and Supabase Row Level Security are require
 - Admin approval is mandatory before tour access.
 - Team permissions must be independently scoped to tours and actions.
 - Security enforcement belongs in backend policies, not only in Compose UI.
+- Phase 4 payment entry is manual/offline only (`CASH`, optional `BANK_TRANSFER` or `UPI` verification tag); no online payment gateway or passenger checkout exists.
+- Team payment recording requires `tour_memberships.can_record_payments = true` as well as approved, tour-scoped membership.
 
 ## 12. Design System
 
@@ -224,8 +229,9 @@ PostgreSQL foreign keys, constraints and Supabase Row Level Security are require
 
 ## 13. Important Business Rules
 
-- Payment status and seat allocation status are separate.
-- Pending payment never automatically releases a reserved seat.
+- Payment status (`PENDING`, `PARTIAL`, `PAID`) and seat allocation (`AVAILABLE`, `RESERVED`, `OCCUPIED`, `BLOCKED`) are separate.
+- Booking total is `(seat_count × price_per_seat) + approved_extras - discount_amount`; remaining balance is `total_amount - paid_amount`.
+- Pending or partial payment never automatically releases, cancels or changes a reserved seat.
 - Only an authorized user may cancel or release a reservation.
 - Every seat change and payment change must be auditable.
 - A tour membership does not grant access to another tour.
@@ -240,15 +246,16 @@ PostgreSQL foreign keys, constraints and Supabase Row Level Security are require
 0. Workspace analysis - **COMPLETE**
 1. Android project foundation - **COMPLETE**
 2. UI foundation - **PARTIAL** (runtime UI verification requires an emulator/device)
-3. Authentication and role management - **PARTIAL** (client implementation exists; live backend/RLS validation pending)
-4. Admin and tour management - pending
-5. Passenger and family management - pending
-6. Bus and seat management - pending
-7. Map and itinerary - pending
-8. Communication - pending
-9. Role dashboards - pending
-10. Backend integration - pending
-11. Testing and release - pending
+3. Authentication and role management - **COMPLETE** (client implementation/build verified; live backend validation remains a deployment prerequisite)
+4. Family booking and cash-only payments - **COMPLETE** (implementation and 43 unit tests/debug build verified; live Supabase validation pending)
+5. Admin and tour management - pending
+6. Passenger and family management - pending
+7. Bus and seat management - pending
+8. Map and itinerary - pending
+9. Communication - pending
+10. Role dashboards - pending
+11. Backend integration - pending
+12. Testing and release - pending
 
 ## 15. Completed, In-Progress and Pending Features
 
@@ -259,15 +266,16 @@ PostgreSQL foreign keys, constraints and Supabase Row Level Security are require
 - Animated Splash, Welcome and Login screens, local phone/password validation, and placeholder routes.
 - Phase 3 client foundations: authentication/session flows, OTP and recovery screens, membership approval routing, tour-scoped permission evaluation and five role dashboards.
 - Keystore-backed encrypted session storage; session and role state are not treated as server-side authorization.
+- Phase 4 family booking list/detail, manual offline payments, booking math, permission gating, SQL source, 43 passing JVM tests and debug APK build.
 
 ### In Progress
 - Phase 2 runtime navigation/screen verification on Android hardware.
-- Phase 3 offline build/test verification and backend configuration/integration validation.
+- Deployment-time Supabase migration/RLS verification for Phase 3 and Phase 4.
 
 ### Pending
-- Supabase configuration, live phone/OTP/recovery validation, database schema and RLS.
-- Admin, tour, passenger, family, payment, bus, seat, map, itinerary, notification and role-specific screens.
-- Testing and APK generation.
+- Supabase configuration and live phone/OTP/recovery, migration, payment trigger, audit and RLS validation.
+- Admin, tour, passenger, bus, seat, map, itinerary, notification and role-specific screens.
+- Device/backend testing and release APK generation.
 
 ## 16. Build and Test Instructions
 
@@ -297,8 +305,7 @@ Before any build:
 - Firebase: NOT CONFIGURED
 - Google Maps: NOT CONFIGURED
 - Android location services: NOT CONFIGURED
-- Database schema: NOT CREATED
-- RLS policies: NOT CREATED
+- Phase 4 schema/RLS source: created in `supabase/schema.sql` and `supabase/phase4_booking_payments.sql`, but NOT applied or live-verified.
 
 No secrets or service-role keys belong in source code or documentation.
 
@@ -376,7 +383,7 @@ No secrets or service-role keys belong in source code or documentation.
 
 ### Next Task
 
-Run `connectedDebugAndroidTest` on an API 36 emulator/device and visually inspect Splash, Welcome and Login at compact and large sizes. Phase 3 work may continue, but Phase 2 remains PARTIAL until runtime verification is completed.
+Run `connectedDebugAndroidTest` on an API 36 emulator/device and visually inspect Splash, Welcome and Login at compact and large sizes. Then apply the Phase 4 SQL to a non-production Supabase project and verify payment/RLS behavior.
 
 ## 22. Phase 3 Authentication and Role Foundation
 
@@ -398,6 +405,31 @@ Run `connectedDebugAndroidTest` on an API 36 emulator/device and visually inspec
 - A selected local profile image is not uploaded; its local URI is not sent as a public `avatar_url`.
 - AGP 9.3.3's built-in Kotlin support is used with Gradle 9.5; the redundant `org.jetbrains.kotlin.android` plugin was removed while retaining the Kotlin Compose compiler plugin.
 - `.gitignore` excludes `local.properties`, Gradle/build outputs and IDE files. Git has not been initialized.
-- No Supabase project, backend schema or RLS is configured. Live auth calls, OTP type requirements, invite authorization and RLS enforcement are therefore NOT VERIFIED. Client-side guards are UX only, not a security boundary.
+- No Supabase project is configured. Live auth calls, OTP type requirements, invite authorization and RLS enforcement are therefore NOT VERIFIED. Phase 4 SQL files are source-only and not applied. Client-side guards are UX only, not a security boundary.
 - No emulator or device is available; visual/instrumentation verification is pending.
+
+## 23. Phase 4 Family Booking and Cash-Only Payments
+
+### Implemented
+
+- `familybooking/domain/model/FamilyBooking.kt` and `domain/FamilyBookingMath.kt` define family booking, payment, seat-allocation and financial models using `BigDecimal`.
+- Booking totals and remaining balances are validated separately from seat allocation; tests cover grouped family totals, partial cash amounts and reserved-seat persistence while dues remain.
+- `familybooking/data/SupabaseFamilyBookingRepository.kt` fetches only the active `tour_id`, records manual payments with the authenticated `recorded_by` user ID, and reports backend errors.
+- `familybooking/presentation/FamilyBookingViewModel.kt` enforces local payment capability, validates amount/date/balance, and updates list/detail state.
+- `familybooking/presentation/FamilyBookingScreens.kt` provides family booking list/details, separate payment and seat badges, INR receipt summary, payment history and manual-payment dialog.
+- Admins and team members with `can_record_payments = true` reach the feature through their dashboard. Team memberships retrieve the explicit capability from Supabase; client gates remain UX only.
+- `supabase/schema.sql` and `supabase/phase4_booking_payments.sql` define idempotent family/booking/payment/audit schema, tour-scoped RLS, a payment rollup trigger, immutable audit log entries and a passenger-only summary view. Drivers and family viewers receive no booking/payment policy.
+
+### Payment and Seat Rules
+
+- Allowed recorded methods are `CASH`, `BANK_TRANSFER` and `UPI`; the latter two are offline verification tags only. No gateway or passenger checkout is implemented.
+- Payments cannot exceed the booking total; server triggers recompute `paid_amount`, `remaining_balance` and `payment_status` and never alter `seat_allocation_status`.
+- Passenger summary is read-only and limited to their own approved passenger booking; direct payment history is manager-only.
+
+### Verification and Limitations
+
+- Phase 4 `.\gradlew.bat testDebugUnitTest assembleDebug`: SUCCESS; 43 unit tests passed, zero failures/errors. Debug APK: `app/build/outputs/apk/debug/app-debug.apk`.
+- An earlier Phase 4 run exposed a missing route title, a nested test annotation and stale incremental test classes after the membership model ABI change. Source issues were fixed, generated build outputs were cleaned, and the required command then passed without `--rerun-tasks` or `--no-build-cache`.
+- Supabase is not configured in this workspace. The SQL has not been executed against PostgreSQL/Supabase, so live RLS, trigger, migration and REST behavior remain unverified.
+- No emulator/device is available for visual family-booking UI verification.
 

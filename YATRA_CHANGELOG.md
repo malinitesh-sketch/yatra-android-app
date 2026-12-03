@@ -55,22 +55,31 @@ All meaningful development tasks and changes are recorded chronologically in thi
 - **Build Result:** SUCCESS. `.\gradlew.bat --no-daemon --offline testDebugUnitTest assembleDebug` completed successfully; `.\gradlew.bat --no-daemon :app:packageDebug --rerun-tasks` also completed successfully.
 - **Test Result:** 37 JVM unit tests passed; zero failures/errors. APK verified as package `com.yatra.app`, label `YATRA`, min/compile/target SDK 24/36/36.
 
-
 ---
 
 ## [PHASE 4] - 2026-12-03
 
-- **Task ID:** PHASE 4 FAMILY BOOKING & CASH-ONLY PAYMENTS
-- **Task Name:** Family Booking, Cash-Only Payments, Supabase Schema/RLS, and Build Verification
-- **Files Created:** `app/src/main/java/com/yatra/app/familybooking/domain/model/FamilyBooking.kt`, `app/src/main/java/com/yatra/app/familybooking/domain/FamilyBookingMath.kt`, `app/src/main/java/com/yatra/app/familybooking/domain/repository/FamilyBookingRepository.kt`, `app/src/main/java/com/yatra/app/familybooking/data/SupabaseFamilyBookingRepository.kt`, `app/src/main/java/com/yatra/app/familybooking/presentation/FamilyBookingViewModel.kt`, `app/src/main/java/com/yatra/app/familybooking/presentation/FamilyBookingScreens.kt`, `app/src/test/java/com/yatra/app/familybooking/domain/FamilyBookingMathTest.kt`, `supabase/schema.sql`, `supabase/phase4_booking_payments.sql`
-- **Files Modified:** `app/src/main/java/com/yatra/app/YatraRoute.kt`, `app/src/main/java/com/yatra/app/core/di/AppContainer.kt`, `app/src/main/java/com/yatra/app/navigation/NavigationGuard.kt`, `app/src/main/java/com/yatra/app/navigation/YatraNavigation.kt`, `app/src/main/java/com/yatra/app/permissions/PermissionEvaluator.kt`, `app/src/main/java/com/yatra/app/tourselection/data/DefaultTourMembershipRepository.kt`, `app/src/main/java/com/yatra/app/tourselection/data/TourMembershipParser.kt`, `app/src/main/java/com/yatra/app/tourselection/domain/model/TourModels.kt`, `app/src/main/java/com/yatra/app/ui/screens/PlaceholderScreen.kt`, `app/src/main/java/com/yatra/app/ui/screens/dashboards/AdminDashboardScreen.kt`, `app/src/main/java/com/yatra/app/ui/screens/dashboards/TeamDashboardScreen.kt`, `app/src/test/java/com/yatra/app/navigation/NavigationGuardTest.kt`, `app/src/test/java/com/yatra/app/permissions/PermissionEvaluatorTest.kt`, `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`, `YATRA_CHANGELOG.md`
-- **Files Deleted:** NONE
+- **Task ID:** PHASE 4 FAMILY BOOKINGS AND OFFLINE PAYMENTS
+- **Task Name:** Add family booking details, cash-only payment recording, tour-scoped database policies and financial tests.
+- **Files Created:**
+  - `app/src/main/java/com/yatra/app/familybooking/domain/model/FamilyBooking.kt`
+  - `app/src/main/java/com/yatra/app/familybooking/domain/FamilyBookingMath.kt`
+  - `app/src/main/java/com/yatra/app/familybooking/domain/repository/FamilyBookingRepository.kt`
+  - `app/src/main/java/com/yatra/app/familybooking/data/SupabaseFamilyBookingRepository.kt`
+  - `app/src/main/java/com/yatra/app/familybooking/presentation/FamilyBookingViewModel.kt`
+  - `app/src/main/java/com/yatra/app/familybooking/presentation/FamilyBookingScreens.kt`
+  - `app/src/test/java/com/yatra/app/familybooking/domain/FamilyBookingMathTest.kt`
+  - `supabase/schema.sql`
+  - `supabase/phase4_booking_payments.sql`
+- **Files Modified:** `MainActivity.kt`, `YatraRoute.kt`, `navigation/NavigationGuard.kt`, `navigation/YatraNavigation.kt`, `core/di/AppContainer.kt`, `tourselection/domain/model/TourModels.kt`, `tourselection/data/TourMembershipParser.kt`, `tourselection/data/DefaultTourMembershipRepository.kt`, `permissions/PermissionEvaluator.kt`, admin/team dashboards, `ui/screens/PlaceholderScreen.kt`, `PermissionEvaluatorTest.kt`, `MembershipResolverTest.kt`, `NavigationGuardTest.kt`, `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`.
 - **Implementation Details:**
-  - Implemented `FamilyBooking`, `BookingPassenger`, `BookingPayment`, `PaymentMethod` (`CASH`, `BANK_TRANSFER`, `UPI`), `BookingPaymentStatus` (`PENDING`, `PARTIAL`, `PAID`) kept strictly separate from `SeatAllocationStatus` (`AVAILABLE`, `RESERVED`, `OCCUPIED`, `BLOCKED`).
-  - Implemented `FamilyBookingMath` with INR precision (`BigDecimal`), `total_amount = (seat_count * price_per_seat) + approved_extras - discount_amount`, and `remaining_balance = total_amount - paid_amount`.
-  - Restricted payment recording to `SUPER_ADMIN` and `TEAM_MEMBER` with `can_record_payments = true` in `PermissionEvaluator`, `NavigationGuard`, and Supabase RLS policies.
-  - Created idempotent `supabase/schema.sql` and `supabase/phase4_booking_payments.sql` with payment recalculation trigger and immutable `audit_logs`.
-- **Bugs Encountered:** `NavigationGuardTest` had `onlySuperAdminAndFlaggedTeamMemberCanOpenFamilyBookings()` accidentally nested inside `eachApprovedRoleRoutesToExactRoleDashboard()`, causing JUnit `InvalidTestClassError`.
-- **Fixes Applied:** Un-nested the test method to top-level inside `NavigationGuardTest`.
-- **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3).
-- **Test Result:** 42 JVM unit tests passed across 10 test suites (0 failures, 0 errors, 0 skipped).
+  - Marked Phase 3 complete after the requested baseline test/build succeeded; live Supabase auth/RLS validation remains a deployment prerequisite.
+  - Added tour-scoped family booking list/detail navigation for Super Admin/Organizer and team memberships with `can_record_payments = true`.
+  - Implemented exact-decimal booking calculation, partial/full manual payment entry, INR summary, history, separate payment/seat badges, date/reference input and recorder ID. Offline `BANK_TRANSFER`/`UPI` tags are supported; no online checkout or gateway is present.
+  - Added SQL booking/payment rollup, payment audit and immutable audit log triggers, passenger own-booking summary access, and default-deny policies for drivers/family viewers.
+  - Seat allocation remains independent from payment status; no dues-based seat release or cancellation is implemented.
+- **Bugs Encountered:** First compile caught new routes missing from an exhaustive placeholder title mapping. The subsequent build packaged the APK but exposed a nested `@Test` annotation and stale incremental test classes following the membership model ABI change.
+- **Fixes Applied:** Added route titles, moved the navigation test into class scope, and cleared generated build outputs to resolve stale incremental test classes. No Gradle versions/plugins were changed; no `--rerun-tasks` or `--no-build-cache` flags were used.
+- **Build Result:** SUCCESS - after the generated-output clean, `.\gradlew.bat testDebugUnitTest assembleDebug` completed successfully. Debug APK: `app/build/outputs/apk/debug/app-debug.apk`.
+- **Test Result:** 43 JVM unit tests passed; zero failures/errors. Added tests for booking totals, partial cash payments, reserved-seat persistence, permission flag enforcement, route access and capability parsing.
+- **Remaining Verification:** Supabase SQL has not been applied to a live project, and runtime UI/instrumentation checks still require an emulator/device.

@@ -2,8 +2,26 @@ CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
 CREATE TABLE IF NOT EXISTS public.tours (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),
-    name text NOT NULL DEFAULT 'YATRA Tour'
+    name text NOT NULL DEFAULT 'YATRA Tour',
+    description text NOT NULL DEFAULT '',
+    start_location text NOT NULL DEFAULT '',
+    destination text NOT NULL DEFAULT '',
+    start_date date,
+    end_date date,
+    status text NOT NULL DEFAULT 'upcoming',
+    bus_count integer NOT NULL DEFAULT 1,
+    passenger_count integer NOT NULL DEFAULT 0
 );
+
+ALTER TABLE public.tours
+    ADD COLUMN IF NOT EXISTS description text NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS start_location text NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS destination text NOT NULL DEFAULT '',
+    ADD COLUMN IF NOT EXISTS start_date date,
+    ADD COLUMN IF NOT EXISTS end_date date,
+    ADD COLUMN IF NOT EXISTS status text NOT NULL DEFAULT 'upcoming',
+    ADD COLUMN IF NOT EXISTS bus_count integer NOT NULL DEFAULT 1,
+    ADD COLUMN IF NOT EXISTS passenger_count integer NOT NULL DEFAULT 0;
 
 CREATE TABLE IF NOT EXISTS public.tour_memberships (
     id uuid PRIMARY KEY DEFAULT gen_random_uuid(),

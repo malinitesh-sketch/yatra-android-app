@@ -28,8 +28,6 @@ import com.yatra.app.familybooking.presentation.FamilyBookingDetailsScreen
 import com.yatra.app.familybooking.presentation.FamilyBookingListScreen
 import com.yatra.app.familybooking.presentation.FamilyBookingUiState
 import com.yatra.app.familybooking.presentation.FamilyBookingViewModel
-import com.yatra.app.familybooking.domain.model.FamilyBooking
-import com.yatra.app.familybooking.domain.model.PaymentMethod
 import com.yatra.app.permissions.PermissionEvaluator
 import com.yatra.app.profile.presentation.UserProfileScreen
 import com.yatra.app.roles.UserRole

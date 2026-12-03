@@ -63,6 +63,7 @@ data class TourMembership(
     val status: MembershipStatus,
     val assignedPermissions: Set<Permission> = emptySet(),
     val canRecordPayments: Boolean = false,
+    val canManageSeats: Boolean = false,
     val assignedBusNumber: String? = null,
     val joinedAt: String? = null,
     val statusReason: String? = null,

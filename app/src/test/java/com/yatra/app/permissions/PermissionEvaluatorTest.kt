@@ -38,11 +38,27 @@ class PermissionEvaluatorTest {
         val team = membership(
             tourId = "tour-1",
             role = UserRole.TEAM_MEMBER,
-            assigned = setOf(Permission.TOUR_VIEW, Permission.SEAT_VIEW, Permission.SEAT_ASSIGN),
-        )
+            assigned = setOf(Permission.TOUR_VIEW, Permission.SEAT_VIEW),
+        ).copy(canManageSeats = true)
+        assertTrue(PermissionEvaluator.hasPermission(team, "tour-1", Permission.SEAT_VIEW))
         assertTrue(PermissionEvaluator.hasPermission(team, "tour-1", Permission.SEAT_ASSIGN))
         assertFalse(PermissionEvaluator.hasPermission(team, "tour-1", Permission.PAYMENT_RECORD))
         assertFalse(PermissionEvaluator.hasPermission(team, "tour-1", Permission.TEAM_MANAGE))
+    }
+
+    @Test
+    fun teamMemberSeatManagementRequiresExplicitCanManageSeatsFlag() {
+        val withoutFlag = membership(
+            tourId = "tour-1",
+            role = UserRole.TEAM_MEMBER,
+            assigned = setOf(Permission.SEAT_ASSIGN, Permission.SEAT_VIEW),
+        )
+        val authorized = withoutFlag.copy(canManageSeats = true)
+
+        assertFalse(PermissionEvaluator.canManageSeats(withoutFlag, "tour-1"))
+        assertFalse(Permission.SEAT_ASSIGN in PermissionEvaluator.effectivePermissions(withoutFlag))
+        assertTrue(PermissionEvaluator.canManageSeats(authorized, "tour-1"))
+        assertTrue(Permission.SEAT_ASSIGN in PermissionEvaluator.effectivePermissions(authorized))
     }
 
     @Test

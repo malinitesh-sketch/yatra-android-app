@@ -2,6 +2,7 @@ package com.yatra.app.navigation
 
 import com.yatra.app.YatraRoute
 import com.yatra.app.auth.domain.model.AuthState
+import com.yatra.app.permissions.Permission
 import com.yatra.app.permissions.PermissionEvaluator
 import com.yatra.app.tourselection.domain.MembershipResolution
 import com.yatra.app.tourselection.domain.model.MembershipStatus
@@ -107,6 +108,16 @@ object NavigationGuard {
             } else {
                 defaultDestination
             }
+        }
+
+        if (requestedRoute == YatraRoute.BusSeatPlanner) {
+            val active = membershipResolution as? MembershipResolution.ActiveTourSelected
+                ?: return defaultDestination
+            val membership = active.activeMembership
+            val canOpenSeats = membership.status == MembershipStatus.APPROVED &&
+                (PermissionEvaluator.canManageSeats(membership, membership.tourId) ||
+                    PermissionEvaluator.hasPermission(membership, membership.tourId, Permission.SEAT_VIEW))
+            return if (canOpenSeats) requestedRoute else defaultDestination
         }
 
         return defaultDestination

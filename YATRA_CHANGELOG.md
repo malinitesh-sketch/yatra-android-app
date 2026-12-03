@@ -74,3 +74,21 @@ All meaningful development tasks and changes are recorded chronologically in thi
 - **Fixes Applied:** Un-nested the test method to top-level inside `NavigationGuardTest`.
 - **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3).
 - **Test Result:** 42 JVM unit tests passed across 10 test suites (0 failures, 0 errors, 0 skipped).
+
+
+---
+
+## [PHASE 5] - 2026-12-03
+
+- **Task ID:** PHASE 5 2D BUS SEAT PLANNER & REASSIGNMENT AUDIT
+- **Task Name:** 2D Bus Seat Planner, Atomic Reassignment/Swap, Audit Trail, and Supabase SQL/RLS (`phase-5-seats-2d`)
+- **Files Created:** `app/src/main/java/com/yatra/app/seatplanner/domain/model/SeatModels.kt`, `app/src/main/java/com/yatra/app/seatplanner/domain/SeatPlannerEngine.kt`, `app/src/main/java/com/yatra/app/seatplanner/domain/repository/SeatPlannerRepository.kt`, `app/src/main/java/com/yatra/app/seatplanner/data/SupabaseSeatPlannerRepository.kt`, `app/src/main/java/com/yatra/app/seatplanner/presentation/SeatPlannerViewModel.kt`, `app/src/main/java/com/yatra/app/seatplanner/presentation/SeatPlannerScreen.kt`, `app/src/test/java/com/yatra/app/seatplanner/domain/SeatPlannerEngineTest.kt`, `supabase/phase5_seats.sql`
+- **Files Modified:** `app/src/main/java/com/yatra/app/YatraRoute.kt`, `app/src/main/java/com/yatra/app/MainActivity.kt`, `app/src/main/java/com/yatra/app/core/di/AppContainer.kt`, `app/src/main/java/com/yatra/app/navigation/NavigationGuard.kt`, `app/src/main/java/com/yatra/app/navigation/YatraNavigation.kt`, `app/src/main/java/com/yatra/app/permissions/PermissionEvaluator.kt`, `app/src/main/java/com/yatra/app/tourselection/domain/model/TourModels.kt`, `app/src/main/java/com/yatra/app/tourselection/data/TourMembershipParser.kt`, `app/src/main/java/com/yatra/app/tourselection/data/DefaultTourMembershipRepository.kt`, `app/src/main/java/com/yatra/app/ui/screens/PlaceholderScreen.kt`, `app/src/main/java/com/yatra/app/ui/screens/dashboards/AdminDashboardScreen.kt`, `app/src/main/java/com/yatra/app/ui/screens/dashboards/TeamDashboardScreen.kt`, `app/src/test/java/com/yatra/app/navigation/NavigationGuardTest.kt`, `app/src/test/java/com/yatra/app/permissions/PermissionEvaluatorTest.kt`, `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`, `YATRA_CHANGELOG.md`
+- **Files Deleted:** NONE
+- **Implementation Details:**
+  - Implemented configurable `2+3` and `2+2` 2D top-down bus floorplan (`SeatPlannerEngine`, `SeatPlannerScreen`) with driver cabin, entrance door, aisle, seat numbers, passenger initials, and 5 distinct visual states (`AVAILABLE`, `RESERVED`, `OCCUPIED`, `BLOCKED`, `SELECTED`).
+  - Added passenger/family search highlighting, tap-to-inspect bottom sheet (gating passenger & payment details behind authorized roles), single seat assignment, bulk family seat assignment, atomic seat reassignment/swap without double-booking, block/unblock controls, and audit log viewer.
+  - Enforced `can_manage_seats` flag on `TourMembership` and `PermissionEvaluator.canManageSeats` / `NavigationGuard`.
+  - Created idempotent `supabase/phase5_seats.sql` with `buses`, `seats`, `seat_assignments`, unique double-booking constraints, `assign_or_reassign_seat`, `bulk_assign_family_seats`, `set_seat_blocked` RPCs, `audit_logs` triggers, and `tour_id`-scoped RLS (`DROP POLICY IF EXISTS` before `CREATE POLICY`).
+- **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3; `app/build/outputs/apk/debug/app-debug.apk` built).
+- **Test Result:** 50 JVM unit tests passed across 11 test suites (0 failures, 0 errors, 0 skipped), including 6 new `SeatPlannerEngineTest` cases plus new `PermissionEvaluatorTest` and `NavigationGuardTest` cases.

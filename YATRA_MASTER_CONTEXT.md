@@ -2,15 +2,15 @@
 
 ## LATEST HANDOVER
 
-- **Current phase:** PHASE 4 - FAMILY BOOKING & CASH-ONLY PAYMENTS (COMPLETE)
-- **Last completed task:** Implemented family booking models, cash-only manual payment recording (`CASH` / offline `BANK_TRANSFER` / `UPI`), INR balance math, idempotent Supabase schema/RLS (`supabase/schema.sql`, `supabase/phase4_booking_payments.sql`), Compose booking/payment screens, and verified 42 unit tests + debug APK.
-- **Current task:** Sync `main` to GitHub and begin Phase 5 (2D Bus Seat Planner & Reassignment Audit) on `phase-5-seats-2d`.
-- **Build status:** SUCCESS - AGP 9.3.3 / Gradle 9.5; 42 JVM unit tests pass; debug APK built.
+- **Current phase:** PHASE 5 - 2D BUS SEAT PLANNER & REASSIGNMENT AUDIT (COMPLETE on branch `phase-5-seats-2d`)
+- **Last completed task:** Built configurable 2D bus seat planner (`2+3` / `2+2`), 5-state visual map (`AVAILABLE`, `RESERVED`, `OCCUPIED`, `BLOCKED`, `SELECTED`), passenger/family search highlighting, tap-to-inspect bottom sheet, single/bulk family assignment, atomic reassignment/swap without double-booking, block/unblock controls, `can_manage_seats` permission enforcement, idempotent `supabase/phase5_seats.sql` (RPCs, triggers, RLS), and 50 passing JVM unit tests.
+- **Current task:** Ready for PR review / merge of `phase-5-seats-2d` into `main`, then Phase 6 (3D Bus Interior / Live Tracking).
+- **Build status:** SUCCESS - AGP 9.3.3 / Gradle 9.5; 50 JVM unit tests pass across 11 suites; debug APK built (`app/build/outputs/apk/debug/app-debug.apk`).
 - **Important blockers:**
-  - Supabase URL/key are not configured in `local.properties`; live backend auth, bookings, and RLS have not been exercised against a live Supabase instance.
+  - Supabase URL/key are not configured in `local.properties`; live backend RPCs (`assign_or_reassign_seat`, `bulk_assign_family_seats`, `set_seat_blocked`) and RLS have not been exercised against a live Supabase instance.
   - No Android emulator or connected device is available for runtime UI/instrumentation verification.
   - SDK tooling prints a non-blocking SDK XML v4 compatibility warning.
-- **Exact next action:** Push verified Phase 4 baseline to `main`, branch `phase-5-seats-2d`, and implement Phase 5 2D bus seat layout and reassignment audit.
+- **Exact next action:** Merge `phase-5-seats-2d` into `main` after review, configure a non-production Supabase instance to run `supabase/schema.sql`, `supabase/phase4_booking_payments.sql`, and `supabase/phase5_seats.sql`, then proceed to Phase 6.
 
 ## 1. Project Overview
 

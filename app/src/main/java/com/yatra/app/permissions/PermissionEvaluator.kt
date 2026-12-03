@@ -49,8 +49,10 @@ object PermissionEvaluator {
         return when (membership.role) {
             UserRole.SUPER_ADMIN -> Permission.entries.toSet()
             UserRole.TEAM_MEMBER -> membership.assignedPermissions
-                .filterNot { it == Permission.PAYMENT_RECORD }
-                .toSet() + if (membership.canRecordPayments) setOf(Permission.PAYMENT_RECORD) else emptySet()
+                .filterNot { it == Permission.PAYMENT_RECORD || it == Permission.SEAT_ASSIGN }
+                .toSet() +
+                (if (membership.canRecordPayments) setOf(Permission.PAYMENT_RECORD) else emptySet()) +
+                (if (membership.canManageSeats) setOf(Permission.SEAT_ASSIGN) else emptySet())
             UserRole.DRIVER -> driverPermissions
             UserRole.PASSENGER -> passengerPermissions
             UserRole.FAMILY_VIEWER -> familyViewerPermissions
@@ -79,6 +81,25 @@ object PermissionEvaluator {
     ): Boolean {
         if (membership?.role == UserRole.TEAM_MEMBER && !membership.canRecordPayments) return false
         return hasPermission(membership, targetTourId, Permission.PAYMENT_RECORD)
+    }
+
+    fun canManageSeats(
+        membership: TourMembership?,
+        targetTourId: String,
+    ): Boolean {
+        if (membership?.role == UserRole.TEAM_MEMBER && !membership.canManageSeats) return false
+        return hasPermission(membership, targetTourId, Permission.SEAT_ASSIGN)
+    }
+
+    fun canInspectSeatPassengerDetails(
+        membership: TourMembership?,
+        targetTourId: String,
+    ): Boolean {
+        if (membership == null || membership.status != MembershipStatus.APPROVED) return false
+        if (membership.tourId != targetTourId) return false
+        if (membership.role == UserRole.SUPER_ADMIN) return true
+        return membership.role == UserRole.TEAM_MEMBER &&
+            (membership.canManageSeats || Permission.PASSENGER_VIEW in effectivePermissions(membership))
     }
 
     fun canViewTourPayments(

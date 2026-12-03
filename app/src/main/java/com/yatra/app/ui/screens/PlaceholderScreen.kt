@@ -70,4 +70,5 @@ private fun YatraRoute.screenTitle(): String = when (this) {
     YatraRoute.FamilyDashboard -> "Family dashboard"
     YatraRoute.FamilyBookingList -> "Family bookings"
     YatraRoute.FamilyBookingDetails -> "Family details"
+    YatraRoute.BusSeatPlanner -> "2D Bus seat planner"
 }

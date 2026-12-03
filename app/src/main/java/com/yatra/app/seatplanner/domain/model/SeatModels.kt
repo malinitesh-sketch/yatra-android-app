@@ -1,0 +1,130 @@
+package com.yatra.app.seatplanner.domain.model
+
+import com.yatra.app.familybooking.domain.model.BookingPaymentStatus
+import com.yatra.app.familybooking.domain.model.SeatAllocationStatus
+
+enum class SeatLayoutType(
+    val wireValue: String,
+    val displayLabel: String,
+    val leftColumns: Int,
+    val rightColumns: Int,
+) {
+    TWO_BY_THREE("2+3", "2 + 3 Coach", leftColumns = 2, rightColumns = 3),
+    TWO_BY_TWO("2+2", "2 + 2 Coach", leftColumns = 2, rightColumns = 2);
+
+    val seatsPerRow: Int
+        get() = leftColumns + rightColumns
+
+    companion object {
+        fun fromWireValue(raw: String?): SeatLayoutType =
+            entries.firstOrNull {
+                it.wireValue.equals(raw?.trim(), ignoreCase = true) ||
+                    it.name.equals(raw?.trim(), ignoreCase = true)
+            } ?: TWO_BY_THREE
+    }
+}
+
+enum class SeatPosition(val displayLabel: String) {
+    WINDOW("Window"),
+    MIDDLE("Middle"),
+    AISLE("Aisle"),
+}
+
+enum class SeatVisualState(val displayLabel: String) {
+    AVAILABLE("Available"),
+    RESERVED("Reserved"),
+    OCCUPIED("Occupied"),
+    BLOCKED("Blocked"),
+    SELECTED("Selected"),
+}
+
+enum class SeatAuditAction(val wireValue: String, val displayLabel: String) {
+    ASSIGN("ASSIGN", "Assigned"),
+    REASSIGN("REASSIGN", "Reassigned"),
+    SWAP("SWAP", "Swapped"),
+    BULK_ASSIGN("BULK_ASSIGN", "Family Bulk Assigned"),
+    BLOCK("BLOCK", "Blocked"),
+    UNBLOCK("UNBLOCK", "Unblocked"),
+    UNASSIGN("UNASSIGN", "Unassigned");
+
+    companion object {
+        fun fromWireValue(raw: String?): SeatAuditAction =
+            entries.firstOrNull {
+                it.wireValue.equals(raw?.trim(), ignoreCase = true) ||
+                    it.name.equals(raw?.trim(), ignoreCase = true)
+            } ?: ASSIGN
+    }
+}
+
+data class BusLayout(
+    val id: String,
+    val tourId: String,
+    val busNumber: String,
+    val busName: String,
+    val layoutType: SeatLayoutType,
+    val totalSeats: Int,
+    val driverName: String? = null,
+)
+
+data class SeatAssignment(
+    val id: String,
+    val seatId: String,
+    val seatLabel: String,
+    val bookingId: String,
+    val bookingPassengerId: String,
+    val passengerName: String,
+    val familyId: String?,
+    val familyName: String?,
+    val paymentStatus: BookingPaymentStatus,
+) {
+    val initials: String
+        get() = passengerName
+            .trim()
+            .split(Regex("\\s+"))
+            .filter { it.isNotBlank() }
+            .take(2)
+            .joinToString("") { it.first().uppercaseChar().toString() }
+            .ifBlank { "PA" }
+}
+
+data class BusSeat(
+    val id: String,
+    val busId: String,
+    val tourId: String,
+    val seatLabel: String,
+    val rowNumber: Int,
+    val seatColumn: Int,
+    val position: SeatPosition,
+    val allocationStatus: SeatAllocationStatus,
+    val blockReason: String? = null,
+    val assignment: SeatAssignment? = null,
+)
+
+data class UnassignedPassenger(
+    val bookingPassengerId: String,
+    val bookingId: String,
+    val passengerName: String,
+    val familyId: String?,
+    val familyName: String?,
+    val paymentStatus: BookingPaymentStatus,
+)
+
+data class SeatAuditLogEntry(
+    val id: String,
+    val tourId: String,
+    val busId: String,
+    val action: SeatAuditAction,
+    val actorUserId: String,
+    val summary: String,
+    val oldSeatLabel: String?,
+    val newSeatLabel: String?,
+    val passengerName: String?,
+    val createdAt: String,
+)
+
+data class BusSeatPlan(
+    val bus: BusLayout,
+    val seats: List<BusSeat>,
+    val unassignedPassengers: List<UnassignedPassenger> = emptyList(),
+    val auditLogs: List<SeatAuditLogEntry> = emptyList(),
+)

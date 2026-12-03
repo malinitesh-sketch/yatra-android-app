@@ -38,7 +38,7 @@ class DefaultTourMembershipRepository(
             var connection: HttpURLConnection? = null
             try {
                 val query = "/rest/v1/tour_memberships?user_id=eq.${session.userId}" +
-                    "&select=id,user_id,tour_id,role,status,assigned_permissions,can_record_payments,assigned_bus_number,joined_at,status_reason," +
+                    "&select=id,user_id,tour_id,role,status,assigned_permissions,can_record_payments,can_manage_seats,assigned_bus_number,joined_at,status_reason," +
                     "tours(id,name,description,start_location,destination,start_date,end_date,status,bus_count,passenger_count)"
                 val url = URL("${config.url}$query")
                 connection = (url.openConnection() as HttpURLConnection).apply {
@@ -105,6 +105,7 @@ class DefaultTourMembershipRepository(
                         rawStatus = row.optString("status"),
                         rawPermissions = rawPermissions,
                         canRecordPayments = row.optBoolean("can_record_payments", false),
+                        canManageSeats = row.optBoolean("can_manage_seats", false),
                         assignedBusNumber = row.optString("assigned_bus_number").ifBlank { null },
                         joinedAt = row.optString("joined_at").ifBlank { null },
                         statusReason = row.optString("status_reason").ifBlank { null },

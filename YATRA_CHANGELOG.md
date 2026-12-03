@@ -145,3 +145,9 @@ All meaningful development tasks and changes are recorded chronologically in thi
 - **Integration Limitations:** Supabase credentials, Android GPS permission/provider, Google Maps key/SDK, and live location upload/realtime service are not configured. UI/domain consent state is local and is not a substitute for server persistence or an active GPS foreground service. Live backend/RLS behavior remains unverified.
 - **Build Result:** SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug` completed on Gradle 9.5 / AGP 9.3.3 / compileSdk 36.
 - **Test Result:** 58 JVM tests across 12 suites passed, zero failures/errors. Added focused freshness labels, consent/expiry, tour-scoped access, role-filtering and navigation cases.
+
+### Phase 7 SQL Policy Correction
+
+- Corrected `location_sessions_update_owner` `WITH CHECK` to pass `bus_number` to `yatra_can_manage_location_session`, matching its signature and the `USING`/insert policies in both SQL files.
+- Confirmed `supabase/schema.sql` Phase 7 section matches `supabase/phase7_location.sql` exactly after trimming the section boundary, with no trailing whitespace.
+- **Verification:** `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS; all 58 JVM tests passed. Gradle 9.5, AGP 9.3.3 and `compileSdk = 36` remain unchanged.

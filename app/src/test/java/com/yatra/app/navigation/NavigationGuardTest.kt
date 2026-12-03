@@ -30,6 +30,7 @@ class NavigationGuardTest {
         role: UserRole,
         status: MembershipStatus = MembershipStatus.APPROVED,
         canRecordPayments: Boolean = false,
+        canManageSeats: Boolean = false,
     ): MembershipResolution.ActiveTourSelected {
         val membership = TourMembership(
             id = "m-1",
@@ -39,6 +40,7 @@ class NavigationGuardTest {
             role = role,
             status = status,
             canRecordPayments = canRecordPayments,
+            canManageSeats = canManageSeats,
         )
         return MembershipResolution.ActiveTourSelected(
             activeMembership = membership,
@@ -62,6 +64,7 @@ class NavigationGuardTest {
             YatraRoute.FamilyDashboard,
             YatraRoute.FamilyBookingList,
             YatraRoute.FamilyBookingDetails,
+            YatraRoute.BusSeatPlanner,
         )
         protected.forEach { route ->
             val resolved = NavigationGuard.resolveAuthorizedRoute(
@@ -153,6 +156,56 @@ class NavigationGuardTest {
                 YatraRoute.FamilyBookingList,
                 auth,
                 activeResolution(UserRole.FAMILY_VIEWER),
+                1_000L,
+            ),
+        )
+    }
+
+    @Test
+    fun onlyAuthorizedRolesCanOpenBusSeatPlanner() {
+        val auth = AuthState.Authenticated(validSession, profile)
+        assertEquals(
+            YatraRoute.BusSeatPlanner,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.BusSeatPlanner,
+                auth,
+                activeResolution(UserRole.SUPER_ADMIN),
+                1_000L,
+            ),
+        )
+        assertEquals(
+            YatraRoute.BusSeatPlanner,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.BusSeatPlanner,
+                auth,
+                activeResolution(UserRole.TEAM_MEMBER, canManageSeats = true),
+                1_000L,
+            ),
+        )
+        assertEquals(
+            YatraRoute.TeamDashboard,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.BusSeatPlanner,
+                auth,
+                activeResolution(UserRole.TEAM_MEMBER, canManageSeats = false),
+                1_000L,
+            ),
+        )
+        assertEquals(
+            YatraRoute.FamilyDashboard,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.BusSeatPlanner,
+                auth,
+                activeResolution(UserRole.FAMILY_VIEWER),
+                1_000L,
+            ),
+        )
+        assertEquals(
+            YatraRoute.DriverDashboard,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.BusSeatPlanner,
+                auth,
+                activeResolution(UserRole.DRIVER),
                 1_000L,
             ),
         )

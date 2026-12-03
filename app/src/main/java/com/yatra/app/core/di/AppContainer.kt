@@ -8,6 +8,8 @@ import com.yatra.app.auth.domain.repository.AuthRepository
 import com.yatra.app.core.config.SupabaseConfig
 import com.yatra.app.familybooking.data.SupabaseFamilyBookingRepository
 import com.yatra.app.familybooking.domain.repository.FamilyBookingRepository
+import com.yatra.app.seatplanner.data.SupabaseSeatPlannerRepository
+import com.yatra.app.seatplanner.domain.repository.SeatPlannerRepository
 import com.yatra.app.tourselection.data.DefaultTourMembershipRepository
 import com.yatra.app.tourselection.domain.repository.TourMembershipRepository
 
@@ -30,6 +32,10 @@ class AppContainer(context: Context) {
     )
 
     val familyBookingRepository: FamilyBookingRepository = SupabaseFamilyBookingRepository(
+        config = supabaseConfig,
+    )
+
+    val seatPlannerRepository: SeatPlannerRepository = SupabaseSeatPlannerRepository(
         config = supabaseConfig,
     )
 }

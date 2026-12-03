@@ -2,16 +2,16 @@
 
 ## LATEST HANDOVER
 
-- **Current phase:** PHASE 4 - FAMILY BOOKING & CASH-ONLY PAYMENTS (COMPLETE)
-- **Last completed task:** Implemented family booking/payment foundation and verified Phase 4 unit tests plus debug APK build.
-- **Current task:** Apply the SQL to a non-production Supabase project and verify server-side payment rollups, audit immutability and RLS.
-- **Build status:** SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug`; 43 unit tests passed, zero failures/errors; debug APK generated.
+- **Current phase:** PHASE 5 - 2D BUS SEAT PLANNER & REASSIGNMENT AUDIT (COMPLETE)
+- **Last completed task:** Merged Phase 4 (cash-only payments & family bookings) and Phase 5 (2D bus seat planner, atomic reassignment/swap, audit trail, `can_manage_seats` enforcement, idempotent `supabase/phase5_seats.sql`).
+- **Current task:** Begin Phase 6 (Interactive 3D Bus Interior View) on branch `phase-6-seats-3d`.
+- **Build status:** SUCCESS - AGP 9.3.3 / Gradle 9.5; 50 JVM unit tests pass across 11 suites; debug APK built (`app/build/outputs/apk/debug/app-debug.apk`).
 - **Important blockers:**
-  - Supabase URL/key are not configured; Phase 4 SQL source is not applied to a live project, so database/RLS behavior remains unverified.
+  - Supabase URL/key are not configured in `local.properties`; live backend SQL (`schema.sql`, `phase4_booking_payments.sql`, `phase5_seats.sql`) and RLS have not been exercised against a live Supabase instance.
   - No Android emulator or connected device is available for runtime UI/instrumentation verification.
   - DNS access to `dl.google.com` may be unavailable; cached dependencies or working repository access are required.
   - SDK tooling prints a non-blocking SDK XML v4 compatibility warning.
-- **Exact next action:** Apply `supabase/schema.sql` followed by `supabase/phase4_booking_payments.sql` to a non-production Supabase project and verify payment rollups, audit immutability and RLS; keep Phase 2 device UI verification open.
+- **Exact next action:** Implement Phase 6 (Interactive 3D Bus Interior View with 2D/3D toggle and graceful 2D fallback) on `phase-6-seats-3d`.
 
 ## 1. Project Overview
 

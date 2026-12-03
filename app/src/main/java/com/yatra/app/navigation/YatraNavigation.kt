@@ -31,6 +31,10 @@ import com.yatra.app.familybooking.presentation.FamilyBookingViewModel
 import com.yatra.app.permissions.PermissionEvaluator
 import com.yatra.app.profile.presentation.UserProfileScreen
 import com.yatra.app.roles.UserRole
+import com.yatra.app.seatplanner.domain.repository.SeatPlannerRepository
+import com.yatra.app.seatplanner.presentation.SeatPlannerScreen
+import com.yatra.app.seatplanner.presentation.SeatPlannerUiState
+import com.yatra.app.seatplanner.presentation.SeatPlannerViewModel
 import com.yatra.app.tourselection.domain.MembershipResolution
 import com.yatra.app.tourselection.domain.repository.TourMembershipRepository
 import com.yatra.app.tourselection.presentation.AccessRestrictedScreen
@@ -60,6 +64,7 @@ fun YatraNavHost(
         authRepository = container.authRepository,
         membershipRepository = container.tourMembershipRepository,
         familyBookingRepository = container.familyBookingRepository,
+        seatPlannerRepository = container.seatPlannerRepository,
     )
 }
 
@@ -70,6 +75,7 @@ fun YatraRootNavHost(
     authRepository: AuthRepository,
     membershipRepository: TourMembershipRepository,
     familyBookingRepository: FamilyBookingRepository? = null,
+    seatPlannerRepository: SeatPlannerRepository? = null,
 ) {
     val sessionViewModel: SessionViewModel = viewModel(
         factory = SessionViewModel.factory(authRepository, membershipRepository),
@@ -88,6 +94,9 @@ fun YatraRootNavHost(
     )
     val familyBookingViewModel: FamilyBookingViewModel? = familyBookingRepository?.let { repository ->
         viewModel(factory = FamilyBookingViewModel.factory(repository))
+    }
+    val seatPlannerViewModel: SeatPlannerViewModel? = seatPlannerRepository?.let { repository ->
+        viewModel(factory = SeatPlannerViewModel.factory(repository))
     }
 
     val sessionState by sessionViewModel.uiState.collectAsStateWithLifecycle()
@@ -140,6 +149,11 @@ fun YatraRootNavHost(
                 familyBookingViewModel?.loadBookings(authenticatedSession, activeMembership)
             }
         }
+        if (guardedRoute == YatraRoute.BusSeatPlanner) {
+            if (authenticatedSession != null && activeMembership != null) {
+                seatPlannerViewModel?.loadPlans(authenticatedSession, activeMembership)
+            }
+        }
     }
 
     BackHandler(enabled = guardedRoute != YatraRoute.Splash && guardedRoute != YatraRoute.Welcome) {
@@ -152,7 +166,9 @@ fun YatraRootNavHost(
             YatraRoute.Login -> onNavigate(YatraRoute.Welcome)
             YatraRoute.UserProfile -> onNavigate(lastAuthorizedNonProfileRoute)
             YatraRoute.FamilyBookingDetails -> onNavigate(YatraRoute.FamilyBookingList)
-            YatraRoute.FamilyBookingList -> onNavigate(
+            YatraRoute.FamilyBookingList,
+            YatraRoute.BusSeatPlanner,
+            -> onNavigate(
                 NavigationGuard.defaultPostAuthDestination(sessionState.membershipResolution),
             )
             YatraRoute.JoinTour -> {
@@ -356,6 +372,7 @@ fun YatraRootNavHost(
                         onSwitchTour = onSwitchTour,
                         onLogout = onLogout,
                         onOpenFamilyBookings = { onNavigate(YatraRoute.FamilyBookingList) },
+                        onOpenSeatPlanner = { onNavigate(YatraRoute.BusSeatPlanner) },
                     )
                     UserRole.TEAM_MEMBER -> TeamDashboardScreen(
                         profile = auth.profile,
@@ -367,6 +384,7 @@ fun YatraRootNavHost(
                         onSwitchTour = onSwitchTour,
                         onLogout = onLogout,
                         onOpenFamilyBookings = { onNavigate(YatraRoute.FamilyBookingList) },
+                        onOpenSeatPlanner = { onNavigate(YatraRoute.BusSeatPlanner) },
                     )
                     UserRole.DRIVER -> DriverDashboardScreen(
                         profile = auth.profile,
@@ -468,5 +486,58 @@ fun YatraRootNavHost(
                     )
                 }
             }
+
+        YatraRoute.BusSeatPlanner -> {
+            val auth = authenticatedSession
+            val active = sessionState.membershipResolution as? MembershipResolution.ActiveTourSelected
+            val viewModel = seatPlannerViewModel
+            val tourTitle = active?.activeTour?.name ?: active?.activeMembership?.tourName ?: "Selected tour"
+            if (auth != null && active != null && viewModel != null) {
+                val state by viewModel.uiState.collectAsStateWithLifecycle()
+                SeatPlannerScreen(
+                    tourName = tourTitle,
+                    state = state,
+                    onBack = {
+                        onNavigate(NavigationGuard.defaultPostAuthDestination(sessionState.membershipResolution))
+                    },
+                    onRetry = { viewModel.refresh(auth, active.activeMembership) },
+                    onSelectBus = viewModel::selectBus,
+                    onSearchQueryChange = viewModel::updateSearchQuery,
+                    onSeatTap = { seat -> viewModel.onSeatTapped(auth, active.activeMembership, seat) },
+                    onDismissInspector = viewModel::dismissInspector,
+                    onStartReassign = viewModel::startReassignMode,
+                    onCancelReassign = viewModel::cancelReassignMode,
+                    onToggleBulkMode = viewModel::toggleBulkSelectionMode,
+                    onAssignSingleSeat = { seatId, passenger ->
+                        viewModel.assignSingleSeat(auth, active.activeMembership, seatId, passenger)
+                    },
+                    onBulkAssignFamily = { passengers ->
+                        viewModel.bulkAssignFamilySeats(auth, active.activeMembership, passengers)
+                    },
+                    onSetSeatBlocked = { seatId, blocked, reason ->
+                        viewModel.setSeatBlocked(auth, active.activeMembership, seatId, blocked, reason)
+                    },
+                )
+            } else {
+                SeatPlannerScreen(
+                    tourName = tourTitle,
+                    state = SeatPlannerUiState(errorMessage = "2D bus seat planner service is unavailable."),
+                    onBack = {
+                        onNavigate(NavigationGuard.defaultPostAuthDestination(sessionState.membershipResolution))
+                    },
+                    onRetry = {},
+                    onSelectBus = {},
+                    onSearchQueryChange = {},
+                    onSeatTap = {},
+                    onDismissInspector = {},
+                    onStartReassign = {},
+                    onCancelReassign = {},
+                    onToggleBulkMode = {},
+                    onAssignSingleSeat = { _, _ -> },
+                    onBulkAssignFamily = {},
+                    onSetSeatBlocked = { _, _, _ -> },
+                )
+            }
+        }
     }
 }

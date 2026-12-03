@@ -27,6 +27,7 @@ class MainActivity : ComponentActivity() {
                     authRepository = appContainer.authRepository,
                     membershipRepository = appContainer.tourMembershipRepository,
                     familyBookingRepository = appContainer.familyBookingRepository,
+                    seatPlannerRepository = appContainer.seatPlannerRepository,
                 )
             }
         }

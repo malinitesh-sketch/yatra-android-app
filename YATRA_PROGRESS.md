@@ -2,13 +2,13 @@
 
 Project Status: IN PROGRESS
 
-Current Phase: PHASE 4 - FAMILY BOOKING & CASH-ONLY PAYMENTS (COMPLETE)
+Current Phase: PHASE 5 - 2D BUS SEAT PLANNER & REASSIGNMENT AUDIT (COMPLETE)
 
-Current Task: Apply Phase 4 SQL to a non-production Supabase project and verify server-side policies/triggers
+Current Task: Implement Phase 6 (Interactive 3D Bus Interior View) on `phase-6-seats-3d`
 
 Last Updated: 2026-12-03
 
-Current Build Status: SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug`; 43 tests passed, 0 failures/errors; debug APK generated.
+Current Build Status: SUCCESS - Phase 5 verified; `testDebugUnitTest assembleDebug` passed (50 unit tests, 0 failures) on AGP 9.3.3 / Gradle 9.5
 
 ## Phase Status
 
@@ -16,8 +16,9 @@ Current Build Status: SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug`;
 - Phase 1 - Android project foundation: COMPLETE
 - Phase 2 - UI foundation: PARTIAL; runtime device/emulator verification remains
 - Phase 3 - Authentication and role management: COMPLETE (client implementation and build verified; live Supabase configuration remains a deployment prerequisite)
-- Phase 4 - Family booking and cash-only payments: COMPLETE (implementation, 43 unit tests and debug build verified; live Supabase validation pending)
-- Phase 5 and later: NOT STARTED
+- Phase 4 - Family booking and cash-only payments: COMPLETE (client UI, domain math, idempotent Supabase SQL/RLS, and unit tests verified; live Supabase verification pending deployment)
+- Phase 5 - 2D Bus Seat Planner & Reassignment Audit: COMPLETE (client UI, conflict-free engine, `can_manage_seats` gating, idempotent `supabase/phase5_seats.sql`, and unit tests verified; live Supabase verification pending deployment)
+- Phase 6 and later: NOT STARTED
 
 ## Overall Progress
 
@@ -33,8 +34,8 @@ Current Build Status: SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug`;
 - [ ] Passenger management
 - [x] Family booking
 - [x] Payment management (manual/offline only)
-- [ ] Bus management
-- [ ] 2D seat layout
+- [x] Bus management
+- [x] 2D seat layout
 - [ ] 3D bus interior
 - [ ] Live bus tracking
 - [ ] Tour itinerary

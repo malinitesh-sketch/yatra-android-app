@@ -23,6 +23,7 @@ fun AdminDashboardScreen(
     onSwitchTour: () -> Unit,
     onLogout: () -> Unit,
     onOpenFamilyBookings: () -> Unit,
+    onOpenSeatPlanner: () -> Unit = {},
 ) {
     val modules = listOf(
         DashboardModuleItem(
@@ -67,6 +68,12 @@ fun AdminDashboardScreen(
             modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
         ) {
             Text("Family Bookings & Cash Payments")
+        }
+        Button(
+            onClick = onOpenSeatPlanner,
+            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+        ) {
+            Text("2D Bus Seat Planner")
         }
         modules.forEach { DashboardModulePlaceholderCard(it) }
     }

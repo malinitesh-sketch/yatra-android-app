@@ -27,6 +27,7 @@ fun TeamDashboardScreen(
     onSwitchTour: () -> Unit,
     onLogout: () -> Unit,
     onOpenFamilyBookings: () -> Unit,
+    onOpenSeatPlanner: () -> Unit = {},
 ) {
     RoleDashboardScaffold(
         roleTitle = "Team Dashboard",
@@ -44,6 +45,14 @@ fun TeamDashboardScreen(
                 modifier = Modifier.fillMaxWidth().padding(vertical = 8.dp),
             ) {
                 Text("Family Bookings & Cash Payments")
+            }
+        }
+        if (Permission.SEAT_ASSIGN in assignedPermissions || Permission.SEAT_VIEW in assignedPermissions) {
+            Button(
+                onClick = onOpenSeatPlanner,
+                modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+            ) {
+                Text("2D Bus Seat Planner")
             }
         }
         Text(

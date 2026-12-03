@@ -38,8 +38,8 @@ fun AdminDashboardScreen(
         ),
         DashboardModuleItem(
             title = "2D & 3D Seat Allocation",
-            description = "Configure bus layouts and assign seats separately from payment status.",
-            phaseLabel = "Planned for Phase 7",
+            description = "Configure bus layouts, switch 2D/3D views, and assign seats separately from payment status.",
+            phaseLabel = "Available",
         ),
         DashboardModuleItem(
             title = "Team Permissions & Broadcast Alerts",
@@ -73,7 +73,7 @@ fun AdminDashboardScreen(
             onClick = onOpenSeatPlanner,
             modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
         ) {
-            Text("2D Bus Seat Planner")
+            Text("2D & 3D Bus Seat Planner")
         }
         modules.forEach { DashboardModulePlaceholderCard(it) }
     }

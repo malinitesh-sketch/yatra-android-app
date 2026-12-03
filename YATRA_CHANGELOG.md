@@ -100,3 +100,32 @@ All meaningful development tasks and changes are recorded chronologically in thi
   - Created idempotent `supabase/phase5_seats.sql` with `buses`, `seats`, `seat_assignments`, unique double-booking constraints, `assign_or_reassign_seat`, `bulk_assign_family_seats`, `set_seat_blocked` RPCs, `audit_logs` triggers, and `tour_id`-scoped RLS (`DROP POLICY IF EXISTS` before `CREATE POLICY`).
 - **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3; `app/build/outputs/apk/debug/app-debug.apk` built).
 - **Test Result:** 50 JVM unit tests passed across 11 test suites (0 failures, 0 errors, 0 skipped), including 6 new `SeatPlannerEngineTest` cases plus new `PermissionEvaluatorTest` and `NavigationGuardTest` cases.
+
+
+---
+
+## [PHASE 6] - 2026-12-03
+
+- **Task ID:** PHASE 6 INTERACTIVE 3D BUS INTERIOR VIEW
+- **Task Name:** 2D/3D Segmented Toggle, Interactive 3D Cabin Visualization, Low-Memory Fallback, and Sync Tests (`phase-6-seats-3d`)
+- **Files Created:**
+  - `app/src/main/java/com/yatra/app/seatplanner/presentation/BusInterior3DView.kt`
+  - `app/src/test/java/com/yatra/app/seatplanner/presentation/SeatPlanner3DStateTest.kt`
+- **Files Modified:**
+  - `app/src/main/java/com/yatra/app/seatplanner/domain/model/SeatModels.kt`
+  - `app/src/main/java/com/yatra/app/seatplanner/presentation/SeatPlannerViewModel.kt`
+  - `app/src/main/java/com/yatra/app/seatplanner/presentation/SeatPlannerScreen.kt`
+  - `app/src/main/java/com/yatra/app/navigation/YatraNavigation.kt`
+  - `app/src/main/java/com/yatra/app/ui/screens/dashboards/AdminDashboardScreen.kt`
+  - `app/src/main/java/com/yatra/app/ui/screens/dashboards/TeamDashboardScreen.kt`
+  - `YATRA_MASTER_CONTEXT.md`
+  - `YATRA_PROGRESS.md`
+  - `YATRA_CHANGELOG.md`
+- **Files Deleted:** NONE
+- **Implementation Details:**
+  - Added `SeatViewMode` (`TWO_D`, `THREE_D`) and `CabinCameraState` (clamped pitch, yaw, and zoom with reset) to `SeatModels.kt` and `SeatPlannerViewModel.kt`.
+  - Added top `2D View | 3D View` segmented toggle in `SeatPlannerScreen.kt`, preserving active bus, passenger search highlights, reassign/bulk modes, and selected seat across switches.
+  - Built native Compose `BusInterior3DView` with `graphicsLayer` 3D perspective stage, front windshield + driver cockpit, center aisle, raised 3D seats (`Seat3DChair`) with initials/avatars and the 5 shared status states (`AVAILABLE`, `RESERVED`, `OCCUPIED`, `BLOCKED`, `SELECTED`), touch pinch/rotate + button controls, and automatic low-memory fallback (`isDeviceLowMemory` / `triggerLowMemoryFallback`) back to 2D View with a user-visible fallback banner.
+  - Tapping any 3D seat opens the shared `SeatInspectorSheetContent` bottom sheet.
+- **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3, `compileSdk = 36`; `app/build/outputs/apk/debug/app-debug.apk` built).
+- **Test Result:** 54 JVM unit tests passed across 12 test suites (0 failures, 0 errors, 0 skipped), including 3 new `SeatPlanner3DStateTest` cases for 2D/3D selection sync, camera bounds/reset, and low-memory 2D fallback.

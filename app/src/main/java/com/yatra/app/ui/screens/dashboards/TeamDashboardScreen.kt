@@ -52,7 +52,7 @@ fun TeamDashboardScreen(
                 onClick = onOpenSeatPlanner,
                 modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
             ) {
-                Text("2D Bus Seat Planner")
+                Text("2D & 3D Bus Seat Planner")
             }
         }
         Text(

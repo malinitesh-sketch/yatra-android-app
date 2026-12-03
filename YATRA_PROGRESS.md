@@ -2,13 +2,13 @@
 
 Project Status: IN PROGRESS
 
-Current Phase: PHASE 5 - 2D BUS SEAT PLANNER & REASSIGNMENT AUDIT (COMPLETE)
+Current Phase: PHASE 6 - INTERACTIVE 3D BUS INTERIOR VIEW (COMPLETE on branch `phase-6-seats-3d`)
 
-Current Task: Implement Phase 6 (Interactive 3D Bus Interior View) on `phase-6-seats-3d`
+Current Task: Review/merge `phase-6-seats-3d` into `main` and prepare Phase 7
 
 Last Updated: 2026-12-03
 
-Current Build Status: SUCCESS - Phase 5 verified; `testDebugUnitTest assembleDebug` passed (50 unit tests, 0 failures) on AGP 9.3.3 / Gradle 9.5
+Current Build Status: SUCCESS - Phase 6 verified; `testDebugUnitTest assembleDebug` passed (54 unit tests, 0 failures) on AGP 9.3.3 / Gradle 9.5
 
 ## Phase Status
 
@@ -18,7 +18,8 @@ Current Build Status: SUCCESS - Phase 5 verified; `testDebugUnitTest assembleDeb
 - Phase 3 - Authentication and role management: COMPLETE (client implementation and build verified; live Supabase configuration remains a deployment prerequisite)
 - Phase 4 - Family booking and cash-only payments: COMPLETE (client UI, domain math, idempotent Supabase SQL/RLS, and unit tests verified; live Supabase verification pending deployment)
 - Phase 5 - 2D Bus Seat Planner & Reassignment Audit: COMPLETE (client UI, conflict-free engine, `can_manage_seats` gating, idempotent `supabase/phase5_seats.sql`, and unit tests verified; live Supabase verification pending deployment)
-- Phase 6 and later: NOT STARTED
+- Phase 6 - Interactive 3D Bus Interior View: COMPLETE on branch `phase-6-seats-3d` (2D/3D toggle, interactive 3D cabin perspective, camera controls, low-memory 2D fallback, and 2D/3D state sync tests verified)
+- Phase 7 and later: NOT STARTED
 
 ## Overall Progress
 
@@ -36,7 +37,7 @@ Current Build Status: SUCCESS - Phase 5 verified; `testDebugUnitTest assembleDeb
 - [x] Payment management (manual/offline only)
 - [x] Bus management
 - [x] 2D seat layout
-- [ ] 3D bus interior
+- [x] 3D bus interior
 - [ ] Live bus tracking
 - [ ] Tour itinerary
 - [ ] Family portal

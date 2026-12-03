@@ -32,6 +32,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -39,6 +40,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -50,6 +52,7 @@ import com.yatra.app.seatplanner.domain.SeatPlannerEngine
 import com.yatra.app.seatplanner.domain.model.BusSeat
 import com.yatra.app.seatplanner.domain.model.BusSeatPlan
 import com.yatra.app.seatplanner.domain.model.SeatAuditLogEntry
+import com.yatra.app.seatplanner.domain.model.SeatViewMode
 import com.yatra.app.seatplanner.domain.model.SeatVisualState
 import com.yatra.app.seatplanner.domain.model.UnassignedPassenger
 import com.yatra.app.ui.components.YatraEmptyState
@@ -92,8 +95,21 @@ fun SeatPlannerScreen(
     onAssignSingleSeat: (seatId: String, passenger: UnassignedPassenger) -> Unit,
     onBulkAssignFamily: (passengers: List<UnassignedPassenger>) -> Unit,
     onSetSeatBlocked: (seatId: String, blocked: Boolean, reason: String?) -> Unit,
+    onSetViewMode: (SeatViewMode) -> Unit = {},
+    onRotateCamera: (deltaYaw: Float, deltaPitch: Float) -> Unit = { _, _ -> },
+    onZoomCamera: (deltaZoom: Float) -> Unit = {},
+    onResetCamera: () -> Unit = {},
+    onLowMemoryDetected: (String) -> Unit = {},
+    onDismissFallbackNotice: () -> Unit = {},
 ) {
     var showBulkFamilyDialog by rememberSaveable { mutableStateOf(false) }
+    val context = LocalContext.current
+
+    LaunchedEffect(state.viewMode) {
+        if (state.viewMode == SeatViewMode.THREE_D && isDeviceLowMemory(context)) {
+            onLowMemoryDetected("Switched to 2D View automatically due to low device memory.")
+        }
+    }
 
     val activePlan = state.activePlan
 
@@ -146,6 +162,35 @@ fun SeatPlannerScreen(
                         )
 
                         BusSummaryBanner(plan = activePlan)
+
+                        SeatViewModeToggle(
+                            selectedMode = state.viewMode,
+                            onSelectMode = onSetViewMode,
+                        )
+
+                        state.fallbackNotice?.let { notice ->
+                            Surface(
+                                modifier = Modifier.fillMaxWidth(),
+                                shape = RoundedCornerShape(YatraSpacing.cornerMedium),
+                                color = WarningContainer,
+                            ) {
+                                Row(
+                                    modifier = Modifier.padding(YatraSpacing.medium),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.SpaceBetween,
+                                ) {
+                                    Text(
+                                        text = notice,
+                                        style = MaterialTheme.typography.bodyMedium,
+                                        color = Navy,
+                                        modifier = Modifier.weight(1f),
+                                    )
+                                    TextButton(onClick = onDismissFallbackNotice) {
+                                        Text("Dismiss")
+                                    }
+                                }
+                            }
+                        }
 
                         state.errorMessage?.let {
                             Surface(
@@ -235,12 +280,26 @@ fun SeatPlannerScreen(
 
                         SeatLegendRow()
 
-                        CoachFloorplanCard(
-                            plan = activePlan,
-                            selectedSeatIds = state.selectedSeatIds,
-                            highlightedSeatIds = state.searchMatchingSeatIds,
-                            onSeatTap = onSeatTap,
-                        )
+                        if (state.viewMode == SeatViewMode.THREE_D) {
+                            BusInterior3DView(
+                                plan = activePlan,
+                                cameraState = state.cameraState,
+                                selectedSeatIds = state.selectedSeatIds,
+                                highlightedSeatIds = state.searchMatchingSeatIds,
+                                onSeatTap = onSeatTap,
+                                onRotateCamera = onRotateCamera,
+                                onZoomCamera = onZoomCamera,
+                                onResetCamera = onResetCamera,
+                                onFallbackTo2D = { onSetViewMode(SeatViewMode.TWO_D) },
+                            )
+                        } else {
+                            CoachFloorplanCard(
+                                plan = activePlan,
+                                selectedSeatIds = state.selectedSeatIds,
+                                highlightedSeatIds = state.searchMatchingSeatIds,
+                                onSeatTap = onSeatTap,
+                            )
+                        }
 
                         AuditLogSection(logs = activePlan.auditLogs)
                     }
@@ -509,6 +568,47 @@ private fun CoachFloorplanCard(
 }
 
 @Composable
+private fun SeatViewModeToggle(
+    selectedMode: SeatViewMode,
+    onSelectMode: (SeatViewMode) -> Unit,
+) {
+    Surface(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(YatraSpacing.cornerMedium),
+        color = MaterialTheme.colorScheme.surfaceVariant,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+    ) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
+        ) {
+            SeatViewMode.entries.forEach { mode ->
+                val selected = mode == selectedMode
+                Surface(
+                    modifier = Modifier
+                        .weight(1f)
+                        .clickable { onSelectMode(mode) }
+                        .semantics { contentDescription = "Switch to ${mode.displayLabel}" },
+                    shape = RoundedCornerShape(YatraSpacing.cornerSmall),
+                    color = if (selected) Navy else Color.Transparent,
+                ) {
+                    Text(
+                        text = mode.displayLabel,
+                        modifier = Modifier.padding(vertical = 10.dp),
+                        textAlign = TextAlign.Center,
+                        style = MaterialTheme.typography.labelLarge,
+                        fontWeight = FontWeight.SemiBold,
+                        color = if (selected) YatraSurface else MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
 private fun SeatTile(
     seat: BusSeat,
     visualState: SeatVisualState,
@@ -516,18 +616,12 @@ private fun SeatTile(
     modifier: Modifier = Modifier,
     onClick: () -> Unit,
 ) {
-    val (bg, fg, borderColor) = when (visualState) {
-        SeatVisualState.AVAILABLE -> Triple(SuccessContainer, Success, Success.copy(alpha = 0.45f))
-        SeatVisualState.RESERVED -> Triple(WarningContainer, Warning, Warning.copy(alpha = 0.6f))
-        SeatVisualState.OCCUPIED -> Triple(MaterialTheme.colorScheme.secondaryContainer, Navy, SkyBlue.copy(alpha = 0.6f))
-        SeatVisualState.BLOCKED -> Triple(BlockedContainer, Blocked, Blocked.copy(alpha = 0.5f))
-        SeatVisualState.SELECTED -> Triple(Orange, Navy, Navy)
-    }
+    val palette = seatVisualPalette(visualState)
 
     val finalBorder = if (isSearchMatch) {
         BorderStroke(2.5.dp, Navy)
     } else {
-        BorderStroke(if (visualState == SeatVisualState.SELECTED) 2.dp else 1.dp, borderColor)
+        BorderStroke(if (visualState == SeatVisualState.SELECTED) 2.dp else 1.dp, palette.border)
     }
 
     val subLabel = when {
@@ -544,7 +638,7 @@ private fun SeatTile(
                 contentDescription = "Seat ${seat.seatLabel} ${visualState.displayLabel} ${seat.assignment?.passengerName.orEmpty()}"
             },
         shape = RoundedCornerShape(YatraSpacing.cornerSmall),
-        color = bg,
+        color = palette.background,
         border = finalBorder,
     ) {
         Column(
@@ -558,13 +652,13 @@ private fun SeatTile(
                 text = seat.seatLabel,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
-                color = fg,
+                color = palette.foreground,
                 maxLines = 1,
             )
             Text(
                 text = subLabel,
                 style = MaterialTheme.typography.labelSmall,
-                color = fg,
+                color = palette.foreground,
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
             )

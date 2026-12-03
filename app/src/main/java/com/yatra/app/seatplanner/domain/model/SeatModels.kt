@@ -122,6 +122,40 @@ data class SeatAuditLogEntry(
     val createdAt: String,
 )
 
+enum class SeatViewMode(val displayLabel: String) {
+    TWO_D("2D View"),
+    THREE_D("3D View"),
+}
+
+data class CabinCameraState(
+    val pitchDegrees: Float = DEFAULT_PITCH,
+    val yawDegrees: Float = DEFAULT_YAW,
+    val zoomScale: Float = DEFAULT_ZOOM,
+) {
+    fun rotateBy(deltaYaw: Float, deltaPitch: Float = 0f): CabinCameraState = copy(
+        yawDegrees = (yawDegrees + deltaYaw).coerceIn(MIN_YAW, MAX_YAW),
+        pitchDegrees = (pitchDegrees + deltaPitch).coerceIn(MIN_PITCH, MAX_PITCH),
+    )
+
+    fun zoomBy(deltaZoom: Float): CabinCameraState = copy(
+        zoomScale = (zoomScale + deltaZoom).coerceIn(MIN_ZOOM, MAX_ZOOM),
+    )
+
+    fun reset(): CabinCameraState = CabinCameraState()
+
+    companion object {
+        const val DEFAULT_PITCH = 26f
+        const val DEFAULT_YAW = 0f
+        const val DEFAULT_ZOOM = 1.0f
+        const val MIN_PITCH = 8f
+        const val MAX_PITCH = 42f
+        const val MIN_YAW = -24f
+        const val MAX_YAW = 24f
+        const val MIN_ZOOM = 0.82f
+        const val MAX_ZOOM = 1.25f
+    }
+}
+
 data class BusSeatPlan(
     val bus: BusLayout,
     val seats: List<BusSeat>,

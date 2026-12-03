@@ -517,6 +517,12 @@ fun YatraRootNavHost(
                     onSetSeatBlocked = { seatId, blocked, reason ->
                         viewModel.setSeatBlocked(auth, active.activeMembership, seatId, blocked, reason)
                     },
+                    onSetViewMode = viewModel::setViewMode,
+                    onRotateCamera = viewModel::rotateCamera,
+                    onZoomCamera = viewModel::zoomCamera,
+                    onResetCamera = viewModel::resetCamera,
+                    onLowMemoryDetected = viewModel::triggerLowMemoryFallback,
+                    onDismissFallbackNotice = viewModel::dismissFallbackNotice,
                 )
             } else {
                 SeatPlannerScreen(

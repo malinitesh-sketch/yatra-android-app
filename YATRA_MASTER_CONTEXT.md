@@ -2,16 +2,16 @@
 
 ## LATEST HANDOVER
 
-- **Current phase:** PHASE 5 - 2D BUS SEAT PLANNER & REASSIGNMENT AUDIT (COMPLETE)
-- **Last completed task:** Merged Phase 4 (cash-only payments & family bookings) and Phase 5 (2D bus seat planner, atomic reassignment/swap, audit trail, `can_manage_seats` enforcement, idempotent `supabase/phase5_seats.sql`).
-- **Current task:** Begin Phase 6 (Interactive 3D Bus Interior View) on branch `phase-6-seats-3d`.
-- **Build status:** SUCCESS - AGP 9.3.3 / Gradle 9.5; 50 JVM unit tests pass across 11 suites; debug APK built (`app/build/outputs/apk/debug/app-debug.apk`).
+- **Current phase:** PHASE 6 - INTERACTIVE 3D BUS INTERIOR VIEW (COMPLETE on branch `phase-6-seats-3d`)
+- **Last completed task:** Added top `2D View | 3D View` segmented toggle on `SeatPlannerScreen.kt`, interactive 3D perspective cabin stage (`BusInterior3DView.kt`) with front windshield + driver cockpit, center aisle, raised 3D seats with initials/avatars, camera rotate/zoom/reset controls & touch gestures, automatic low-memory fallback to 2D View, 2D/3D selection sync tests (`SeatPlanner3DStateTest`), and verified 54 passing JVM unit tests + debug APK.
+- **Current task:** Review/merge `phase-6-seats-3d` into `main`, then proceed to Phase 7 (Live Bus Tracking & Tour Itinerary).
+- **Build status:** SUCCESS - AGP 9.3.3 / Gradle 9.5 (`compileSdk = 36`); 54 JVM unit tests pass across 12 suites; debug APK built (`app/build/outputs/apk/debug/app-debug.apk`).
 - **Important blockers:**
   - Supabase URL/key are not configured in `local.properties`; live backend SQL (`schema.sql`, `phase4_booking_payments.sql`, `phase5_seats.sql`) and RLS have not been exercised against a live Supabase instance.
   - No Android emulator or connected device is available for runtime UI/instrumentation verification.
   - DNS access to `dl.google.com` may be unavailable; cached dependencies or working repository access are required.
   - SDK tooling prints a non-blocking SDK XML v4 compatibility warning.
-- **Exact next action:** Implement Phase 6 (Interactive 3D Bus Interior View with 2D/3D toggle and graceful 2D fallback) on `phase-6-seats-3d`.
+- **Exact next action:** Merge `phase-6-seats-3d` into `main` after review, then begin Phase 7 (Live Bus Tracking & Route Itinerary).
 
 ## 1. Project Overview
 

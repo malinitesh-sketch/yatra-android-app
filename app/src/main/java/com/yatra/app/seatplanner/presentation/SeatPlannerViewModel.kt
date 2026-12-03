@@ -10,6 +10,8 @@ import com.yatra.app.permissions.PermissionEvaluator
 import com.yatra.app.seatplanner.domain.SeatPlannerEngine
 import com.yatra.app.seatplanner.domain.model.BusSeat
 import com.yatra.app.seatplanner.domain.model.BusSeatPlan
+import com.yatra.app.seatplanner.domain.model.CabinCameraState
+import com.yatra.app.seatplanner.domain.model.SeatViewMode
 import com.yatra.app.seatplanner.domain.model.UnassignedPassenger
 import com.yatra.app.seatplanner.domain.repository.SeatPlannerRepository
 import com.yatra.app.tourselection.domain.model.TourMembership
@@ -31,6 +33,10 @@ data class SeatPlannerUiState(
     val reassignSourceSeatId: String? = null,
     val bulkSelectionMode: Boolean = false,
     val selectedBulkSeatIds: Set<String> = emptySet(),
+    val viewMode: SeatViewMode = SeatViewMode.TWO_D,
+    val cameraState: CabinCameraState = CabinCameraState(),
+    val isLowMemoryFallback: Boolean = false,
+    val fallbackNotice: String? = null,
     val isLoading: Boolean = false,
     val isSubmitting: Boolean = false,
     val errorMessage: String? = null,
@@ -64,9 +70,10 @@ data class SeatPlannerUiState(
 
 class SeatPlannerViewModel(
     private val repository: SeatPlannerRepository,
+    initialState: SeatPlannerUiState = SeatPlannerUiState(),
 ) : ViewModel() {
 
-    private val mutableUiState = MutableStateFlow(SeatPlannerUiState())
+    private val mutableUiState = MutableStateFlow(initialState)
     val uiState: StateFlow<SeatPlannerUiState> = mutableUiState.asStateFlow()
 
     fun loadPlans(session: AuthSession, membership: TourMembership) {
@@ -153,6 +160,48 @@ class SeatPlannerViewModel(
 
     fun updateSearchQuery(query: String) {
         mutableUiState.update { it.copy(searchQuery = query) }
+    }
+
+    fun setViewMode(mode: SeatViewMode) {
+        mutableUiState.update { state ->
+            if (mode == SeatViewMode.THREE_D && state.isLowMemoryFallback) {
+                state.copy(
+                    viewMode = SeatViewMode.TWO_D,
+                    fallbackNotice = "3D Cabin View is disabled on low-memory/constrained rendering; showing 2D View.",
+                )
+            } else {
+                state.copy(
+                    viewMode = mode,
+                    fallbackNotice = if (mode == SeatViewMode.THREE_D) null else state.fallbackNotice,
+                )
+            }
+        }
+    }
+
+    fun rotateCamera(deltaYaw: Float, deltaPitch: Float = 0f) {
+        mutableUiState.update { it.copy(cameraState = it.cameraState.rotateBy(deltaYaw, deltaPitch)) }
+    }
+
+    fun zoomCamera(deltaZoom: Float) {
+        mutableUiState.update { it.copy(cameraState = it.cameraState.zoomBy(deltaZoom)) }
+    }
+
+    fun resetCamera() {
+        mutableUiState.update { it.copy(cameraState = it.cameraState.reset()) }
+    }
+
+    fun triggerLowMemoryFallback(reason: String = "Switched to 2D View automatically due to low-memory or rendering limits.") {
+        mutableUiState.update {
+            it.copy(
+                viewMode = SeatViewMode.TWO_D,
+                isLowMemoryFallback = true,
+                fallbackNotice = reason,
+            )
+        }
+    }
+
+    fun dismissFallbackNotice() {
+        mutableUiState.update { it.copy(fallbackNotice = null) }
     }
 
     fun onSeatTapped(session: AuthSession, membership: TourMembership, seat: BusSeat) {

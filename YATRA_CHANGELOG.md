@@ -172,3 +172,26 @@ All meaningful development tasks and changes are recorded chronologically in thi
 - **Local-Only Changes (Not Tracked in Git):** Updated gitignored `local.properties` with `SUPABASE_URL` and publishable `SUPABASE_ANON_KEY` (no `service_role`, `sb_secret_`, or database password stored).
 - **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3 / `compileSdk = 36`).
 - **Test Result:** 64 JVM unit tests passed across 14 suites (0 failures, 0 errors, 0 skipped), including 3 new `SupabaseConfigTest` cases.
+
+---
+
+## [NO-OTP PHONE+PASSWORD AUTH] - 2026-12-03
+
+- **Task ID:** AUTH-PHONE-EMAIL-ALIAS
+- **Task Name:** Switch Mobile Registration & Password Login to No-OTP Supabase Email Alias Mapping (`main`)
+- **Files Modified:**
+  - `app/src/main/java/com/yatra/app/auth/domain/validation/AuthValidators.kt`
+  - `app/src/main/java/com/yatra/app/auth/data/SupabaseAuthClient.kt`
+  - `app/src/main/java/com/yatra/app/auth/data/DefaultAuthRepository.kt`
+  - `app/src/main/java/com/yatra/app/auth/presentation/RegisterViewModel.kt`
+  - `app/src/test/java/com/yatra/app/auth/domain/validation/AuthValidatorsTest.kt`
+  - `app/src/test/java/com/yatra/app/auth/data/DefaultAuthRepositoryTest.kt`
+  - `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`, `YATRA_CHANGELOG.md`
+- **Implementation Details:**
+  - Added deterministic phone-to-email alias helpers (`toCanonicalPhoneDigits`, `toSupabaseAuthEmail`, `extractPhoneFromAliasEmail`) mapping formats like `+91 9638114523` / `9638114523` -> `919638114523` -> `u919638114523@yatra.app`.
+  - Updated `SupabaseAuthRemoteDataSource.signInWithPassword` and `signUp` to send the alias `email` + `password` to Supabase's built-in Email auth endpoints (`/auth/v1/token?grant_type=password` and `/auth/v1/signup`), storing `full_name`, `phone_number`, and `phone` (`+919638114523`) in `user_metadata` while keeping Login/Register UI screens unchanged.
+  - Updated `signUp`, `parseUserProfile`, `DefaultAuthRepository.register`, and `RegisterViewModel` so immediate authenticated signup sessions transition directly into `AuthState.Authenticated` without SMS OTP (while surfacing an actionable message if Confirm Email is still enabled on Supabase).
+  - Updated existing auth unit tests and added tests for phone normalization/alias email mapping, direct registration authentication, and normalized password login.
+- **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug --offline --console=plain` on Gradle 9.5 / AGP 9.3.3 / `compileSdk = 36`).
+- **Test Result:** 67 JVM unit tests passed across 14 suites (0 failures, 0 errors, 0 skipped).
+- **Device Deployment:** Installed `app/build/outputs/apk/debug/app-debug.apk` on ADB device `72d7ef4` (`adb -s 72d7ef4 install -r`) and launched `com.yatra.app/.MainActivity`.

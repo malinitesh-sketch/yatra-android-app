@@ -2,13 +2,13 @@
 
 Project Status: IN PROGRESS
 
-Current Phase: PHASE 7 + SUPABASE CONNECTION WIRING (branch `phase-supabase-connect`)
+Current Phase: PHASE 7 + NO-OTP PHONE/PASSWORD SUPABASE AUTH (`main`)
 
-Current Task: Apply SQL migrations to Supabase project and verify live auth/RLS
+Current Task: Test live mobile+password auth & RLS on connected device `72d7ef4` and deploy SQL migrations
 
 Last Updated: 2026-12-03
 
-Current Build Status: SUCCESS - `testDebugUnitTest assembleDebug` passed (64 unit tests across 14 suites, 0 failures) on AGP 9.3.3 / Gradle 9.5 (`compileSdk = 36`)
+Current Build Status: SUCCESS - `testDebugUnitTest assembleDebug` passed (67 unit tests across 14 suites, 0 failures, 0 errors, 0 skipped) on AGP 9.3.3 / Gradle 9.5 (`compileSdk = 36`); APK installed on ADB device `72d7ef4` and `com.yatra.app/.MainActivity` launched
 
 ## Phase Status
 
@@ -170,6 +170,7 @@ Remaining:
 - 2026-12-03 - Phase 7 `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS; 58 tests across 12 suites, zero failures/errors; debug APK assembled with Gradle 9.5 / AGP 9.3.3 / compileSdk 36 unchanged.
 - 2026-12-03 - Fixed Phase 7 location-session update policy to validate `bus_number` in both SQL copies; exact migration parity and trailing-whitespace checks passed.
 - 2026-12-03 - `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS after the SQL correction; all 58 JVM tests passed (Gradle 9.5 / AGP 9.3.3 / compileSdk 36 unchanged).
+- 2026-12-03 - Updated Supabase auth to password-only Phone-to-Email alias mapping (`u919638114523@yatra.app`) without SMS OTP; `.\gradlew.bat testDebugUnitTest assembleDebug --offline --console=plain` SUCCESS with 67 unit tests across 14 suites (0 failures, 0 errors, 0 skipped), APK installed to ADB device `72d7ef4` (`com.yatra.app/.MainActivity` launched).
 
 ## Next Action
 

@@ -24,11 +24,20 @@ class DefaultAuthRepositoryTest {
 
     private class FakeAuthRemoteDataSource : AuthRemoteDataSource {
         var signOutCalledWith: String? = null
+        var lastSignInPhone: String? = null
+        var lastSignUpFullName: String? = null
+        var lastSignUpPhone: String? = null
+        var signInResult: AuthResult<AuthenticatedPayload> =
+            AuthResult.Failure(AuthError.Unknown("unused"))
+        var signUpResult: AuthResult<AuthenticatedPayload> =
+            AuthResult.Failure(AuthError.Unknown("unused"))
         var refreshResult: AuthResult<AuthenticatedPayload> =
             AuthResult.Failure(AuthError.SessionExpired("expired"))
 
-        override suspend fun signInWithPassword(phoneE164: String, password: String): AuthResult<AuthenticatedPayload> =
-            AuthResult.Failure(AuthError.Unknown("unused"))
+        override suspend fun signInWithPassword(phoneE164: String, password: String): AuthResult<AuthenticatedPayload> {
+            lastSignInPhone = phoneE164
+            return signInResult
+        }
 
         override suspend fun requestOtp(phoneE164: String, createUser: Boolean): AuthResult<Unit> =
             AuthResult.Failure(AuthError.Unknown("unused"))
@@ -38,7 +47,11 @@ class DefaultAuthRepositoryTest {
             phoneE164: String,
             password: String,
             avatarUri: String?,
-        ): AuthResult<Unit> = AuthResult.Failure(AuthError.Unknown("unused"))
+        ): AuthResult<AuthenticatedPayload> {
+            lastSignUpFullName = fullName
+            lastSignUpPhone = phoneE164
+            return signUpResult
+        }
 
         override suspend fun verifyOtp(
             phoneE164: String,
@@ -178,5 +191,79 @@ class DefaultAuthRepositoryTest {
         val text = session.toString()
         assertFalse(text.contains("super-secret-jwt"))
         assertFalse(text.contains("super-secret-refresh"))
+    }
+
+    @Test
+    fun registerAuthenticatesDirectlyWithoutOtpWhenRemoteReturnsSession() = runBlocking {
+        val storage = InMemorySessionStorage()
+        val expectedProfile = UserProfile(
+            id = "u-mali",
+            fullName = "Nitesh Mali",
+            phoneNumber = "+919638114523",
+            accountStatus = AccountStatus.ACTIVE,
+        )
+        val expectedSession = AuthSession(
+            userId = "u-mali",
+            accessToken = "signup-access-token",
+            refreshToken = "signup-refresh-token",
+            expiresAtEpochMillis = 90_000L,
+        )
+        val remote = FakeAuthRemoteDataSource().apply {
+            signUpResult = AuthResult.Success(AuthenticatedPayload(expectedSession, expectedProfile))
+        }
+        val repo = DefaultAuthRepository(
+            config = configuredConfig,
+            sessionStorage = storage,
+            remoteDataSource = remote,
+            nowProvider = { 10_000L },
+        )
+
+        val result = repo.register(
+            fullName = "  Nitesh Mali  ",
+            phoneNumber = "+91 9638114523",
+            password = "Password123",
+            avatarUri = null,
+        )
+
+        assertTrue(result is AuthResult.Success)
+        assertEquals("Nitesh Mali", remote.lastSignUpFullName)
+        assertEquals("+919638114523", remote.lastSignUpPhone)
+        val state = repo.authState.value
+        assertTrue(state is AuthState.Authenticated)
+        assertEquals("+919638114523", (state as AuthState.Authenticated).profile.phoneNumber)
+        assertEquals(expectedSession, storage.load()?.session)
+    }
+
+    @Test
+    fun signInWithPasswordNormalizesPhoneAndAuthenticates() = runBlocking {
+        val storage = InMemorySessionStorage()
+        val expectedProfile = UserProfile(
+            id = "u-mali",
+            fullName = "Nitesh Mali",
+            phoneNumber = "+919638114523",
+            accountStatus = AccountStatus.ACTIVE,
+        )
+        val expectedSession = AuthSession(
+            userId = "u-mali",
+            accessToken = "login-access-token",
+            refreshToken = "login-refresh-token",
+            expiresAtEpochMillis = 90_000L,
+        )
+        val remote = FakeAuthRemoteDataSource().apply {
+            signInResult = AuthResult.Success(AuthenticatedPayload(expectedSession, expectedProfile))
+        }
+        val repo = DefaultAuthRepository(
+            config = configuredConfig,
+            sessionStorage = storage,
+            remoteDataSource = remote,
+            nowProvider = { 10_000L },
+        )
+
+        val result = repo.signInWithPassword("9638114523", "Password123")
+
+        assertTrue(result is AuthResult.Success)
+        assertEquals("+919638114523", remote.lastSignInPhone)
+        assertTrue(repo.authState.value is AuthState.Authenticated)
+        assertEquals(expectedSession, storage.load()?.session)
     }
 }

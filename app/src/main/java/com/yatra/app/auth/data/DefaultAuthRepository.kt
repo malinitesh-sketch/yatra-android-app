@@ -178,12 +178,11 @@ class DefaultAuthRepository(
 
         return when (val result = remoteDataSource.signUp(fullName.trim(), phoneE164, password, avatarUri)) {
             is AuthResult.Success -> {
-                _authState.value = AuthState.RequiresVerification(
-                    phoneNumber = phoneE164,
-                    flow = VerificationFlow.SIGN_UP_OTP,
-                    message = "Verify your mobile number with the OTP sent to $phoneE164.",
-                )
-                result
+                when (val applied = applyAuthenticatedPayload(result.data)) {
+                    is AuthResult.Success -> AuthResult.Success(Unit)
+                    is AuthResult.Failure -> applied
+                    is AuthResult.RequiresVerification -> applied
+                }
             }
             is AuthResult.RequiresVerification -> {
                 _authState.value = AuthState.RequiresVerification(

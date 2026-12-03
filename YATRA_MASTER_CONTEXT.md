@@ -2,16 +2,15 @@
 
 ## LATEST HANDOVER
 
-- **Current phase:** PHASE 7 + SUPABASE CONNECTION WIRING (branch `phase-supabase-connect`)
-- **Last completed task:** Wired clean `SUPABASE_URL` / `SUPABASE_ANON_KEY` (with `SUPABASE_PUBLISHABLE_KEY` fallback) loading from gitignored `local.properties` into `BuildConfig`, hardened `SupabaseConfig` to reject `service_role` and `sb_secret_` keys, protected `.env*` files in `.gitignore`, added `local.properties.example` and `supabase/README.md`, merged the Phase 7 `location_sessions_update_owner` `bus_number` policy fix across `supabase/phase7_location.sql` and `supabase/schema.sql`, and verified 64 passing JVM unit tests + debug APK.
-- **Current task:** Apply Supabase SQL migrations (`supabase/schema.sql` or incremental `phase4`/`phase5`/`phase7` files) in the Supabase project SQL Editor and test live auth/RLS on a connected device/emulator.
-- **Build status:** SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug` on AGP 9.3.3 / Gradle 9.5 (`compileSdk = 36`); 64 JVM tests pass across 14 suites; debug APK built.
+- **Current phase:** PHASE 7 + NO-OTP PHONE/PASSWORD SUPABASE AUTH (branch `main`)
+- **Last completed task:** Switched registration and password login in `AuthValidators`, `SupabaseAuthRemoteDataSource`, `DefaultAuthRepository`, and `RegisterViewModel` to Supabase's built-in Email auth provider via a deterministic phone-to-email alias (`+91 9638114523` -> `919638114523` -> `u919638114523@yatra.app`), storing the real E.164 `phone_number` (`+919638114523`) and `full_name` in `user_metadata` and `UserProfile` without UI changes or SMS OTP. Verified 67 passing JVM unit tests across 14 suites, assembled `app\build\outputs\apk\debug\app-debug.apk`, installed on ADB device `72d7ef4`, and launched `com.yatra.app/.MainActivity`.
+- **Current task:** Exercise live registration/login against the connected Supabase project (with Confirm Email disabled in Supabase Auth settings for instant signup sessions) and verify RLS/schema deployment.
+- **Build status:** SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug --offline --console=plain` on AGP 9.3.3 / Gradle 9.5 (`compileSdk = 36`); 67 JVM tests pass across 14 suites (0 failures, 0 errors, 0 skipped); debug APK built and installed on `72d7ef4`.
 - **Important blockers:**
-  - Live Supabase schema/RLS migrations have not yet been executed against the connected Supabase project database; live auth, bookings, seats, and location RPCs remain unverified against the remote database.
-  - No Android emulator or connected device is available for runtime UI/instrumentation verification.
-  - DNS access to `dl.google.com` may be unavailable; cached dependencies or working repository access are required.
+  - Live Supabase schema/RLS migrations (`supabase/schema.sql`) and remote auth round-trips (ensure "Confirm email" is disabled in Supabase Auth if instant session on `/auth/v1/signup` is desired) require end-to-end runtime verification against the connected project.
+  - DNS access to `dl.google.com` may be unavailable in restricted shells; `--offline` / cached dependencies work cleanly.
   - SDK tooling prints a non-blocking SDK XML v4 compatibility warning.
-- **Exact next action:** Apply `supabase/schema.sql` in the Supabase SQL Editor, verify auth/RLS end-to-end, and merge `phase-supabase-connect` into `main`.
+- **Exact next action:** Verify live mobile+password signup/login on connected device `72d7ef4` and apply `supabase/schema.sql` in the Supabase SQL Editor.
 
 ## 1. Project Overview
 

@@ -34,6 +34,7 @@ object AuthValidators {
     private val indianMobileRegex = Regex("[6-9][0-9]{9}")
     private val otpRegex = Regex("[0-9]{6}")
     private val inviteCodeRegex = Regex("[A-Z0-9-]{4,16}")
+    private val aliasEmailRegex = Regex("u([0-9]{10,15})@yatra\\.app")
 
     fun normalizeIndianDigits(phoneNumber: String): String {
         val digits = phoneNumber.filter(Char::isDigit)
@@ -47,6 +48,27 @@ object AuthValidators {
     fun toE164IndianPhone(phoneNumber: String): String? {
         val normalized = normalizeIndianDigits(phoneNumber)
         return if (normalized.matches(indianMobileRegex)) "+91$normalized" else null
+    }
+
+    fun toCanonicalPhoneDigits(phoneNumber: String): String? {
+        val e164 = toE164IndianPhone(phoneNumber)
+        if (e164 != null) {
+            return e164.filter(Char::isDigit)
+        }
+        val digits = phoneNumber.filter(Char::isDigit)
+        return digits.takeIf { it.length in 10..15 }
+    }
+
+    fun toSupabaseAuthEmail(phoneNumber: String): String? {
+        val digits = toCanonicalPhoneDigits(phoneNumber) ?: return null
+        return "u$digits@yatra.app"
+    }
+
+    fun extractPhoneFromAliasEmail(email: String?): String? {
+        if (email.isNullOrBlank()) return null
+        val match = aliasEmailRegex.matchEntire(email.trim().lowercase()) ?: return null
+        val digits = match.groupValues[1]
+        return toE164IndianPhone(digits) ?: "+$digits"
     }
 
     fun validatePhone(phoneNumber: String): String? {

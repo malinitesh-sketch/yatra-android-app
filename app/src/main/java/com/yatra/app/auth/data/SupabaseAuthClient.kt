@@ -6,6 +6,7 @@ import com.yatra.app.auth.domain.model.AuthResult
 import com.yatra.app.auth.domain.model.AuthSession
 import com.yatra.app.auth.domain.model.UserProfile
 import com.yatra.app.auth.domain.model.VerificationFlow
+import com.yatra.app.auth.domain.validation.AuthValidators
 import com.yatra.app.core.config.SupabaseConfig
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -31,7 +32,7 @@ interface AuthRemoteDataSource {
         phoneE164: String,
         password: String,
         avatarUri: String?,
-    ): AuthResult<Unit>
+    ): AuthResult<AuthenticatedPayload>
 
     suspend fun verifyOtp(
         phoneE164: String,
@@ -55,10 +56,13 @@ class SupabaseAuthRemoteDataSource(
         password: String,
     ): AuthResult<AuthenticatedPayload> {
         if (!config.isConfigured) return notConfigured()
+        val canonicalPhone = AuthValidators.toE164IndianPhone(phoneE164) ?: phoneE164
+        val aliasEmail = AuthValidators.toSupabaseAuthEmail(canonicalPhone)
+            ?: return AuthResult.Failure(AuthError.Validation("Enter a valid 10-digit Indian mobile number."))
         val body = JSONObject()
-            .put("phone", phoneE164)
+            .put("email", aliasEmail)
             .put("password", password)
-        return postForSession("/auth/v1/token?grant_type=password", body, phoneE164)
+        return postForSession("/auth/v1/token?grant_type=password", body, canonicalPhone)
     }
 
     override suspend fun requestOtp(phoneE164: String, createUser: Boolean): AuthResult<Unit> {
@@ -74,20 +78,31 @@ class SupabaseAuthRemoteDataSource(
         phoneE164: String,
         password: String,
         avatarUri: String?,
-    ): AuthResult<Unit> {
+    ): AuthResult<AuthenticatedPayload> {
         if (!config.isConfigured) return notConfigured()
-        val metadata = JSONObject().put("full_name", fullName)
+        val canonicalPhone = AuthValidators.toE164IndianPhone(phoneE164) ?: phoneE164
+        val aliasEmail = AuthValidators.toSupabaseAuthEmail(canonicalPhone)
+            ?: return AuthResult.Failure(AuthError.Validation("Enter a valid 10-digit Indian mobile number."))
+        val metadata = JSONObject()
+            .put("full_name", fullName)
+            .put("phone_number", canonicalPhone)
+            .put("phone", canonicalPhone)
+        if (!avatarUri.isNullOrBlank()) {
+            metadata.put("avatar_url", avatarUri)
+        }
         val body = JSONObject()
-            .put("phone", phoneE164)
+            .put("email", aliasEmail)
             .put("password", password)
             .put("data", metadata)
         return when (val response = executeJsonRequest("POST", "/auth/v1/signup", body)) {
-            is HttpResult.Success -> AuthResult.RequiresVerification(
-                phoneNumber = phoneE164,
-                flow = VerificationFlow.SIGN_UP_OTP,
-                message = "Enter the OTP sent to $phoneE164 to verify your account.",
-            )
-            is HttpResult.Failure -> AuthResult.Failure(mapHttpError(response.code, response.message, phoneE164))
+            is HttpResult.Success -> {
+                parseAuthenticatedSession(
+                    json = response.json,
+                    fallbackPhone = canonicalPhone,
+                    requireVerifiedSessionMessage = "Account created, but email confirmation is enabled on the server. Disable 'Confirm email' in Supabase Auth settings for instant registration without OTP.",
+                )
+            }
+            is HttpResult.Failure -> AuthResult.Failure(mapHttpError(response.code, response.message, canonicalPhone))
         }
     }
 
@@ -150,26 +165,35 @@ class SupabaseAuthRemoteDataSource(
         fallbackPhone: String,
     ): AuthResult<AuthenticatedPayload> {
         return when (val response = executeJsonRequest("POST", path, body)) {
-            is HttpResult.Success -> {
-                val json = response.json
-                val accessToken = json.optString("access_token")
-                if (accessToken.isBlank()) {
-                    return AuthResult.Failure(AuthError.Unknown("Authentication response missing session token."))
-                }
-                val refreshToken = json.optString("refresh_token").ifBlank { null }
-                val expiresInSeconds = json.optLong("expires_in", 3600L)
-                val userObj = json.optJSONObject("user") ?: JSONObject()
-                val profile = parseUserProfile(userObj, fallbackPhone)
-                val session = AuthSession(
-                    userId = profile.id,
-                    accessToken = accessToken,
-                    refreshToken = refreshToken,
-                    expiresAtEpochMillis = System.currentTimeMillis() + expiresInSeconds * 1000L,
-                )
-                AuthResult.Success(AuthenticatedPayload(session = session, profile = profile))
-            }
+            is HttpResult.Success -> parseAuthenticatedSession(response.json, fallbackPhone)
             is HttpResult.Failure -> AuthResult.Failure(mapHttpError(response.code, response.message, fallbackPhone))
         }
+    }
+
+    private fun parseAuthenticatedSession(
+        json: JSONObject,
+        fallbackPhone: String,
+        requireVerifiedSessionMessage: String? = null,
+    ): AuthResult<AuthenticatedPayload> {
+        val sessionObj = json.optJSONObject("session") ?: json
+        val accessToken = sessionObj.optString("access_token")
+        if (accessToken.isBlank()) {
+            if (requireVerifiedSessionMessage != null && json.has("id")) {
+                return AuthResult.Failure(AuthError.UserNotVerified(fallbackPhone, requireVerifiedSessionMessage))
+            }
+            return AuthResult.Failure(AuthError.Unknown("Authentication response missing session token."))
+        }
+        val refreshToken = sessionObj.optString("refresh_token").ifBlank { null }
+        val expiresInSeconds = sessionObj.optLong("expires_in", 3600L)
+        val userObj = json.optJSONObject("user") ?: sessionObj.optJSONObject("user") ?: JSONObject()
+        val profile = parseUserProfile(userObj, fallbackPhone, activeSessionIssued = true)
+        val session = AuthSession(
+            userId = profile.id,
+            accessToken = accessToken,
+            refreshToken = refreshToken,
+            expiresAtEpochMillis = System.currentTimeMillis() + expiresInSeconds * 1000L,
+        )
+        return AuthResult.Success(AuthenticatedPayload(session = session, profile = profile))
     }
 
     private suspend fun postEmpty(path: String, body: JSONObject): AuthResult<Unit> {
@@ -179,14 +203,26 @@ class SupabaseAuthRemoteDataSource(
         }
     }
 
-    private fun parseUserProfile(userObj: JSONObject, fallbackPhone: String): UserProfile {
+    private fun parseUserProfile(
+        userObj: JSONObject,
+        fallbackPhone: String,
+        activeSessionIssued: Boolean = false,
+    ): UserProfile {
         val metadata = userObj.optJSONObject("user_metadata") ?: JSONObject()
         val userId = userObj.optString("id").ifBlank { "unknown" }
-        val phone = userObj.optString("phone").ifBlank { fallbackPhone }
+        val aliasPhone = AuthValidators.extractPhoneFromAliasEmail(userObj.optString("email"))
+        val phone = metadata.optString("phone_number")
+            .ifBlank { metadata.optString("phone") }
+            .ifBlank { userObj.optString("phone") }
+            .ifBlank { aliasPhone.orEmpty() }
+            .ifBlank { fallbackPhone }
         val fullName = metadata.optString("full_name").ifBlank { phone.ifBlank { "YATRA Member" } }
         val avatar = metadata.optString("avatar_url").ifBlank { null }
-        val phoneConfirmedAt = userObj.optString("phone_confirmed_at")
-        val status = if (phoneConfirmedAt.isBlank()) AccountStatus.UNVERIFIED else AccountStatus.ACTIVE
+        val isVerified = activeSessionIssued ||
+            userObj.optString("phone_confirmed_at").isNotBlank() ||
+            userObj.optString("email_confirmed_at").isNotBlank() ||
+            userObj.optString("confirmed_at").isNotBlank()
+        val status = if (isVerified) AccountStatus.ACTIVE else AccountStatus.UNVERIFIED
         return UserProfile(
             id = userId,
             fullName = fullName,
@@ -248,6 +284,8 @@ class SupabaseAuthRemoteDataSource(
                 AuthError.UserNotVerified(phone, "Please verify your mobile number with OTP before signing in.")
             lower.contains("otp") || lower.contains("token has expired") || lower.contains("invalid token") ->
                 AuthError.InvalidOtp(message)
+            lower.contains("already registered") || lower.contains("already exists") ->
+                AuthError.Unknown("An account with this mobile number is already registered. Please log in instead.")
             lower.contains("invalid login") || lower.contains("invalid credentials") ->
                 AuthError.InvalidCredentials("Invalid mobile number or password.")
             else -> AuthError.Unknown(message)

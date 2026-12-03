@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.yatra.app.auth.domain.model.AuthResult
+import com.yatra.app.auth.domain.model.AuthState
 import com.yatra.app.auth.domain.model.VerificationFlow
 import com.yatra.app.auth.domain.repository.AuthRepository
 import com.yatra.app.auth.domain.validation.AuthValidators
@@ -114,8 +115,10 @@ class RegisterViewModel(
             ) {
                 is AuthResult.Success -> {
                     _uiState.value = _uiState.value.copy(isLoading = false, password = "", confirmPassword = "")
-                    val e164 = AuthValidators.toE164IndianPhone(current.phoneNumber) ?: current.phoneNumber
-                    onRequiresOtp(e164, VerificationFlow.SIGN_UP_OTP)
+                    if (authRepository.authState.value !is AuthState.Authenticated) {
+                        val e164 = AuthValidators.toE164IndianPhone(current.phoneNumber) ?: current.phoneNumber
+                        onRequiresOtp(e164, VerificationFlow.SIGN_UP_OTP)
+                    }
                 }
                 is AuthResult.RequiresVerification -> {
                     _uiState.value = _uiState.value.copy(isLoading = false, password = "", confirmPassword = "")

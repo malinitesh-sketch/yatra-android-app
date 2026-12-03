@@ -1,5 +1,6 @@
 package com.yatra.app.auth.domain.validation
 
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertNull
@@ -42,5 +43,17 @@ class AuthValidatorsTest {
         assertNotNull(AuthValidators.validateOtp("123"))
         assertNull(AuthValidators.validateInviteCode("YATRA-2026"))
         assertNotNull(AuthValidators.validateInviteCode("ab"))
+    }
+
+    @Test
+    fun phoneNormalizationAndSupabaseAliasEmailMapping() {
+        assertEquals("919638114523", AuthValidators.toCanonicalPhoneDigits("+91 9638114523"))
+        assertEquals("919638114523", AuthValidators.toCanonicalPhoneDigits("9638114523"))
+        assertEquals("u919638114523@yatra.app", AuthValidators.toSupabaseAuthEmail("+91 9638114523"))
+        assertEquals("u919638114523@yatra.app", AuthValidators.toSupabaseAuthEmail("9638114523"))
+        assertEquals("u919638114523@yatra.app", AuthValidators.toSupabaseAuthEmail("+919638114523"))
+        assertEquals("+919638114523", AuthValidators.extractPhoneFromAliasEmail("u919638114523@yatra.app"))
+        assertNull(AuthValidators.toSupabaseAuthEmail("12345"))
+        assertNull(AuthValidators.extractPhoneFromAliasEmail("user@example.com"))
     }
 }

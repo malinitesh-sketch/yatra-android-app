@@ -151,3 +151,24 @@ All meaningful development tasks and changes are recorded chronologically in thi
 - Corrected `location_sessions_update_owner` `WITH CHECK` to pass `bus_number` to `yatra_can_manage_location_session`, matching its signature and the `USING`/insert policies in both SQL files.
 - Confirmed `supabase/schema.sql` Phase 7 section matches `supabase/phase7_location.sql` exactly after trimming the section boundary, with no trailing whitespace.
 - **Verification:** `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS; all 58 JVM tests passed. Gradle 9.5, AGP 9.3.3 and `compileSdk = 36` remain unchanged.
+
+
+---
+
+## [SUPABASE CONNECTION SETUP] - 2026-12-03
+
+- **Task ID:** PHASE-SUPABASE-CONNECT
+- **Task Name:** Configure Local Supabase Client Credentials, Secret Protections, and Phase 7 SQL Sync (`phase-supabase-connect`)
+- **Files Created:**
+  - `local.properties.example`
+  - `supabase/README.md`
+  - `app/src/test/java/com/yatra/app/core/config/SupabaseConfigTest.kt`
+- **Files Modified:**
+  - `app/build.gradle.kts` (`SUPABASE_ANON_KEY` fallback to `SUPABASE_PUBLISHABLE_KEY` via `local.properties` / env vars; Gradle 9.5, AGP 9.3.3, `compileSdk = 36` unchanged)
+  - `app/src/main/java/com/yatra/app/core/config/SupabaseConfig.kt` (rejects `sb_secret_` and `service_role` keys client-side)
+  - `.gitignore` (protects `local.properties`, `.env`, `.env.*`, `*.env`)
+  - `supabase/phase7_location.sql`, `supabase/schema.sql` (merged `origin/fix-phase7-sql-bus-number` so `location_sessions_update_owner` checks `bus_number`)
+  - `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`, `YATRA_CHANGELOG.md`
+- **Local-Only Changes (Not Tracked in Git):** Updated gitignored `local.properties` with `SUPABASE_URL` and publishable `SUPABASE_ANON_KEY` (no `service_role`, `sb_secret_`, or database password stored).
+- **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3 / `compileSdk = 36`).
+- **Test Result:** 64 JVM unit tests passed across 14 suites (0 failures, 0 errors, 0 skipped), including 3 new `SupabaseConfigTest` cases.

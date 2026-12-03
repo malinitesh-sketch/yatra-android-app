@@ -12,8 +12,11 @@ val localProps = Properties().apply {
     }
 }
 
-fun buildConfigString(key: String): String {
-    val raw = localProps.getProperty(key) ?: System.getenv(key) ?: ""
+fun buildConfigString(vararg keys: String): String {
+    val raw = keys.firstNotNullOfOrNull { key ->
+        localProps.getProperty(key)?.takeIf { it.isNotBlank() }
+            ?: System.getenv(key)?.takeIf { it.isNotBlank() }
+    } ?: ""
     return "\"${raw.replace("\\", "\\\\").replace("\"", "\\\"")}\""
 }
 
@@ -30,7 +33,11 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         buildConfigField("String", "SUPABASE_URL", buildConfigString("SUPABASE_URL"))
-        buildConfigField("String", "SUPABASE_ANON_KEY", buildConfigString("SUPABASE_ANON_KEY"))
+        buildConfigField(
+            "String",
+            "SUPABASE_ANON_KEY",
+            buildConfigString("SUPABASE_ANON_KEY", "SUPABASE_PUBLISHABLE_KEY"),
+        )
     }
 
     buildTypes {

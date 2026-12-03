@@ -2,13 +2,13 @@
 
 Project Status: IN PROGRESS
 
-Current Phase: PHASE 7 - LIVE BUS TRACKING & CONSENT-BASED PASSENGER LOCATION (IN PROGRESS)
+Current Phase: PHASE 7 + SUPABASE CONNECTION WIRING (branch `phase-supabase-connect`)
 
-Current Task: Connect persistent GPS/location updates and family-view approval controls
+Current Task: Apply SQL migrations to Supabase project and verify live auth/RLS
 
 Last Updated: 2026-12-03
 
-Current Build Status: SUCCESS - Phase 7 `testDebugUnitTest assembleDebug` passed (58 tests, 0 failures) on AGP 9.3.3 / Gradle 9.5
+Current Build Status: SUCCESS - `testDebugUnitTest assembleDebug` passed (64 unit tests across 14 suites, 0 failures) on AGP 9.3.3 / Gradle 9.5 (`compileSdk = 36`)
 
 ## Phase Status
 

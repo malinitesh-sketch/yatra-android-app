@@ -1,0 +1,463 @@
+# YATRA – Smart Bus Tour Management App
+
+Design a complete, modern, premium-quality Android mobile application named **YATRA – Smart Bus Tour Management**.
+
+The app is designed to manage organized bus tours with 53–60 passengers, multiple buses, tour organizers, team members, drivers, passengers, and non-travelling family members.
+
+The app must have a beautiful, professional, modern UI with a consistent design system.
+
+## 1. DESIGN STYLE
+
+Create a premium travel-tech application.
+
+- Primary color: Deep Navy Blue (#142B4A)
+- Secondary color: Sky Blue (#2589D8)
+- Accent color: Orange (#FF9F43)
+- Background: Light grey (#F5F7FA)
+- Cards: White with rounded corners
+- Typography: Modern and highly readable
+- Use clean icons, subtle shadows, smooth rounded cards.
+- Use bottom navigation for main sections.
+- Use attractive travel-related illustrations.
+- Design for Android phones.
+- Use realistic sample data.
+- Maintain the same design language across all screens.
+
+Avoid an outdated, crowded or overly colorful interface.
+
+## 2. USER ROLES
+
+Create separate dashboards and permissions for:
+
+1. Super Admin / Tour Organizer
+2. Tour Team Members
+3. Bus Drivers
+4. Passengers
+5. Family Members (not travelling)
+
+Each role should see only the features relevant to them.
+
+## 3. AUTHENTICATION SCREENS
+
+Design:
+
+- Splash Screen with YATRA logo.
+- Welcome Screen.
+- Login Screen.
+- Create Account Screen.
+- OTP Verification Screen.
+- Select User Role Screen.
+- Join Tour Using QR Code.
+- Join Tour Using Invite Code.
+- Pending Approval Screen.
+- Tour Selection Screen.
+
+## 4. ADMIN DASHBOARD
+
+Create a professional admin dashboard showing:
+
+- Total Active Tours.
+- Total Passengers.
+- Total Buses.
+- Total Team Members.
+- Total Drivers.
+- Total Collection.
+- Pending Payments.
+- Emergency Alerts.
+- Today's Schedule.
+
+Include:
+- Active Tour Card.
+- Quick Action Buttons.
+- Recent Activities.
+- Passenger Overview.
+- Bus Location Preview.
+- Notification Center.
+
+Bottom Navigation:
+Home | Tours | Passengers | Alerts | Profile
+
+## 5. TOUR MANAGEMENT
+
+Design screens for:
+
+- Create New Tour.
+- Edit Tour Details.
+- Tour Name.
+- Tour Description.
+- Start Date and End Date.
+- Tour Starting Location.
+- Destination.
+- Multiple Stops.
+- Tour Cover Image.
+- Assign Buses.
+- Assign Drivers.
+- Assign Team Members.
+- Tour Settings.
+- Tour Details Dashboard.
+- Previous Tours.
+- Upcoming Tours.
+- Completed Tours.
+
+A single admin account must be able to manage multiple tours.
+
+## 6. PASSENGER MANAGEMENT
+
+Design:
+
+- All Passengers List.
+- Search Passenger.
+- Passenger Profile.
+- Add New Passenger.
+- Edit Passenger.
+- Passenger Photo.
+- Name.
+- Phone Number.
+- Address.
+- Family Group.
+- Assigned Bus.
+- Seat Number.
+- Emergency Contact.
+- Booking Information.
+- Payment Information.
+
+Show passenger status:
+- Confirmed
+- Pending
+- Cancelled
+
+Create a detailed passenger profile page with clear information cards.
+
+## 7. FAMILY BOOKING AND PAYMENT
+
+One family can book multiple seats.
+
+Example:
+Family Name: Mali Family
+Passengers: 3
+Price Per Seat: ₹3,000
+Total Amount: ₹9,000
+Paid: ₹1,000
+Balance: ₹8,000
+
+Design:
+
+- Family Booking List.
+- Family Details.
+- Add Family Booking.
+- Add Multiple Passengers.
+- Assign Individual Seats.
+- Total Amount.
+- Discount.
+- Paid Amount.
+- Remaining Balance.
+- Payment History.
+- Add Payment.
+- Payment Receipt.
+- Booking Status.
+
+Use Indian Rupee formatting.
+
+Important:
+Payment status and seat allocation status must be displayed separately.
+
+## 8. BUS MANAGEMENT
+
+Design:
+
+- All Buses.
+- Add New Bus.
+- Bus Details.
+- Bus Registration Number.
+- Bus Name.
+- Bus Image.
+- Bus Capacity.
+- Driver Details.
+- Assigned Tour.
+- Available Seats.
+- Occupied Seats.
+- Bus Status.
+
+Support multiple buses in a single tour.
+
+## 9. 2D AND 3D BUS SEAT LAYOUT
+
+This is one of the most important features.
+
+Create two different views:
+
+### 2D Seat Layout
+- Show a realistic top-down bus seating arrangement.
+- Driver seat at the front.
+- Bus entrance.
+- Aisle.
+- Left and right seating rows.
+- Seat numbers.
+- Passenger names or profile photos.
+- Available seats in green.
+- Booked seats in blue.
+- Selected seats in orange.
+- Blocked seats in grey.
+
+Allow admin to tap any seat and see passenger details.
+
+### 3D Bus Interior
+- Create an interactive 3D-style bus interior visualization.
+- Show passenger seats in perspective.
+- Display passenger photos or avatars on seats.
+- Show seat numbers.
+- Allow seat selection.
+- Provide zoom and rotate controls.
+
+Add a toggle:
+2D View | 3D View
+
+The design should look realistic, premium and easy to understand.
+
+## 10. LIVE BUS LOCATION AND MAP
+
+Create a live tracking screen.
+
+Include:
+
+- Large interactive map.
+- Bus location marker.
+- Bus number.
+- Driver name.
+- Current location.
+- Current speed.
+- Last updated time.
+- Route line.
+- Starting point.
+- Destination.
+- Next stop.
+- Estimated arrival time.
+- Distance remaining.
+
+Show multiple buses with different colored markers.
+
+Add a bottom information card for the selected bus.
+
+Also design a separate passenger location-sharing screen with:
+- Enable Sharing.
+- Stop Sharing.
+- Sharing Duration.
+- Privacy Information.
+
+Passenger location sharing must be optional and consent-based.
+
+## 11. TOUR ROUTE AND ITINERARY
+
+Create a beautiful multi-day itinerary screen.
+
+Example:
+
+Day 1 – Karjan to Bagdana
+Day 2 – Local Tour
+Day 3 – Return Journey
+
+Each day should display:
+- Date.
+- Starting Time.
+- Starting Location.
+- Stops.
+- Planned Arrival.
+- Planned Departure.
+- Distance.
+- Completed Stops.
+- Upcoming Stops.
+
+Use a vertical timeline design.
+
+Add map preview and route progress indicator.
+
+## 12. FAMILY PORTAL
+
+Create a separate dashboard for family members who are not travelling.
+
+They should be able to:
+
+- See tour information.
+- See approved announcements.
+- View bus live location.
+- See route progress.
+- View current stop.
+- View next stop.
+- See estimated arrival time.
+- View tour photos shared by the organizer.
+- Receive emergency notifications.
+
+Family members must NOT see private passenger details, personal payment information or other families' records.
+
+Design this interface to be simple and easy for non-technical users.
+
+## 13. NOTIFICATION AND EMERGENCY PANEL
+
+Create an admin notification dashboard.
+
+Features:
+
+- Send Normal Announcement.
+- Send Emergency Alert.
+- Select All Passengers.
+- Select Specific Bus.
+- Select Specific Team.
+- Select Family Members.
+- Notification Title.
+- Message.
+- Send Notification Button.
+
+After sending, show:
+
+- Total Recipients.
+- Delivered Count.
+- Seen Count.
+- Unseen Count.
+- Acknowledged Count.
+
+Create an individual notification detail screen showing who has seen the notification.
+
+Add passenger response buttons:
+- OK
+- Need Help
+- Acknowledged
+
+Emergency notifications must have a highly visible design.
+
+## 14. DRIVER DASHBOARD
+
+Create a simple driver-specific dashboard.
+
+Show:
+
+- Driver Profile.
+- Assigned Bus.
+- Bus Number.
+- Tour Details.
+- Today's Route.
+- Starting Location.
+- Next Stop.
+- Destination.
+- Navigation Button.
+- Start Trip.
+- End Trip.
+- Share Bus Location.
+- Emergency Contact.
+
+Drivers should not have access to passenger financial records or admin-only settings.
+
+## 15. TEAM MEMBER DASHBOARD
+
+Create a team member dashboard.
+
+Features depend on assigned permissions.
+
+Include:
+
+- Assigned Responsibilities.
+- Passenger Coordination.
+- Seat Management.
+- Route Updates.
+- Notification Panel.
+- Emergency Contacts.
+- Bus Information.
+- Tour Schedule.
+
+## 16. PASSENGER DASHBOARD
+
+Create a passenger-friendly dashboard.
+
+Show:
+
+- My Tour.
+- My Bus.
+- My Seat.
+- Tour Schedule.
+- Bus Live Location.
+- Route Progress.
+- Announcements.
+- Emergency Contact.
+- My Family Booking.
+- My Payment Summary.
+- Optional Location Sharing.
+
+Bottom Navigation:
+Home | My Tour | Map | Notifications | Profile
+
+## 17. PROFILE AND SETTINGS
+
+Design:
+
+- User Profile.
+- Edit Profile.
+- Profile Photo.
+- Phone Number.
+- Emergency Contact.
+- Language Settings.
+- Notification Settings.
+- Privacy Settings.
+- Help and Support.
+- About YATRA.
+- Logout.
+
+## 18. QR CODE AND INVITATION
+
+Create screens for:
+
+- Generate Tour QR Code.
+- Share Invite Link.
+- Scan QR Code.
+- Enter Invite Code.
+- Passenger Join Request.
+- Admin Approval.
+- Approved Confirmation.
+
+The organizer should be able to share invitations with passengers and family members.
+
+## 19. REQUIRED SCREEN DESIGN QUALITY
+
+Create all screens as a connected application, not isolated mockups.
+
+Important requirements:
+
+- Consistent header and navigation.
+- Consistent button styles.
+- Realistic sample information.
+- Clear screen hierarchy.
+- Proper spacing.
+- Attractive cards.
+- Easy navigation.
+- Responsive Android mobile layouts.
+- Empty states.
+- Loading states.
+- Confirmation dialogs.
+- Error states where appropriate.
+
+Use realistic Indian names, Indian phone number formats, Indian Rupee values, and Indian travel locations.
+
+## 20. FINAL OUTPUT
+
+Create a complete YATRA Android application UI design system.
+
+Prioritize these screens:
+
+1. Splash and Login.
+2. Admin Dashboard.
+3. Tour Management.
+4. Passenger Management.
+5. Family Booking and Payments.
+6. Bus Management.
+7. 2D Seat Layout.
+8. 3D Bus Interior.
+9. Live Bus Tracking.
+10. Tour Itinerary.
+11. Family Portal.
+12. Emergency Notification.
+13. Driver Dashboard.
+14. Passenger Dashboard.
+15. Profile and Settings.
+
+Make the design look like a real, premium travel management product that could be launched commercially.
+
+IMPORTANT:
+This is a UI/UX design task. Focus on visual design, screen layouts, reusable components and user navigation. Do not create a generic travel booking application. YATRA is specifically a BUS TOUR MANAGEMENT SYSTEM.

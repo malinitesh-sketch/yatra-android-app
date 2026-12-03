@@ -1,0 +1,76 @@
+# YATRA DEVELOPMENT CHANGELOG
+
+All meaningful development tasks and changes are recorded chronologically in this file. Previous history must never be erased.
+
+---
+
+## [Phase 0–2 Summary Baseline] - 2026-12-03
+
+- **Task ID:** PHASE 0 / PHASE 1 / PHASE 2
+- **Task Name:** Workspace Analysis, Android Gradle Foundation, and Compose UI Foundation
+- **Files Created:** Root Gradle files (`build.gradle.kts`, `settings.gradle.kts`, `gradle.properties`, `gradle/libs.versions.toml`, wrapper), `app/build.gradle.kts`, `AndroidManifest.xml`, `MainActivity.kt`, `YatraRoute.kt`, `navigation/YatraNavigation.kt`, `ui/theme/*`, `ui/components/*`, `ui/auth/LoginFormValidator.kt`, `ui/auth/LoginViewModel.kt`, `ui/screens/*`, unit and instrumentation tests, `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`.
+- **Implementation Details:** Built native Kotlin/Jetpack Compose Material 3 foundation with Stitch design tokens (`#142B4A`, `#2589D8`, `#FF9F43`, `#F5F7FA`), Splash, Welcome, Login UI with local phone/password validation, and placeholder routes.
+- **Build Result:** `assembleDebug` SUCCESS; 4 unit tests passed; `compileDebugAndroidTestKotlin` SUCCESS (not run due to no device/emulator).
+
+---
+
+## [TASK 3.1] - 2026-12-03
+
+- **Task ID:** TASK 3.1
+- **Task Name:** Existing Project Audit
+- **Files Created:** `YATRA_CHANGELOG.md`
+- **Files Modified:** `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`
+- **Files Deleted:** NONE
+- **Implementation Details:**
+  - Audited `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`, `DEsign/ui design`, `DEsign/yatra.html`, `planing/full plan`, `gradle/libs.versions.toml`, `app/build.gradle.kts`, `AndroidManifest.xml`, and all existing Kotlin/test sources.
+  - Verified Phase 2 code matches documentation: Splash, Welcome, LoginScreen, LoginViewModel, LoginFormValidator, theme tokens, reusable components, and placeholder routes are intact.
+  - Confirmed Supabase is NOT CONFIGURED (no URL, anon key, SDK dependency, or backend schema in repository).
+  - Confirmed no emulator or connected Android device is available (`adb devices` empty), so Phase 2 runtime instrumentation tests remain unexecuted; no blocking compilation/unit-test issues block Phase 3.
+  - Verified `YATRA_CHANGELOG.md` was missing and initialized it.
+- **Bugs Encountered:**
+  - `.\gradlew.bat testDebugUnitTest --offline` initially failed due to stale Gradle daemon state and missing `kotlin-compose-compiler-plugin-embeddable-2.2.10.jar` in offline cache.
+- **Fixes Applied:**
+  - Stopped stale daemons (`.\gradlew.bat --stop`) and ran `.\gradlew.bat testDebugUnitTest --no-daemon` online, populating the cache.
+- **Build Result:** Baseline `testDebugUnitTest --no-daemon` SUCCESS (24 tasks up-to-date).
+- **Test Result:** Baseline 4 JVM unit tests (`YatraRouteTest`, `LoginFormValidatorTest`) PASS.
+
+---
+
+## [PHASE 3] - 2026-12-03
+
+- **Task ID:** PHASE 3 AUTH FOUNDATION
+- **Task Name:** Audit and harden existing authentication/session and role-management implementation
+- **Files Created:** `.gitignore`, `app/src/main/res/xml/data_extraction_rules.xml`
+- **Files Modified:** `app/build.gradle.kts`, `build.gradle.kts`, `gradle/libs.versions.toml`, `app/src/main/AndroidManifest.xml`, `app/src/main/java/com/yatra/app/auth/data/DefaultAuthRepository.kt`, `app/src/main/java/com/yatra/app/auth/data/SupabaseAuthClient.kt`, `app/src/main/java/com/yatra/app/auth/presentation/RegisterScreen.kt`, `app/src/main/java/com/yatra/app/ui/screens/LoginScreen.kt`, `app/src/main/java/com/yatra/app/navigation/YatraNavigation.kt`, `app/src/test/java/com/yatra/app/auth/data/DefaultAuthRepositoryTest.kt`, `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`
+- **Implementation Details:**
+  - Existing implementation includes phone/password and OTP auth, registration, recovery, Keystore-encrypted session persistence, tour membership/invite requests, membership approval gating, permissions, profile and role dashboards.
+  - Preserved encrypted refresh credentials on transient network failures, surfaced the recoverable message on Login, and continued clearing credentials when the server rejects an expired refresh token.
+  - Avoided storing a device-local image URI as Supabase `avatar_url`; registration now clarifies that the selected photo has not been uploaded.
+  - Disabled app backup, explicitly excluded session preferences from cloud backup/device transfer, and added ignores for local machine/build/IDE files. Git remains uninitialized.
+  - Migrated to AGP 9.3.3 built-in Kotlin support by removing the redundant Kotlin Android plugin while retaining the Compose compiler plugin; Gradle 9.5 is the wrapper baseline.
+  - Unit tests and APK build passed on rerun: 37 unit tests, zero failures/errors. Re-ran APK packaging and verified the final APK with `aapt` and ZIP inspection.
+  - Updated project handover/progress to Phase 3 PARTIAL; Supabase configuration, backend schema/RLS and device runtime testing remain unverified.
+- **Bugs Encountered:** Initial test/build attempts exposed stale Kotlin incremental outputs, an AGP 9 built-in Kotlin plugin conflict, and a malformed initial APK archive.
+- **Fixes Applied:** Removed the obsolete Kotlin Android plugin per official AGP migration guidance; retried unit tests/build and re-ran the targeted APK packaging task.
+- **Build Result:** SUCCESS. `.\gradlew.bat --no-daemon --offline testDebugUnitTest assembleDebug` completed successfully; `.\gradlew.bat --no-daemon :app:packageDebug --rerun-tasks` also completed successfully.
+- **Test Result:** 37 JVM unit tests passed; zero failures/errors. APK verified as package `com.yatra.app`, label `YATRA`, min/compile/target SDK 24/36/36.
+
+
+---
+
+## [PHASE 4] - 2026-12-03
+
+- **Task ID:** PHASE 4 FAMILY BOOKING & CASH-ONLY PAYMENTS
+- **Task Name:** Family Booking, Cash-Only Payments, Supabase Schema/RLS, and Build Verification
+- **Files Created:** `app/src/main/java/com/yatra/app/familybooking/domain/model/FamilyBooking.kt`, `app/src/main/java/com/yatra/app/familybooking/domain/FamilyBookingMath.kt`, `app/src/main/java/com/yatra/app/familybooking/domain/repository/FamilyBookingRepository.kt`, `app/src/main/java/com/yatra/app/familybooking/data/SupabaseFamilyBookingRepository.kt`, `app/src/main/java/com/yatra/app/familybooking/presentation/FamilyBookingViewModel.kt`, `app/src/main/java/com/yatra/app/familybooking/presentation/FamilyBookingScreens.kt`, `app/src/test/java/com/yatra/app/familybooking/domain/FamilyBookingMathTest.kt`, `supabase/schema.sql`, `supabase/phase4_booking_payments.sql`
+- **Files Modified:** `app/src/main/java/com/yatra/app/YatraRoute.kt`, `app/src/main/java/com/yatra/app/core/di/AppContainer.kt`, `app/src/main/java/com/yatra/app/navigation/NavigationGuard.kt`, `app/src/main/java/com/yatra/app/navigation/YatraNavigation.kt`, `app/src/main/java/com/yatra/app/permissions/PermissionEvaluator.kt`, `app/src/main/java/com/yatra/app/tourselection/data/DefaultTourMembershipRepository.kt`, `app/src/main/java/com/yatra/app/tourselection/data/TourMembershipParser.kt`, `app/src/main/java/com/yatra/app/tourselection/domain/model/TourModels.kt`, `app/src/main/java/com/yatra/app/ui/screens/PlaceholderScreen.kt`, `app/src/main/java/com/yatra/app/ui/screens/dashboards/AdminDashboardScreen.kt`, `app/src/main/java/com/yatra/app/ui/screens/dashboards/TeamDashboardScreen.kt`, `app/src/test/java/com/yatra/app/navigation/NavigationGuardTest.kt`, `app/src/test/java/com/yatra/app/permissions/PermissionEvaluatorTest.kt`, `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`, `YATRA_CHANGELOG.md`
+- **Files Deleted:** NONE
+- **Implementation Details:**
+  - Implemented `FamilyBooking`, `BookingPassenger`, `BookingPayment`, `PaymentMethod` (`CASH`, `BANK_TRANSFER`, `UPI`), `BookingPaymentStatus` (`PENDING`, `PARTIAL`, `PAID`) kept strictly separate from `SeatAllocationStatus` (`AVAILABLE`, `RESERVED`, `OCCUPIED`, `BLOCKED`).
+  - Implemented `FamilyBookingMath` with INR precision (`BigDecimal`), `total_amount = (seat_count * price_per_seat) + approved_extras - discount_amount`, and `remaining_balance = total_amount - paid_amount`.
+  - Restricted payment recording to `SUPER_ADMIN` and `TEAM_MEMBER` with `can_record_payments = true` in `PermissionEvaluator`, `NavigationGuard`, and Supabase RLS policies.
+  - Created idempotent `supabase/schema.sql` and `supabase/phase4_booking_payments.sql` with payment recalculation trigger and immutable `audit_logs`.
+- **Bugs Encountered:** `NavigationGuardTest` had `onlySuperAdminAndFlaggedTeamMemberCanOpenFamilyBookings()` accidentally nested inside `eachApprovedRoleRoutesToExactRoleDashboard()`, causing JUnit `InvalidTestClassError`.
+- **Fixes Applied:** Un-nested the test method to top-level inside `NavigationGuardTest`.
+- **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3).
+- **Test Result:** 42 JVM unit tests passed across 10 test suites (0 failures, 0 errors, 0 skipped).

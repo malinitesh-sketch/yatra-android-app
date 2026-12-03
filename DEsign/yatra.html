@@ -1,0 +1,1898 @@
+<!-- YATRA — Welcome & Login -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YATRA — Welcome &amp; Login</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#0062A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E4FF',
+        'on-secondary-container': '#001D35',
+        'sky-blue': '#2589D8',
+        'on-sky-blue': '#1D1D1D',
+        'accent': '#FF9F43',
+        'on-accent': '#142B4A',
+        'accent-container': '#FFEEE2',
+        'on-accent-container': '#4C2700',
+        'background': '#F5F7FA',
+        'on-background': '#191C1E',
+        'surface': '#F5F7FA',
+        'on-surface': '#191C1E',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#191C1E',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'blocked': '#6B7280',
+        'on-blocked': '#FFFFFF',
+        'blocked-container': '#E5E7EB',
+        'on-blocked-container': '#374151',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col justify-between px-page-margin py-6 gap-6" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Brand Header & Hero Illustration -->
+    <header class="flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-md bg-primary text-on-primary flex items-center justify-center shadow-sm">
+            <span class="material-symbols-outlined text-headline-md" aria-hidden="true">directions_bus</span>
+          </div>
+          <div>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-primary tracking-tight block">YATRA</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Smart Bus Tour Management</span>
+          </div>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container">v2.4</span>
+      </div>
+
+      <div class="rounded-lg overflow-hidden bg-surface-container-lowest border border-outline-variant/50 shadow-sm">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAcjRaFXMZ5fpOh63TVsy7N8ctpAYASOUjHaU7poTJnjb-xYiJCRzFZOoejZp6QsOthBQXnf6lNCbjxtrGeSYQ3bWu8VeyX1UIwtIUnRrKPzfb2XRyLfMk7wWrbKD2RVBLk-wlJhgFs-CqEY2hHcGqVsT9BfjI_RFpsS7gxpjgdZf5zRYxsKUn1sOecLSmPOkUp-1WaKivW2NNEbpniec18Z9IUQyWvM4bOV1plW6Nl06Byt3RKoPGos-s" alt="YATRA luxury tour bus on scenic Indian highway" class="w-full h-44 object-cover">
+      </div>
+    </header>
+
+    <!-- Main Auth Card -->
+    <main class="flex flex-col gap-5">
+      <div>
+        <h1 data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-primary text-balance">Manage every mile together</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant mt-1 text-pretty">Sign in with your mobile number or join an active bus tour using your invite code.</p>
+      </div>
+
+      <!-- Role Quick Selector -->
+      <div class="flex flex-col gap-2">
+        <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-variant">Select your role</span>
+        <div class="grid grid-cols-3 gap-2" role="radiogroup" aria-label="User role">
+          <button type="button" onclick="selectRole(this)" class="role-btn py-2.5 px-2 rounded-md bg-primary text-on-primary border border-primary flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">admin_panel_settings</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Organizer</span>
+          </button>
+          <button type="button" onclick="selectRole(this)" class="role-btn py-2.5 px-2 rounded-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">airline_seat_recline_normal</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Passenger</span>
+          </button>
+          <button type="button" onclick="selectRole(this)" class="role-btn py-2.5 px-2 rounded-md bg-surface-container-lowest text-on-surface-variant border border-outline-variant flex flex-col items-center gap-1 transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">family_restroom</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Family</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Login Form Card -->
+      <form class="bg-surface-container-lowest rounded-lg p-4 shadow-sm border border-outline-variant/60 flex flex-col gap-4" onsubmit="event.preventDefault();">
+        <div class="flex flex-col gap-1.5">
+          <label for="phone" data-design-text-token="label-md" class="font-label text-label-md text-primary">Mobile Number</label>
+          <div class="flex items-center rounded-md border border-outline-variant bg-surface px-3 py-2.5 gap-2 focus-within:border-sky-blue">
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">+91</span>
+            <input id="phone" type="tel" value="98250 41230" class="w-full bg-transparent border-none p-0 font-body text-body-md text-on-surface focus:ring-0 tabular-nums" placeholder="98250 41230">
+          </div>
+        </div>
+
+        <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-primary text-on-primary px-5 py-3 shadow-sm hover:bg-secondary transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Send OTP to Continue</span>
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+        </button>
+      </form>
+
+      <!-- Join Tour Options -->
+      <div class="grid grid-cols-2 gap-3">
+        <button data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-2 rounded-md bg-surface-container-lowest text-primary border border-outline-variant px-3 py-3 shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-sky-blue" aria-hidden="true">qr_code_scanner</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Scan Tour QR</span>
+        </button>
+        <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 rounded-md bg-surface-container-lowest text-primary border border-outline-variant px-3 py-3 shadow-sm hover:bg-primary-container transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-title-md text-accent" aria-hidden="true">pin</span>
+          <span data-design-text-token="label-md" class="font-label text-label-md">Invite Code</span>
+        </button>
+      </div>
+    </main>
+
+    <footer class="text-center pt-2">
+      <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">New organizer? <a href="#create" class="font-label text-label-md text-secondary underline">Create YATRA Account</a></p>
+    </footer>
+  </div>
+
+  <script>
+    function selectRole(btn) {
+      document.querySelectorAll('.role-btn').forEach(el => {
+        el.classList.remove('bg-primary', 'text-on-primary', 'border-primary');
+        el.classList.add('bg-surface-container-lowest', 'text-on-surface-variant', 'border-outline-variant');
+      });
+      btn.classList.remove('bg-surface-container-lowest', 'text-on-surface-variant', 'border-outline-variant');
+      btn.classList.add('bg-primary', 'text-on-primary', 'border-primary');
+    }
+  </script>
+
+
+</body></html>
+
+<!-- YATRA — Admin Dashboard -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YATRA — Admin Dashboard</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#0062A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E4FF',
+        'on-secondary-container': '#001D35',
+        'sky-blue': '#2589D8',
+        'on-sky-blue': '#1D1D1D',
+        'accent': '#FF9F43',
+        'on-accent': '#142B4A',
+        'accent-container': '#FFEEE2',
+        'on-accent-container': '#4C2700',
+        'background': '#F5F7FA',
+        'on-background': '#191C1E',
+        'surface': '#F5F7FA',
+        'on-surface': '#191C1E',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#191C1E',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'blocked': '#6B7280',
+        'on-blocked': '#FFFFFF',
+        'blocked-container': '#E5E7EB',
+        'on-blocked-container': '#374151',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top App Header -->
+    <header class="bg-primary text-on-primary px-page-margin pt-5 pb-6 rounded-b-xl shadow-sm flex flex-col gap-5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdomPZrd9sA4WlJfDNhacoEP6W8Uyumt6r6138rITGv-RFE4Sh_iNDZuwbvJ8fALCSAHMmTvptEKrAwtiXF2Vpqd9sMreG7wa4khTErD6eEd8DD8zEzjRh6V05fTkXRITHuw-ziSe6UBVhX7HyjUtqA3pZp5sN1b_j2zaE1rDi1wEAYH8GUM7ieTg1TZC2RsvjlTECOCzkJNocHERTZJ4Qhaxwg31pXFJfefL84pw1JnuzhVqg" alt="Rajeshbhai Desai" class="w-10 h-10 rounded-full object-cover border-2 border-accent">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container block">Super Admin • Organizer</span>
+            <h1 data-design-text-token="title-lg" class="font-headline text-title-lg text-on-primary">Rajeshbhai Desai</h1>
+          </div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Emergency Alerts" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-secondary text-on-secondary">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications</span>
+            <span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-accent border-2 border-primary"></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Tour Hero Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest text-on-surface rounded-lg overflow-hidden shadow-sm">
+        <div class="relative h-28">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlP5ood8J8LK7MUKW8t9JePu3beuhioHdcLgDaf2Rw19--F4kX3x3iFpotyxkODOWG8P4Gg4JJ19PZWgAyDY30cuzwIBoKw1EswBwmwHYq38MpxsCDvhXZgldfeSkTi9AvY3CtxEvQwfxqoylZX_ona6R_1zdbXxh2KOL1L3IF5kXKHRLtu3xkEjDZj1hW5N__xbzo15-zgZl--wHulMs-9C1KZJM5zfig5NTiN8Q3J575vRmFo0-rbUaObYrGRQ" alt="Saurashtra Darshan Yatra" class="w-full h-full object-cover">
+          <div class="absolute inset-0 bg-primary/60 flex flex-col justify-end p-3.5">
+            <div class="flex items-center justify-between gap-2">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-0.5 rounded-full bg-accent text-on-accent">Day 1 Active</span>
+              <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-primary tabular-nums">14–16 Dec</span>
+            </div>
+            <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-primary mt-1">Saurashtra Darshan Yatra</h2>
+          </div>
+        </div>
+        <div class="p-3.5 flex items-center justify-between gap-2 bg-surface-container-lowest">
+          <div class="flex items-center gap-2 min-w-0">
+            <span class="material-symbols-outlined text-title-md text-sky-blue shrink-0" aria-hidden="true">route</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Karjan → Bagdana • 2 Buses • 58/60</span>
+          </div>
+          <a href="../tour-itinerary/TourItinerary.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary shrink-0">View Route</a>
+        </div>
+      </article>
+    </header>
+
+    <!-- Main Dashboard Content -->
+    <main class="px-page-margin pt-5 flex flex-col gap-5">
+      <!-- KPI Overview Grid -->
+      <section aria-label="Tour metrics">
+        <div class="flex items-center justify-between mb-3">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-primary">Tour Overview</h2>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Updated 2m ago</span>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div class="bg-surface-container-lowest rounded-lg p-3.5 shadow-sm border border-outline-variant/50 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Total Collection</span>
+              <span class="material-symbols-outlined text-title-md text-success" aria-hidden="true">payments</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">₹1,45,000</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-success-container">83% collected</span>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-lg p-3.5 shadow-sm border border-outline-variant/50 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Pending Dues</span>
+              <span class="material-symbols-outlined text-title-md text-warning" aria-hidden="true">account_balance_wallet</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">₹28,500</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-warning-container">7 families pending</span>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-lg p-3.5 shadow-sm border border-outline-variant/50 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Passengers</span>
+              <span class="material-symbols-outlined text-title-md text-sky-blue" aria-hidden="true">groups</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">58 / 60</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2 Active Tours</span>
+          </div>
+
+          <div class="bg-surface-container-lowest rounded-lg p-3.5 shadow-sm border border-outline-variant/50 flex flex-col gap-1">
+            <div class="flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Fleet &amp; Crew</span>
+              <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">directions_bus</span>
+            </div>
+            <span data-design-text-token="headline-md" class="font-headline text-headline-md text-primary tabular-nums">2 Buses</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2 Drivers • 4 Team</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Emergency Alert Banner -->
+      <section class="bg-error-container text-on-error-container rounded-lg p-3.5 flex items-center justify-between gap-3 border border-error/20">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-full bg-error text-on-error flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">warning</span>
+          </div>
+          <div>
+            <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-on-error-container">1 Unacknowledged Alert</h3>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-error-container">Highway tea halt delayed by 15 mins</p>
+          </div>
+        </div>
+        <button type="button" class="px-3 py-1.5 rounded-md bg-error text-on-error shrink-0">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Broadcast</span>
+        </button>
+      </section>
+
+      <!-- Quick Actions -->
+      <section aria-label="Quick actions">
+        <h2 data-design-text-token="title-md" class="font-headline text-title-md text-primary mb-3">Quick Actions</h2>
+        <div class="grid grid-cols-4 gap-2.5">
+          <a href="../seat-layout-2d/SeatLayout2D.html" class="bg-surface-container-lowest rounded-lg p-3 shadow-sm border border-outline-variant/50 flex flex-col items-center text-center gap-1.5 hover:border-sky-blue">
+            <div class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">event_seat</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Seat Map</span>
+          </a>
+          <a href="../family-booking/FamilyBookingPayments.html" class="bg-surface-container-lowest rounded-lg p-3 shadow-sm border border-outline-variant/50 flex flex-col items-center text-center gap-1.5 hover:border-sky-blue">
+            <div class="w-10 h-10 rounded-full bg-accent-container text-on-accent-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">receipt_long</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Payments</span>
+          </a>
+          <a href="../live-bus-tracking/LiveBusTracking.html" class="bg-surface-container-lowest rounded-lg p-3 shadow-sm border border-outline-variant/50 flex flex-col items-center text-center gap-1.5 hover:border-sky-blue">
+            <div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">location_on</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Live Map</span>
+          </a>
+          <a href="#invite" class="bg-surface-container-lowest rounded-lg p-3 shadow-sm border border-outline-variant/50 flex flex-col items-center text-center gap-1.5 hover:border-sky-blue">
+            <div class="w-10 h-10 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">qr_code_2</span>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Invite QR</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- Today's Schedule -->
+      <section aria-label="Today&#39;s Schedule">
+        <div class="flex items-center justify-between mb-3">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-primary">Today&#39;s Schedule</h2>
+          <a href="../tour-itinerary/TourItinerary.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary">Full Itinerary</a>
+        </div>
+        <div class="bg-surface-container-lowest rounded-lg p-4 shadow-sm border border-outline-variant/50 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-success shrink-0"></span>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Departed Karjan Chokdi</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Both buses on NH-48 • 58 passengers</p>
+              </div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant tabular-nums">06:30 AM</span>
+          </div>
+          <div class="border-t border-outline-variant/40 pt-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-2.5 h-2.5 rounded-full bg-accent shrink-0"></span>
+              <div>
+                <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Breakfast Halt — Limbdi</h3>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">ETA 22 mins • 18 km remaining</p>
+              </div>
+            </div>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">09:15 AM</span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Admin navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant px-2 py-2 grid grid-cols-5 z-30">
+      <a href="AdminDashboard.html" class="flex flex-col items-center gap-0.5 text-primary py-1">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../tour-itinerary/TourItinerary.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tours</span>
+      </a>
+      <a href="../family-booking/FamilyBookingPayments.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Passengers</span>
+      </a>
+      <a href="../live-bus-tracking/LiveBusTracking.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary relative">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications_active</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+      </a>
+      <a href="../auth-login/YatraLogin.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- YATRA — 2D Bus Seat Layout -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YATRA — 2D Bus Seat Layout</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#0062A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E4FF',
+        'on-secondary-container': '#001D35',
+        'sky-blue': '#2589D8',
+        'on-sky-blue': '#1D1D1D',
+        'accent': '#FF9F43',
+        'on-accent': '#142B4A',
+        'accent-container': '#FFEEE2',
+        'on-accent-container': '#4C2700',
+        'background': '#F5F7FA',
+        'on-background': '#191C1E',
+        'surface': '#F5F7FA',
+        'on-surface': '#191C1E',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#191C1E',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'blocked': '#6B7280',
+        'on-blocked': '#FFFFFF',
+        'blocked-container': '#E5E7EB',
+        'on-blocked-container': '#374151',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col pb-40" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin pt-4 pb-3 sticky top-0 z-20 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-label="Back to dashboard" class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-primary">Bus Seat Allocation</h1>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">GJ-06-AZ-4512 • 56 Seats</span>
+          </div>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container">42 Booked</span>
+      </div>
+
+      <!-- 2D / 3D Toggle -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="Seat layout view" class="grid grid-cols-2 p-1 bg-surface-container-low rounded-md border border-outline-variant/60">
+          <a href="SeatLayout2D.html" role="tab" aria-selected="true" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-sm bg-primary text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">2D View</span>
+          </a>
+          <a href="../seat-layout-3d/SeatLayout3D.html" role="tab" aria-selected="false" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-sm text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">view_in_ar</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">3D View</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Legend -->
+      <div class="flex items-center justify-between gap-2 pt-1">
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-sm bg-success inline-block"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Available</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-sm bg-sky-blue inline-block"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Booked</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-sm bg-accent inline-block"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Selected</span>
+        </div>
+        <div class="flex items-center gap-1.5">
+          <span class="w-3 h-3 rounded-sm bg-blocked inline-block"></span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Blocked</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- 2D Coach Floorplan -->
+    <main class="px-page-margin pt-4">
+      <div class="bg-surface-container-lowest rounded-xl border-2 border-outline-variant p-4 shadow-sm flex flex-col gap-4">
+        <!-- Bus Front: Entrance & Driver -->
+        <div class="flex items-center justify-between pb-3 border-b border-dashed border-outline-variant">
+          <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md bg-surface-container-low text-on-surface-variant">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">sensor_door</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Entrance</span>
+          </div>
+          <div class="flex items-center gap-2 px-3 py-1.5 rounded-md bg-primary-container text-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">sports_motorsports</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm">Driver • Ramesh</span>
+          </div>
+        </div>
+
+        <!-- Seat Grid (2 Left + Aisle + 3 Right = 5 per row) -->
+        <div id="seat-grid" class="flex flex-col gap-2.5" aria-label="2D Bus Seat Map"></div>
+      </div>
+    </main>
+
+    <!-- Bottom Selected Seat Detail Sheet -->
+    <aside class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant rounded-t-xl shadow-lg p-4 z-30 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3">
+          <img id="seat-avatar" src="https://lh3.googleusercontent.com/aida/ALJJyrBwJqjZ454ughSxdPh9Cw1tnvrlr-YUa2twE4-0mxhXrsDWVNwXYnfYb7H0cxb7Y9Gzm3yk1WotXUP8oBXI21N5buN3p0xaNeaqlbhHA-h8BP0FWyFVx2KD0a6UO_jyLTU23c_iuz9nOPtafspCq5AJ2gqAtM7OjohxpzrRPbR-vxRhkqvnA95D87PbV4Ls2qJNgwT0-3cqBtmw9A-MKx3qLElQa4AY1RLy0QyhbTAv2Ne1vxI6xHy3OmM6Uw" alt="Kavitaben Mali" class="w-11 h-11 rounded-full object-cover border border-outline-variant">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="seat-number-badge" data-design-text-token="mono-md" class="font-mono text-mono-md px-2 py-0.5 rounded bg-accent text-on-accent">14B</span>
+              <h2 id="seat-passenger-name" data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Kavitaben Mali</h2>
+            </div>
+            <p id="seat-family-info" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Mali Family • Window Seat • Partial Paid</p>
+          </div>
+        </div>
+        <span id="seat-status-pill" data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container">Selected</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <a href="../family-booking/FamilyBookingPayments.html" class="inline-flex items-center justify-center gap-1.5 rounded-md bg-surface-container-low text-primary px-3 py-2.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Family Details</span>
+        </a>
+        <button type="button" class="inline-flex items-center justify-center gap-1.5 rounded-md bg-primary text-on-primary px-3 py-2.5">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Reassign Seat</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    const seats = [
+      // Row 1
+      { id: '1A', status: 'blocked', name: 'Staff Reserve', family: 'Tour Team' },
+      { id: '1B', status: 'blocked', name: 'Staff Reserve', family: 'Tour Team' },
+      { id: '1C', status: 'booked', name: 'Asha Patel', family: 'Patel Family' },
+      { id: '1D', status: 'booked', name: 'Kiran Patel', family: 'Patel Family' },
+      { id: '1E', status: 'available', name: 'Available', family: 'Unassigned' },
+      // Row 2
+      { id: '2A', status: 'booked', name: 'Meena Shah', family: 'Shah Family' },
+      { id: '2B', status: 'booked', name: 'Nitin Shah', family: 'Shah Family' },
+      { id: '2C', status: 'available', name: 'Available', family: 'Unassigned' },
+      { id: '2D', status: 'booked', name: 'Hitesh Joshi', family: 'Joshi Family' },
+      { id: '2E', status: 'booked', name: 'Rekha Joshi', family: 'Joshi Family' },
+      // Row 3 (Mali Family)
+      { id: '14A', status: 'booked', name: 'Sureshbhai Mali', family: 'Mali Family' },
+      { id: '14B', status: 'selected', name: 'Kavitaben Mali', family: 'Mali Family' },
+      { id: '14C', status: 'available', name: 'Available', family: 'Unassigned' },
+      { id: '14D', status: 'booked', name: 'Bhavna Mehta', family: 'Mehta Family' },
+      { id: '14E', status: 'booked', name: 'Dipak Mehta', family: 'Mehta Family' },
+      // Row 4
+      { id: '15A', status: 'booked', name: 'Prakash Parmar', family: 'Parmar Group' },
+      { id: '15B', status: 'booked', name: 'Geeta Parmar', family: 'Parmar Group' },
+      { id: '15C', status: 'available', name: 'Available', family: 'Unassigned' },
+      { id: '15D', status: 'available', name: 'Available', family: 'Unassigned' },
+      { id: '15E', status: 'booked', name: 'Devendra Solanki', family: 'Solanki Family' },
+      // Row 5
+      { id: '16A', status: 'available', name: 'Available', family: 'Unassigned' },
+      { id: '16B', status: 'booked', name: 'Usha Chauhan', family: 'Chauhan Family' },
+      { id: '16C', status: 'booked', name: 'Manoj Chauhan', family: 'Chauhan Family' },
+      { id: '16D', status: 'available', name: 'Available', family: 'Unassigned' },
+      { id: '16E', status: 'available', name: 'Available', family: 'Unassigned' }
+    ];
+
+    const styleMap = {
+      available: 'bg-success-container text-on-success-container border-success/40',
+      booked: 'bg-secondary-container text-on-secondary-container border-sky-blue/40',
+      selected: 'bg-accent text-on-accent border-primary ring-2 ring-primary',
+      blocked: 'bg-blocked-container text-on-blocked-container border-blocked/40'
+    };
+
+    const grid = document.getElementById('seat-grid');
+    for (let i = 0; i < seats.length; i += 5) {
+      const row = document.createElement('div');
+      row.className = 'grid grid-cols-6 gap-1.5 items-center';
+      const rowSeats = seats.slice(i, i + 5);
+      rowSeats.forEach((s, idx) => {
+        if (idx === 2) {
+          const aisle = document.createElement('div');
+          aisle.className = 'text-center font-label text-label-sm text-outline';
+          aisle.textContent = '•';
+          row.appendChild(aisle);
+        }
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = `p-1.5 rounded-md border flex flex-col items-center justify-center gap-0.5 transition-colors duration-state-change ${styleMap[s.status]}`;
+        const parts = s.name.split(' ');
+        const shortLabel = s.status === 'available' ? 'Free' : (s.status === 'blocked' ? 'Staff' : parts.map(p => p[0]).join('').slice(0, 2));
+        btn.innerHTML = `<span class="font-mono text-label-sm">${s.id}</span><span class="font-label text-label-sm">${shortLabel}</span>`;
+        btn.onclick = () => {
+          document.getElementById('seat-number-badge').textContent = s.id;
+          document.getElementById('seat-passenger-name').textContent = s.name;
+          document.getElementById('seat-family-info').textContent = `${s.family} • ${s.status.toUpperCase()}`;
+          document.getElementById('seat-status-pill').textContent = s.status.charAt(0).toUpperCase() + s.status.slice(1);
+        };
+        row.appendChild(btn);
+      });
+      grid.appendChild(row);
+    }
+  </script>
+
+
+</body></html>
+
+<!-- YATRA — 3D Bus Interior -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YATRA — 3D Bus Interior</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#0062A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E4FF',
+        'on-secondary-container': '#001D35',
+        'sky-blue': '#2589D8',
+        'on-sky-blue': '#1D1D1D',
+        'accent': '#FF9F43',
+        'on-accent': '#142B4A',
+        'accent-container': '#FFEEE2',
+        'on-accent-container': '#4C2700',
+        'background': '#F5F7FA',
+        'on-background': '#191C1E',
+        'surface': '#F5F7FA',
+        'on-surface': '#191C1E',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#191C1E',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'blocked': '#6B7280',
+        'on-blocked': '#FFFFFF',
+        'blocked-container': '#E5E7EB',
+        'on-blocked-container': '#374151',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .cabin-stage { perspective: 760px; }
+    .cabin-floor {
+      transform-style: preserve-3d;
+      transform: rotateX(28deg) rotateZ(0deg) scale(1);
+      transition: transform 220ms cubic-bezier(0.2, 0, 0, 1);
+    }
+    .seat-3d {
+      transform: translateZ(10px);
+      box-shadow: 0 6px 0 rgba(20, 43, 74, 0.25);
+    }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col pb-40" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Contextual Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin pt-4 pb-3 sticky top-0 z-20 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-label="Back to dashboard" class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-primary">3D Bus Interior</h1>
+            <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-variant">GJ-06-AZ-4512 • Shivshakti Coach</span>
+          </div>
+        </div>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-accent-container text-on-accent-container">Interactive</span>
+      </div>
+
+      <!-- 2D / 3D Toggle -->
+      <div data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon">
+        <div role="tablist" aria-label="Seat layout view" class="grid grid-cols-2 p-1 bg-surface-container-low rounded-md border border-outline-variant/60">
+          <a href="../seat-layout-2d/SeatLayout2D.html" role="tab" aria-selected="false" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-sm text-on-surface-variant hover:text-primary">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">grid_view</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">2D View</span>
+          </a>
+          <a href="SeatLayout3D.html" role="tab" aria-selected="true" class="inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-sm bg-primary text-on-primary shadow-sm">
+            <span class="material-symbols-outlined text-title-sm" aria-hidden="true">view_in_ar</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md">3D View</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- 3D Perspective Cabin Stage -->
+    <main class="px-page-margin pt-4 flex flex-col gap-4">
+      <div class="bg-primary-container/60 rounded-xl border border-outline-variant p-3 relative overflow-hidden">
+        <!-- Zoom & Rotate Controls -->
+        <div class="flex items-center justify-between mb-2 relative z-10">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Perspective Cabin View</span>
+          <div class="flex items-center gap-1.5">
+            <button type="button" onclick="adjustView(-6, 0)" aria-label="Rotate left" class="w-8 h-8 rounded-md bg-surface-container-lowest text-primary border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">rotate_left</span>
+            </button>
+            <button type="button" onclick="adjustView(6, 0)" aria-label="Rotate right" class="w-8 h-8 rounded-md bg-surface-container-lowest text-primary border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">rotate_right</span>
+            </button>
+            <button type="button" onclick="adjustView(0, 0.08)" aria-label="Zoom in" class="w-8 h-8 rounded-md bg-surface-container-lowest text-primary border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">zoom_in</span>
+            </button>
+            <button type="button" onclick="adjustView(0, -0.08)" aria-label="Zoom out" class="w-8 h-8 rounded-md bg-surface-container-lowest text-primary border border-outline-variant flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">zoom_out</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="cabin-stage py-3 flex justify-center">
+          <div id="cabin-floor" class="cabin-floor w-full bg-surface-container-lowest rounded-xl border-2 border-primary/30 p-3 flex flex-col gap-3">
+            <!-- Windshield & Cockpit -->
+            <div class="bg-primary text-on-primary rounded-lg px-3 py-2 flex items-center justify-between">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm">Front Windshield</span>
+              <div class="flex items-center gap-1.5">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdEFEnNMedaWrOsEFxRVBGQ6cQh-4W1bWxXe3CpObEemLmicIAfGGNvgNCxVeqd3TdiHokAs9L7CsQ10Dikym-Mscgj0UBxoU73zXYJBYG_G5j8vp2D_8HJagjL57pq1OEzbaAi6RsdwQOncHqfdEYca7BsCLLcncNDFdzORpxJJhzt7hef-EXl2VmBeULWX__u4chyglC7hul__YlV4G1xb1o1dkKaStIeHt21E8WYh2E9cRktA" alt="Driver" class="w-5 h-5 rounded-full object-cover">
+                <span data-design-text-token="label-sm" class="font-label text-label-sm">Rameshbhai</span>
+              </div>
+            </div>
+
+            <!-- 3D Seat Rows with Avatars -->
+            <div class="grid grid-cols-5 gap-2 items-center">
+              <button type="button" onclick="pick3D(&#39;14A&#39;, &#39;Sureshbhai Mali&#39;, &#39;Booked&#39;)" class="seat-3d rounded-md bg-secondary-container text-on-secondary-container p-1.5 flex flex-col items-center gap-1">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUYqGOjy-hay1gHd5CAsVH9Bo_eWRwmfnv5lxy0TFGRBE9SfGo-5Gk0ue3-o443LCViiewF13548HS1tozjILt7mgs14c_JpAfWmmNcPzceSI5JuLndvhLn-LEzYave7LVSg_yvGaxXirlqcUhP0liG3hUrRJfjtNn5gEi9T1T78B9TJuMgWs4Mzy6_6InATuuQYJ3AKIEWEEEweOooYcelc47seaPsCfSfM5qQdq2Gf8S_qIJ_DSBPEfb" alt="Sureshbhai" class="w-6 h-6 rounded-full object-cover">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">14A</span>
+              </button>
+              <button type="button" onclick="pick3D(&#39;14B&#39;, &#39;Kavitaben Mali&#39;, &#39;Selected&#39;)" class="seat-3d rounded-md bg-accent text-on-accent p-1.5 flex flex-col items-center gap-1 ring-2 ring-primary">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwJqjZ454ughSxdPh9Cw1tnvrlr-YUa2twE4-0mxhXrsDWVNwXYnfYb7H0cxb7Y9Gzm3yk1WotXUP8oBXI21N5buN3p0xaNeaqlbhHA-h8BP0FWyFVx2KD0a6UO_jyLTU23c_iuz9nOPtafspCq5AJ2gqAtM7OjohxpzrRPbR-vxRhkqvnA95D87PbV4Ls2qJNgwT0-3cqBtmw9A-MKx3qLElQa4AY1RLy0QyhbTAv2Ne1vxI6xHy3OmM6Uw" alt="Kavitaben" class="w-6 h-6 rounded-full object-cover">
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">14B</span>
+              </button>
+              <div class="text-center font-label text-label-sm text-on-surface-variant">Aisle</div>
+              <button type="button" onclick="pick3D(&#39;14C&#39;, &#39;Available Seat&#39;, &#39;Available&#39;)" class="seat-3d rounded-md bg-success-container text-on-success-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_seat</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">14C</span>
+              </button>
+              <button type="button" onclick="pick3D(&#39;14D&#39;, &#39;Bhavna Mehta&#39;, &#39;Booked&#39;)" class="seat-3d rounded-md bg-secondary-container text-on-secondary-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">14D</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-5 gap-2 items-center">
+              <button type="button" onclick="pick3D(&#39;15A&#39;, &#39;Prakash Parmar&#39;, &#39;Booked&#39;)" class="seat-3d rounded-md bg-secondary-container text-on-secondary-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">15A</span>
+              </button>
+              <button type="button" onclick="pick3D(&#39;15B&#39;, &#39;Geeta Parmar&#39;, &#39;Booked&#39;)" class="seat-3d rounded-md bg-secondary-container text-on-secondary-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">15B</span>
+              </button>
+              <div class="text-center font-label text-label-sm text-on-surface-variant">Aisle</div>
+              <button type="button" onclick="pick3D(&#39;15C&#39;, &#39;Available Seat&#39;, &#39;Available&#39;)" class="seat-3d rounded-md bg-success-container text-on-success-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_seat</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">15C</span>
+              </button>
+              <button type="button" onclick="pick3D(&#39;15D&#39;, &#39;Available Seat&#39;, &#39;Available&#39;)" class="seat-3d rounded-md bg-success-container text-on-success-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_seat</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">15D</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-5 gap-2 items-center">
+              <button type="button" onclick="pick3D(&#39;16A&#39;, &#39;Blocked Seat&#39;, &#39;Blocked&#39;)" class="seat-3d rounded-md bg-blocked-container text-on-blocked-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">block</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">16A</span>
+              </button>
+              <button type="button" onclick="pick3D(&#39;16B&#39;, &#39;Usha Chauhan&#39;, &#39;Booked&#39;)" class="seat-3d rounded-md bg-secondary-container text-on-secondary-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">16B</span>
+              </button>
+              <div class="text-center font-label text-label-sm text-on-surface-variant">Aisle</div>
+              <button type="button" onclick="pick3D(&#39;16C&#39;, &#39;Manoj Chauhan&#39;, &#39;Booked&#39;)" class="seat-3d rounded-md bg-secondary-container text-on-secondary-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">person</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">16C</span>
+              </button>
+              <button type="button" onclick="pick3D(&#39;16D&#39;, &#39;Available Seat&#39;, &#39;Available&#39;)" class="seat-3d rounded-md bg-success-container text-on-success-container p-1.5 flex flex-col items-center gap-1">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">event_seat</span>
+                <span data-design-text-token="label-sm" class="font-mono text-label-sm">16D</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Selected Seat Card -->
+    <aside class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant rounded-t-xl shadow-lg p-4 z-30 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="s3d-num" data-design-text-token="mono-md" class="font-mono text-mono-md px-2 py-0.5 rounded bg-accent text-on-accent">14B</span>
+            <h2 id="s3d-name" data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Kavitaben Mali</h2>
+          </div>
+          <p id="s3d-meta" data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Row 3 • Left Window • Selected</p>
+        </div>
+        <button type="button" class="rounded-md bg-primary text-on-primary px-4 py-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md">Confirm Seat</span>
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    let rotZ = 0;
+    let scale = 1;
+    function adjustView(dz, ds) {
+      rotZ = Math.max(-24, Math.min(24, rotZ + dz));
+      scale = Math.max(0.84, Math.min(1.16, scale + ds));
+      document.getElementById('cabin-floor').style.transform = `rotateX(28deg) rotateZ(${rotZ}deg) scale(${scale})`;
+    }
+    function pick3D(num, name, status) {
+      document.getElementById('s3d-num').textContent = num;
+      document.getElementById('s3d-name').textContent = name;
+      document.getElementById('s3d-meta').textContent = `Seat ${num} • ${status}`;
+    }
+  </script>
+
+
+</body></html>
+
+<!-- YATRA — Family Booking & Payments -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YATRA — Family Booking &amp; Payments</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#0062A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E4FF',
+        'on-secondary-container': '#001D35',
+        'sky-blue': '#2589D8',
+        'on-sky-blue': '#1D1D1D',
+        'accent': '#FF9F43',
+        'on-accent': '#142B4A',
+        'accent-container': '#FFEEE2',
+        'on-accent-container': '#4C2700',
+        'background': '#F5F7FA',
+        'on-background': '#191C1E',
+        'surface': '#F5F7FA',
+        'on-surface': '#191C1E',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#191C1E',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'blocked': '#6B7280',
+        'on-blocked': '#FFFFFF',
+        'blocked-container': '#E5E7EB',
+        'on-blocked-container': '#374151',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Bar -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin pt-4 pb-3 sticky top-0 z-20 flex items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <a href="../admin-dashboard/AdminDashboard.html" aria-label="Back to dashboard" class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-primary">Family Booking</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Saurashtra Darshan Yatra</span>
+        </div>
+      </div>
+      <button type="button" class="inline-flex items-center gap-1 rounded-md bg-primary-container text-primary px-3 py-1.5">
+        <span class="material-symbols-outlined text-title-sm" aria-hidden="true">receipt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Receipt</span>
+      </button>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-4">
+      <!-- Family Summary Card -->
+      <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container-lowest rounded-lg p-4 shadow-sm border border-outline-variant/50 flex flex-col gap-3">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-primary">Mali Family</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">3 Passengers • +91 98254 77102</p>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-primary tabular-nums">₹3,000 / seat</span>
+        </div>
+
+        <!-- Separate Payment Status & Seat Allocation Status -->
+        <div class="grid grid-cols-2 gap-2.5 pt-1">
+          <div class="p-2.5 rounded-md bg-warning-container/60 border border-warning/30 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-warning-container">Payment Status</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-warning-container">Partial Paid (11%)</span>
+          </div>
+          <div class="p-2.5 rounded-md bg-secondary-container/60 border border-sky-blue/30 flex flex-col gap-1">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">Seat Allocation</span>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-secondary-container">2 of 3 Assigned</span>
+          </div>
+        </div>
+      </article>
+
+      <!-- Financial Breakdown Card -->
+      <section class="bg-primary text-on-primary rounded-lg p-4 shadow-sm flex flex-col gap-3">
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-primary-container">Remaining Balance</span>
+          <span data-design-text-token="display-lg-mobile" class="font-headline text-display-lg-mobile text-accent tabular-nums">₹8,000</span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 pt-2 border-t border-on-primary/15">
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container block">Total</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary tabular-nums">₹9,000</span>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container block">Discount</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary tabular-nums">₹0</span>
+          </div>
+          <div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary-container block">Paid</span>
+            <span data-design-text-token="title-sm" class="font-title text-title-sm text-on-primary tabular-nums">₹1,000</span>
+          </div>
+        </div>
+        <button data-component-id="button-accent" data-component-type="button" data-component-variant="accent" type="button" class="w-full inline-flex items-center justify-center gap-2 rounded-md bg-accent text-on-accent px-4 py-2.5 shadow-sm">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_card</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Record Payment</span>
+        </button>
+      </section>
+
+      <!-- Family Passengers & Seats -->
+      <section class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h3 data-design-text-token="title-md" class="font-headline text-title-md text-primary">Passengers (3)</h3>
+          <a href="../seat-layout-2d/SeatLayout2D.html" data-design-text-token="label-md" class="font-label text-label-md text-secondary">Assign Seats</a>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-lg p-3.5 shadow-sm border border-outline-variant/50 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBUYqGOjy-hay1gHd5CAsVH9Bo_eWRwmfnv5lxy0TFGRBE9SfGo-5Gk0ue3-o443LCViiewF13548HS1tozjILt7mgs14c_JpAfWmmNcPzceSI5JuLndvhLn-LEzYave7LVSg_yvGaxXirlqcUhP0liG3hUrRJfjtNn5gEi9T1T78B9TJuMgWs4Mzy6_6InATuuQYJ3AKIEWEEEweOooYcelc47seaPsCfSfM5qQdq2Gf8S_qIJ_DSBPEfb" alt="Sureshbhai Mali" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <h4 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Sureshbhai Mali</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bus GJ-06-AZ-4512 • Head</p>
+            </div>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container">14A</span>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-lg p-3.5 shadow-sm border border-outline-variant/50 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwJqjZ454ughSxdPh9Cw1tnvrlr-YUa2twE4-0mxhXrsDWVNwXYnfYb7H0cxb7Y9Gzm3yk1WotXUP8oBXI21N5buN3p0xaNeaqlbhHA-h8BP0FWyFVx2KD0a6UO_jyLTU23c_iuz9nOPtafspCq5AJ2gqAtM7OjohxpzrRPbR-vxRhkqvnA95D87PbV4Ls2qJNgwT0-3cqBtmw9A-MKx3qLElQa4AY1RLy0QyhbTAv2Ne1vxI6xHy3OmM6Uw" alt="Kavitaben Mali" class="w-10 h-10 rounded-full object-cover">
+            <div>
+              <h4 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Kavitaben Mali</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Bus GJ-06-AZ-4512 • Adult</p>
+            </div>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md px-2.5 py-1 rounded-md bg-secondary-container text-on-secondary-container">14B</span>
+        </div>
+
+        <div class="bg-surface-container-lowest rounded-lg p-3.5 shadow-sm border border-outline-variant/50 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-full bg-surface-container-low text-primary flex items-center justify-center font-label text-label-md">RM</div>
+            <div>
+              <h4 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Rohan Mali</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Age 14 • Seat pending</p>
+            </div>
+          </div>
+          <a href="../seat-layout-2d/SeatLayout2D.html" data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-md bg-accent-container text-on-accent-container">Assign</a>
+        </div>
+      </section>
+
+      <!-- Payment History -->
+      <section class="flex flex-col gap-2">
+        <h3 data-design-text-token="title-md" class="font-headline text-title-md text-primary">Payment History</h3>
+        <div class="bg-surface-container-lowest rounded-lg p-3.5 shadow-sm border border-outline-variant/50 flex items-center justify-between">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-full bg-success-container text-on-success-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">check_circle</span>
+            </div>
+            <div>
+              <h4 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Booking Advance • UPI</h4>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">10 Dec 2026 • Ref #YTR8821</p>
+            </div>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-success-container tabular-nums">+₹1,000</span>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Admin navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant px-2 py-2 grid grid-cols-5 z-30">
+      <a href="../admin-dashboard/AdminDashboard.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../tour-itinerary/TourItinerary.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tours</span>
+      </a>
+      <a href="FamilyBookingPayments.html" class="flex flex-col items-center gap-0.5 text-primary py-1">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Passengers</span>
+      </a>
+      <a href="../live-bus-tracking/LiveBusTracking.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">notifications_active</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+      </a>
+      <a href="../auth-login/YatraLogin.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- YATRA — Live Bus Tracking -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YATRA — Live Bus Tracking</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#0062A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E4FF',
+        'on-secondary-container': '#001D35',
+        'sky-blue': '#2589D8',
+        'on-sky-blue': '#1D1D1D',
+        'accent': '#FF9F43',
+        'on-accent': '#142B4A',
+        'accent-container': '#FFEEE2',
+        'on-accent-container': '#4C2700',
+        'background': '#F5F7FA',
+        'on-background': '#191C1E',
+        'surface': '#F5F7FA',
+        'on-surface': '#191C1E',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#191C1E',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'blocked': '#6B7280',
+        'on-blocked': '#FFFFFF',
+        'blocked-container': '#E5E7EB',
+        'on-blocked-container': '#374151',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col relative pb-24" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Floating Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin pt-4 pb-3 flex items-center justify-between gap-2 z-20">
+      <div class="flex items-center gap-2.5">
+        <a href="../admin-dashboard/AdminDashboard.html" aria-label="Back to dashboard" class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+          <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+        </a>
+        <div>
+          <h1 data-design-text-token="title-md" class="font-headline text-title-md text-primary">Live Fleet Tracking</h1>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">2 Buses Active • Updated just now</span>
+        </div>
+      </div>
+      <span data-design-text-token="label-sm" class="font-label text-label-sm px-2.5 py-1 rounded-full bg-success-container text-on-success-container">GPS Live</span>
+    </header>
+
+    <!-- Interactive Vector Route Map -->
+    <main class="flex-1 flex flex-col">
+      <div class="relative bg-primary-container/50 min-h-[360px] flex-1 overflow-hidden border-b border-outline-variant">
+        <!-- Map Grid & Route SVG -->
+        <svg viewBox="0 0 390 380" class="w-full h-full" aria-label="Live route map from Karjan to Bagdana">
+          <defs>
+            <pattern id="mapgrid" width="30" height="30" patternUnits="userSpaceOnUse">
+              <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#D0D5DD" stroke-width="0.6"></path>
+            </pattern>
+          </defs>
+          <rect width="390" height="380" fill="#EFF1F4"></rect>
+          <rect width="390" height="380" fill="url(#mapgrid)"></rect>
+
+          <!-- Highway Route Line -->
+          <path d="M 55 315 Q 130 275 185 210 T 325 75" fill="none" stroke="#2589D8" stroke-width="5" stroke-linecap="round"></path>
+          <path d="M 185 210 Q 250 140 325 75" fill="none" stroke="#142B4A" stroke-width="3" stroke-dasharray="6 6"></path>
+
+          <!-- Start Point: Karjan -->
+          <circle cx="55" cy="315" r="8" fill="#142B4A"></circle>
+          <text x="68" y="320" fill="#142B4A" font-size="12" font-family="Instrument Sans" font-weight="600">Karjan (Start)</text>
+
+          <!-- Next Stop: Limbdi -->
+          <circle cx="235" cy="155" r="7" fill="#FFFFFF" stroke="#142B4A" stroke-width="3"></circle>
+          <text x="248" y="160" fill="#142B4A" font-size="12" font-family="Instrument Sans" font-weight="600">Limbdi Halt</text>
+
+          <!-- Destination: Bagdana -->
+          <circle cx="325" cy="75" r="9" fill="#FF9F43" stroke="#142B4A" stroke-width="2.5"></circle>
+          <text x="238" y="60" fill="#142B4A" font-size="12" font-family="Instrument Sans" font-weight="700">Bagdana Dham</text>
+
+          <!-- Bus 1 Marker (Selected) -->
+          <g transform="translate(185, 210)">
+            <circle r="18" fill="#2589D8" opacity="0.22"></circle>
+            <circle r="12" fill="#142B4A" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <text x="16" y="4" fill="#142B4A" font-size="11" font-family="Spline Sans Mono" font-weight="600">GJ-06-AZ-4512</text>
+          </g>
+
+          <!-- Bus 2 Marker -->
+          <g transform="translate(135, 258)">
+            <circle r="10" fill="#FF9F43" stroke="#142B4A" stroke-width="2"></circle>
+            <text x="14" y="4" fill="#44474E" font-size="11" font-family="Spline Sans Mono" font-weight="600">GJ-06-BW-8821</text>
+          </g>
+        </svg>
+
+        <!-- Bus Switcher Pills -->
+        <div class="absolute top-3 left-3 right-3 flex items-center gap-2">
+          <button type="button" class="px-3 py-1.5 rounded-full bg-primary text-on-primary shadow-sm flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-accent"></span>
+            <span data-design-text-token="mono-md" class="font-mono text-label-sm">Coach 01 • 4512</span>
+          </button>
+          <button type="button" class="px-3 py-1.5 rounded-full bg-surface-container-lowest text-primary border border-outline-variant shadow-sm flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-sky-blue"></span>
+            <span data-design-text-token="mono-md" class="font-mono text-label-sm">Coach 02 • 8821</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Bottom Selected Bus Info Card -->
+      <section class="px-page-margin pt-4 flex flex-col gap-3">
+        <article class="bg-surface-container-lowest rounded-lg p-4 shadow-sm border border-outline-variant/50 flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAdEFEnNMedaWrOsEFxRVBGQ6cQh-4W1bWxXe3CpObEemLmicIAfGGNvgNCxVeqd3TdiHokAs9L7CsQ10Dikym-Mscgj0UBxoU73zXYJBYG_G5j8vp2D_8HJagjL57pq1OEzbaAi6RsdwQOncHqfdEYca7BsCLLcncNDFdzORpxJJhzt7hef-EXl2VmBeULWX__u4chyglC7hul__YlV4G1xb1o1dkKaStIeHt21E8WYh2E9cRktA" alt="Rameshbhai Patel" class="w-11 h-11 rounded-full object-cover border border-outline-variant">
+              <div>
+                <h2 data-design-text-token="title-md" class="font-headline text-title-md text-primary">GJ-06-AZ-4512</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Driver: Rameshbhai Patel • 62 km/h</p>
+              </div>
+            </div>
+            <button type="button" aria-label="Call Driver" class="w-10 h-10 rounded-full bg-primary-container text-primary flex items-center justify-center">
+              <span class="material-symbols-outlined text-title-lg" aria-hidden="true">call</span>
+            </button>
+          </div>
+
+          <div class="grid grid-cols-3 gap-2 pt-2 border-t border-outline-variant/40">
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Next Stop</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Limbdi Halt</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">ETA</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-secondary tabular-nums">09:15 AM</span>
+            </div>
+            <div>
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block">Remaining</span>
+              <span data-design-text-token="title-sm" class="font-title text-title-sm text-primary tabular-nums">18.4 km</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation Bar -->
+    <nav aria-label="Admin navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-surface-container-lowest border-t border-outline-variant px-2 py-2 grid grid-cols-5 z-30">
+      <a href="../admin-dashboard/AdminDashboard.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">home</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Home</span>
+      </a>
+      <a href="../tour-itinerary/TourItinerary.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">map</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Tours</span>
+      </a>
+      <a href="../family-booking/FamilyBookingPayments.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">groups</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Passengers</span>
+      </a>
+      <a href="LiveBusTracking.html" class="flex flex-col items-center gap-0.5 text-primary py-1">
+        <span class="material-symbols-outlined text-headline-md" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">notifications_active</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Alerts</span>
+      </a>
+      <a href="../auth-login/YatraLogin.html" class="flex flex-col items-center gap-0.5 text-on-surface-variant py-1 hover:text-primary">
+        <span class="material-symbols-outlined text-headline-md" aria-hidden="true">person</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Profile</span>
+      </a>
+    </nav>
+  </div>
+
+
+</body></html>
+
+<!-- YATRA — Tour Itinerary -->
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YATRA — Tour Itinerary</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#142B4A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#EBF1FF',
+        'on-primary-container': '#021C3A',
+        'secondary': '#0062A1',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D0E4FF',
+        'on-secondary-container': '#001D35',
+        'sky-blue': '#2589D8',
+        'on-sky-blue': '#1D1D1D',
+        'accent': '#FF9F43',
+        'on-accent': '#142B4A',
+        'accent-container': '#FFEEE2',
+        'on-accent-container': '#4C2700',
+        'background': '#F5F7FA',
+        'on-background': '#191C1E',
+        'surface': '#F5F7FA',
+        'on-surface': '#191C1E',
+        'surface-container-lowest': '#FFFFFF',
+        'on-surface-container-lowest': '#191C1E',
+        'surface-container-low': '#EFF1F4',
+        'surface-container': '#E6E8EB',
+        'surface-container-high': '#E0E3E6',
+        'on-surface-variant': '#44474E',
+        'outline': '#74777E',
+        'outline-variant': '#D0D5DD',
+        'success': '#16A34A',
+        'on-success': '#272727',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#D97706',
+        'on-warning': '#2A2A2A',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'blocked': '#6B7280',
+        'on-blocked': '#FFFFFF',
+        'blocked-container': '#E5E7EB',
+        'on-blocked-container': '#374151',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '24px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Wix Madefor Display"', 'sans-serif'],
+        'headline': ['"Wix Madefor Display"', 'sans-serif'],
+        'title': ['"Instrument Sans"', 'sans-serif'],
+        'body': ['"Instrument Sans"', 'sans-serif'],
+        'label': ['"Instrument Sans"', 'sans-serif'],
+        'mono': ['"Spline Sans Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.2px', fontWeight: '500' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&amp;family=Spline+Sans+Mono:wght@500;600&amp;family=Wix+Madefor+Display:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-md mx-auto bg-surface flex flex-col pb-10" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top Header -->
+    <header class="bg-surface-container-lowest border-b border-outline-variant px-page-margin pt-4 pb-3 sticky top-0 z-20 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <a href="../admin-dashboard/AdminDashboard.html" aria-label="Back to dashboard" class="w-9 h-9 rounded-full bg-surface-container-low text-primary flex items-center justify-center">
+            <span class="material-symbols-outlined text-title-lg" aria-hidden="true">arrow_back</span>
+          </a>
+          <div>
+            <h1 data-design-text-token="title-md" class="font-headline text-title-md text-primary">Tour Route &amp; Itinerary</h1>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Saurashtra Darshan • 3 Days</span>
+          </div>
+        </div>
+        <a href="../live-bus-tracking/LiveBusTracking.html" data-design-text-token="label-sm" class="font-label text-label-sm px-3 py-1.5 rounded-md bg-primary-container text-primary">Live Map</a>
+      </div>
+
+      <!-- Day Selector Tabs -->
+      <div role="tablist" aria-label="Tour days" class="grid grid-cols-3 gap-1.5 p-1 bg-surface-container-low rounded-md">
+        <button role="tab" aria-selected="true" class="py-2 px-2 rounded-sm bg-primary text-on-primary shadow-sm">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Day 1 • 14 Dec</span>
+        </button>
+        <button role="tab" aria-selected="false" class="py-2 px-2 rounded-sm text-on-surface-variant hover:text-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Day 2 • 15 Dec</span>
+        </button>
+        <button role="tab" aria-selected="false" class="py-2 px-2 rounded-sm text-on-surface-variant hover:text-primary">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm">Day 3 • 16 Dec</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="px-page-margin pt-4 flex flex-col gap-4">
+      <!-- Route Progress Summary Card -->
+      <section class="bg-primary text-on-primary rounded-lg p-4 shadow-sm flex flex-col gap-2.5">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="title-md" class="font-headline text-title-md text-on-primary">Day 1 — Karjan to Bagdana</h2>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-accent tabular-nums">312 km</span>
+        </div>
+        <div class="w-full h-2 rounded-full bg-on-primary/20 overflow-hidden">
+          <div class="w-2/3 h-full bg-accent rounded-full"></div>
+        </div>
+        <div class="flex items-center justify-between">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container">2 of 4 stops completed</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-primary-container">ETA 04:30 PM</span>
+        </div>
+      </section>
+
+      <!-- Vertical Timeline -->
+      <section aria-label="Day 1 Stops" class="bg-surface-container-lowest rounded-lg p-4 shadow-sm border border-outline-variant/50 flex flex-col gap-5">
+        <!-- Stop 1: Completed -->
+        <div class="flex gap-3.5">
+          <div class="flex flex-col items-center">
+            <div class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">check</span>
+            </div>
+            <div class="w-0.5 flex-1 bg-success mt-1"></div>
+          </div>
+          <div class="pb-2 flex-1">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Karjan Chokdi (Start)</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-success-container tabular-nums">06:30 AM</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">Departed on time • 58 passengers boarded</p>
+          </div>
+        </div>
+
+        <!-- Stop 2: Completed -->
+        <div class="flex gap-3.5">
+          <div class="flex flex-col items-center">
+            <div class="w-7 h-7 rounded-full bg-success-container text-on-success-container flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">check</span>
+            </div>
+            <div class="w-0.5 flex-1 bg-sky-blue mt-1"></div>
+          </div>
+          <div class="pb-2 flex-1">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Bharuch Bypass Tea Halt</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-success-container tabular-nums">07:45 AM</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">48 km • 15 min tea &amp; freshen up break</p>
+          </div>
+        </div>
+
+        <!-- Stop 3: Upcoming (Next) -->
+        <div class="flex gap-3.5">
+          <div class="flex flex-col items-center">
+            <div class="w-7 h-7 rounded-full bg-accent text-on-accent flex items-center justify-center shrink-0 ring-4 ring-accent-container">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">directions_bus</span>
+            </div>
+            <div class="w-0.5 flex-1 bg-outline-variant mt-1"></div>
+          </div>
+          <div class="pb-2 flex-1">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Limbdi Highway Plaza</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-secondary tabular-nums">09:15 AM</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">185 km • Breakfast halt (40 mins)</p>
+          </div>
+        </div>
+
+        <!-- Stop 4: Destination -->
+        <div class="flex gap-3.5">
+          <div class="flex flex-col items-center">
+            <div class="w-7 h-7 rounded-full bg-surface-container-low text-primary flex items-center justify-center shrink-0 border border-outline-variant">
+              <span class="material-symbols-outlined text-title-sm" aria-hidden="true">flag</span>
+            </div>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <h3 data-design-text-token="title-sm" class="font-title text-title-sm text-primary">Bagdana Dham (Arrival)</h3>
+              <span data-design-text-token="label-sm" class="font-mono text-label-sm text-on-surface-variant tabular-nums">04:30 PM</span>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant mt-0.5">312 km • Dharamshala check-in &amp; evening darshan</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

@@ -1,6 +1,8 @@
 package com.yatra.app.navigation
 
 import androidx.activity.compose.BackHandler
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -8,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import kotlinx.coroutines.delay
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -28,6 +31,10 @@ import com.yatra.app.familybooking.presentation.FamilyBookingDetailsScreen
 import com.yatra.app.familybooking.presentation.FamilyBookingListScreen
 import com.yatra.app.familybooking.presentation.FamilyBookingUiState
 import com.yatra.app.familybooking.presentation.FamilyBookingViewModel
+import com.yatra.app.locationtracking.domain.LocationTrackingRules
+import com.yatra.app.locationtracking.presentation.LiveTrackingScreen
+import com.yatra.app.locationtracking.presentation.LiveTrackingViewModel
+import com.yatra.app.locationtracking.presentation.PassengerLocationSharingScreen
 import com.yatra.app.permissions.PermissionEvaluator
 import com.yatra.app.profile.presentation.UserProfileScreen
 import com.yatra.app.roles.UserRole
@@ -77,6 +84,7 @@ fun YatraRootNavHost(
     familyBookingRepository: FamilyBookingRepository? = null,
     seatPlannerRepository: SeatPlannerRepository? = null,
 ) {
+    val context = LocalContext.current.applicationContext
     val sessionViewModel: SessionViewModel = viewModel(
         factory = SessionViewModel.factory(authRepository, membershipRepository),
     )
@@ -98,6 +106,8 @@ fun YatraRootNavHost(
     val seatPlannerViewModel: SeatPlannerViewModel? = seatPlannerRepository?.let { repository ->
         viewModel(factory = SeatPlannerViewModel.factory(repository))
     }
+    val liveTrackingViewModel: LiveTrackingViewModel = viewModel()
+    val liveTrackingState by liveTrackingViewModel.uiState.collectAsStateWithLifecycle()
 
     val sessionState by sessionViewModel.uiState.collectAsStateWithLifecycle()
     var lastAuthorizedNonProfileRoute by rememberSaveable { mutableStateOf(YatraRoute.TourSelection) }
@@ -141,6 +151,20 @@ fun YatraRootNavHost(
     val authenticatedSession = (sessionState.authState as? AuthState.Authenticated)?.session
     val activeMembership = (sessionState.membershipResolution as? MembershipResolution.ActiveTourSelected)
         ?.activeMembership
+    val activeTour = (sessionState.membershipResolution as? MembershipResolution.ActiveTourSelected)
+        ?.activeTour
+
+    LaunchedEffect(activeTour?.startDate, activeTour?.endDate) {
+        liveTrackingViewModel.setTourWindow(
+            LocationTrackingRules.windowFromTourDates(activeTour?.startDate, activeTour?.endDate),
+        )
+    }
+    LaunchedEffect(liveTrackingViewModel) {
+        while (true) {
+            delay(30_000L)
+            liveTrackingViewModel.refreshWindow()
+        }
+    }
     LaunchedEffect(guardedRoute, authenticatedSession?.userId, activeMembership?.id) {
         if (guardedRoute == YatraRoute.FamilyBookingList ||
             guardedRoute == YatraRoute.FamilyBookingDetails
@@ -168,6 +192,8 @@ fun YatraRootNavHost(
             YatraRoute.FamilyBookingDetails -> onNavigate(YatraRoute.FamilyBookingList)
             YatraRoute.FamilyBookingList,
             YatraRoute.BusSeatPlanner,
+            YatraRoute.LiveTracking,
+            YatraRoute.PassengerLocationSharing,
             -> onNavigate(
                 NavigationGuard.defaultPostAuthDestination(sessionState.membershipResolution),
             )
@@ -373,6 +399,7 @@ fun YatraRootNavHost(
                         onLogout = onLogout,
                         onOpenFamilyBookings = { onNavigate(YatraRoute.FamilyBookingList) },
                         onOpenSeatPlanner = { onNavigate(YatraRoute.BusSeatPlanner) },
+                        onOpenLiveTracking = { onNavigate(YatraRoute.LiveTracking) },
                     )
                     UserRole.TEAM_MEMBER -> TeamDashboardScreen(
                         profile = auth.profile,
@@ -385,6 +412,7 @@ fun YatraRootNavHost(
                         onLogout = onLogout,
                         onOpenFamilyBookings = { onNavigate(YatraRoute.FamilyBookingList) },
                         onOpenSeatPlanner = { onNavigate(YatraRoute.BusSeatPlanner) },
+                        onOpenLiveTracking = { onNavigate(YatraRoute.LiveTracking) },
                     )
                     UserRole.DRIVER -> DriverDashboardScreen(
                         profile = auth.profile,
@@ -394,6 +422,7 @@ fun YatraRootNavHost(
                         onOpenProfile = onOpenProfile,
                         onSwitchTour = onSwitchTour,
                         onLogout = onLogout,
+                        onOpenLiveTracking = { onNavigate(YatraRoute.LiveTracking) },
                     )
                     UserRole.PASSENGER -> PassengerDashboardScreen(
                         profile = auth.profile,
@@ -403,6 +432,8 @@ fun YatraRootNavHost(
                         onOpenProfile = onOpenProfile,
                         onSwitchTour = onSwitchTour,
                         onLogout = onLogout,
+                        onOpenLiveTracking = { onNavigate(YatraRoute.LiveTracking) },
+                        onOpenLocationSharing = { onNavigate(YatraRoute.PassengerLocationSharing) },
                     )
                     UserRole.FAMILY_VIEWER -> FamilyDashboardScreen(
                         profile = auth.profile,
@@ -412,6 +443,7 @@ fun YatraRootNavHost(
                         onOpenProfile = onOpenProfile,
                         onSwitchTour = onSwitchTour,
                         onLogout = onLogout,
+                        onOpenLiveTracking = { onNavigate(YatraRoute.LiveTracking) },
                     )
                 }
             }
@@ -544,6 +576,50 @@ fun YatraRootNavHost(
                     onSetSeatBlocked = { _, _, _ -> },
                 )
             }
+        }
+
+        YatraRoute.LiveTracking -> {
+            val membership = activeMembership
+            LiveTrackingScreen(
+                tourName = activeTour?.name ?: membership?.tourName ?: "Selected tour",
+                startLocation = activeTour?.startLocation,
+                destination = activeTour?.destination,
+                role = membership?.role ?: UserRole.PASSENGER,
+                state = liveTrackingState,
+                onBack = {
+                    onNavigate(NavigationGuard.defaultPostAuthDestination(sessionState.membershipResolution))
+                },
+                onSelectBus = liveTrackingViewModel::selectBus,
+                onRequest3d = liveTrackingViewModel::request3dTilt,
+                onShow2d = liveTrackingViewModel::show2dMap,
+                onSetBusSharing = { enabled ->
+                    liveTrackingViewModel.setBusSharing(enabled)
+                },
+                onCallDriver = { phone ->
+                    if (!phone.isNullOrBlank()) {
+                        context.startActivity(
+                            Intent(Intent.ACTION_DIAL, Uri.parse("tel:$phone"))
+                                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
+                        )
+                    }
+                },
+            )
+        }
+
+        YatraRoute.PassengerLocationSharing -> {
+            PassengerLocationSharingScreen(
+                tourName = activeTour?.name ?: activeMembership?.tourName ?: "Selected tour",
+                state = liveTrackingState,
+                canStartSharing = LocationTrackingRules.isWindowOpen(
+                    liveTrackingState.trackingWindow,
+                    System.currentTimeMillis(),
+                ),
+                onBack = {
+                    onNavigate(NavigationGuard.defaultPostAuthDestination(sessionState.membershipResolution))
+                },
+                onStartSharing = { liveTrackingViewModel.startPassengerSharing() },
+                onStopSharing = liveTrackingViewModel::stopPassengerSharing,
+            )
         }
     }
 }

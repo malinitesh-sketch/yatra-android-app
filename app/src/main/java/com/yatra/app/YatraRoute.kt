@@ -21,7 +21,9 @@ enum class YatraRoute {
     FamilyDashboard,
     FamilyBookingList,
     FamilyBookingDetails,
-    BusSeatPlanner;
+    BusSeatPlanner,
+    LiveTracking,
+    PassengerLocationSharing;
 
     val isProtectedRoute: Boolean
         get() = when (this) {
@@ -46,6 +48,8 @@ enum class YatraRoute {
             FamilyBookingList,
             FamilyBookingDetails,
             BusSeatPlanner,
+            LiveTracking,
+            PassengerLocationSharing,
             -> true
         }
 

@@ -2,7 +2,12 @@ package com.yatra.app.ui.screens.dashboards
 
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.Button
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
 import com.yatra.app.auth.domain.model.UserProfile
 import com.yatra.app.tourselection.domain.model.Tour
 import com.yatra.app.tourselection.domain.model.TourMembership
@@ -17,12 +22,13 @@ fun FamilyDashboardScreen(
     onOpenProfile: () -> Unit,
     onSwitchTour: () -> Unit,
     onLogout: () -> Unit,
+    onOpenLiveTracking: () -> Unit = {},
 ) {
     val modules = listOf(
         DashboardModuleItem(
             title = "Live Bus Location & ETA",
             description = "Track the tour bus, current stop, next stop, and estimated arrival time.",
-            phaseLabel = "Planned for Phase 7 (Read-only)",
+            phaseLabel = "Phase 7 route preview available • live feed pending (Read-only)",
         ),
         DashboardModuleItem(
             title = "Approved Announcements & Emergency Alerts",
@@ -46,6 +52,12 @@ fun FamilyDashboardScreen(
         onSwitchTour = onSwitchTour,
         onLogout = onLogout,
     ) {
+        Button(
+            onClick = onOpenLiveTracking,
+            modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+        ) {
+            Text("Live Bus Location & ETA")
+        }
         Text(
             text = "Read-Only Family Portal",
             style = MaterialTheme.typography.titleLarge,

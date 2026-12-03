@@ -221,7 +221,7 @@ CREATE POLICY location_sessions_update_owner
     )
     WITH CHECK (
         owner_user_id = auth.uid()
-        AND public.yatra_can_manage_location_session(tour_id, subject_type, owner_user_id, bus_id)
+        AND public.yatra_can_manage_location_session(tour_id, subject_type, owner_user_id, bus_number)
     );
 
 DROP POLICY IF EXISTS location_updates_read_tour ON public.location_updates;

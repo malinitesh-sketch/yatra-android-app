@@ -168,6 +168,8 @@ Remaining:
 - 2026-12-03 - Phase 4 final `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS; 43 unit tests passed, zero failures/errors; debug APK generated.
 - 2026-12-03 - Phase 7 tracking UI/domain/navigation, passenger consent and auto-expiry tests, and idempotent location SQL/RLS added.
 - 2026-12-03 - Phase 7 `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS; 58 tests across 12 suites, zero failures/errors; debug APK assembled with Gradle 9.5 / AGP 9.3.3 / compileSdk 36 unchanged.
+- 2026-12-03 - Fixed Phase 7 location-session update policy to validate `bus_number` in both SQL copies; exact migration parity and trailing-whitespace checks passed.
+- 2026-12-03 - `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS after the SQL correction; all 58 JVM tests passed (Gradle 9.5 / AGP 9.3.3 / compileSdk 36 unchanged).
 
 ## Next Action
 

@@ -281,7 +281,10 @@ class SupabaseAuthRemoteDataSource(
             code == -1 -> AuthError.Network(message)
             code == 401 -> AuthError.SessionExpired("Your session has expired. Please sign in again.")
             lower.contains("not confirmed") || lower.contains("unverified") ->
-                AuthError.UserNotVerified(phone, "Please verify your mobile number with OTP before signing in.")
+                AuthError.UserNotVerified(
+                    phone,
+                    "Account is pending confirmation in Supabase Auth. Confirm the user or disable 'Confirm email' in Supabase settings.",
+                )
             lower.contains("otp") || lower.contains("token has expired") || lower.contains("invalid token") ->
                 AuthError.InvalidOtp(message)
             lower.contains("already registered") || lower.contains("already exists") ->

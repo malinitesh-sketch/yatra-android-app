@@ -4,6 +4,7 @@ import com.yatra.app.YatraRoute
 import com.yatra.app.auth.domain.model.AuthState
 import com.yatra.app.permissions.Permission
 import com.yatra.app.permissions.PermissionEvaluator
+import com.yatra.app.roles.UserRole
 import com.yatra.app.tourselection.domain.MembershipResolution
 import com.yatra.app.tourselection.domain.model.MembershipStatus
 
@@ -118,6 +119,43 @@ object NavigationGuard {
                 (PermissionEvaluator.canManageSeats(membership, membership.tourId) ||
                     PermissionEvaluator.hasPermission(membership, membership.tourId, Permission.SEAT_VIEW))
             return if (canOpenSeats) requestedRoute else defaultDestination
+        }
+
+        if (requestedRoute == YatraRoute.LiveTracking) {
+            val active = membershipResolution as? MembershipResolution.ActiveTourSelected
+                ?: return defaultDestination
+            val membership = active.activeMembership
+            val canView = membership.status == MembershipStatus.APPROVED &&
+                when (membership.role) {
+                    UserRole.SUPER_ADMIN,
+                    UserRole.DRIVER,
+                    UserRole.PASSENGER,
+                    UserRole.FAMILY_VIEWER,
+                    -> PermissionEvaluator.hasPermission(
+                        membership,
+                        membership.tourId,
+                        Permission.LOCATION_VIEW,
+                    )
+                    UserRole.TEAM_MEMBER -> PermissionEvaluator.hasPermission(
+                        membership,
+                        membership.tourId,
+                        Permission.LOCATION_VIEW,
+                    )
+                }
+            return if (canView) requestedRoute else defaultDestination
+        }
+
+        if (requestedRoute == YatraRoute.PassengerLocationSharing) {
+            val active = membershipResolution as? MembershipResolution.ActiveTourSelected
+                ?: return defaultDestination
+            val membership = active.activeMembership
+            val canShare = membership.role == UserRole.PASSENGER &&
+                PermissionEvaluator.hasPermission(
+                    membership,
+                    membership.tourId,
+                    Permission.LOCATION_SHARE,
+                )
+            return if (canShare) requestedRoute else defaultDestination
         }
 
         return defaultDestination

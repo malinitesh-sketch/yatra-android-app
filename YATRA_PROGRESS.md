@@ -2,13 +2,13 @@
 
 Project Status: IN PROGRESS
 
-Current Phase: PHASE 6 - INTERACTIVE 3D BUS INTERIOR VIEW (COMPLETE on branch `phase-6-seats-3d`)
+Current Phase: PHASE 7 - LIVE BUS TRACKING & CONSENT-BASED PASSENGER LOCATION (IN PROGRESS)
 
-Current Task: Review/merge `phase-6-seats-3d` into `main` and prepare Phase 7
+Current Task: Connect persistent GPS/location updates and family-view approval controls
 
 Last Updated: 2026-12-03
 
-Current Build Status: SUCCESS - Phase 6 verified; `testDebugUnitTest assembleDebug` passed (54 unit tests, 0 failures) on AGP 9.3.3 / Gradle 9.5
+Current Build Status: SUCCESS - Phase 7 `testDebugUnitTest assembleDebug` passed (58 tests, 0 failures) on AGP 9.3.3 / Gradle 9.5
 
 ## Phase Status
 
@@ -19,7 +19,7 @@ Current Build Status: SUCCESS - Phase 6 verified; `testDebugUnitTest assembleDeb
 - Phase 4 - Family booking and cash-only payments: COMPLETE (client UI, domain math, idempotent Supabase SQL/RLS, and unit tests verified; live Supabase verification pending deployment)
 - Phase 5 - 2D Bus Seat Planner & Reassignment Audit: COMPLETE (client UI, conflict-free engine, `can_manage_seats` gating, idempotent `supabase/phase5_seats.sql`, and unit tests verified; live Supabase verification pending deployment)
 - Phase 6 - Interactive 3D Bus Interior View: COMPLETE on branch `phase-6-seats-3d` (2D/3D toggle, interactive 3D cabin perspective, camera controls, low-memory 2D fallback, and 2D/3D state sync tests verified)
-- Phase 7 and later: NOT STARTED
+- Phase 7 - Live Bus Tracking & Opt-In Passenger Location: IN PROGRESS (screen/domain/navigation/SQL added; live GPS/backend integration and verification pending)
 
 ## Overall Progress
 
@@ -38,7 +38,8 @@ Current Build Status: SUCCESS - Phase 6 verified; `testDebugUnitTest assembleDeb
 - [x] Bus management
 - [x] 2D seat layout
 - [x] 3D bus interior
-- [ ] Live bus tracking
+- [x] Live bus tracking route preview and freshness display
+- [x] Passenger location consent and automatic tour-window expiry rules
 - [ ] Tour itinerary
 - [ ] Family portal
 - [ ] Notifications
@@ -48,6 +49,7 @@ Current Build Status: SUCCESS - Phase 6 verified; `testDebugUnitTest assembleDeb
 - [ ] Passenger dashboard
 - [ ] QR invitation
 - [ ] Supabase backend configuration, schema and RLS verification
+- [ ] Phase 7 GPS/Supabase service integration and live RLS deployment verification
 - [x] Client-side role-scoped permissions (not a security boundary)
 - [ ] Testing
 - [x] Phase 4 debug APK generation
@@ -85,6 +87,7 @@ Current Build Status: SUCCESS - Phase 6 verified; `testDebugUnitTest assembleDeb
 - Phase 2 remains PARTIAL until navigation/splash are exercised and layouts visually checked on Android hardware.
 - Phase 3 client implementation/build is COMPLETE; live auth/membership verification remains a backend deployment prerequisite.
 - Phase 4 implementation and build/test verification are COMPLETE; live Supabase migration/RLS verification remains pending.
+- Phase 7 UI/domain/navigation and idempotent SQL are implemented; the map clearly labels its illustrative route and markers because Maps, device GPS and Supabase location delivery are not configured.
 
 Remaining:
 - Run `connectedDebugAndroidTest` after an API 36 emulator or connected Android device is available.
@@ -94,14 +97,9 @@ Remaining:
 
 ## Pending Tasks
 
-1. Finish Phase 2 runtime UI tests and screen-size checks.
-2. Apply Phase 4 SQL and verify Supabase behavior; keep the verified build baseline unchanged.
-3. Implement organizer dashboard functionality and tour management.
-4. Implement passenger roster and additional management flows.
-5. Implement bus management and configurable seat layouts.
-6. Implement itinerary, location and route progress.
-7. Implement announcements, emergency notifications and role dashboards.
-8. Complete product testing, release verification and APK generation.
+1. Configure Android location permission/provider and Supabase location service; apply SQL in a non-production project and verify RLS.
+2. Implement passenger family-view approval management and connect persisted tracking data.
+3. Finish Phase 2 runtime UI tests, remaining tour/roster/itinerary/notification flows, and release verification.
 
 ## Bugs and Issues
 
@@ -168,13 +166,9 @@ Remaining:
 - 2026-12-03 - Instrumentation test compilation initially used unavailable `assertExists`; changed to `assertIsDisplayed`, then compilation succeeded.
 - 2026-12-03 - `aapt dump badging app\build\outputs\apk\debug\app-debug.apk` confirmed package name, label and SDK values.
 - 2026-12-03 - Phase 4 final `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS; 43 unit tests passed, zero failures/errors; debug APK generated.
+- 2026-12-03 - Phase 7 tracking UI/domain/navigation, passenger consent and auto-expiry tests, and idempotent location SQL/RLS added.
+- 2026-12-03 - Phase 7 `.\gradlew.bat testDebugUnitTest assembleDebug` SUCCESS; 58 tests across 12 suites, zero failures/errors; debug APK assembled with Gradle 9.5 / AGP 9.3.3 / compileSdk 36 unchanged.
 
 ## Next Action
 
-Provision an API 36 Android emulator or connect a device, then:
-
-1. Run `.\gradlew.bat connectedDebugAndroidTest`.
-2. Verify splash auto-navigation and Welcome-to-Login navigation.
-3. Inspect keyboard/inset behavior on compact and larger displays.
-4. Record runtime results in this tracker and the master context.
-5. After Phase 2 runtime checks, apply Phase 4 SQL to a non-production Supabase project; then proceed with the next approved feature branch.
+Provision a device and non-production Supabase project for GPS/RLS verification; connect persistent bus/passenger updates and passenger-approved family viewers.

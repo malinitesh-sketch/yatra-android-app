@@ -2,16 +2,16 @@
 
 ## LATEST HANDOVER
 
-- **Current phase:** PHASE 6 - INTERACTIVE 3D BUS INTERIOR VIEW (COMPLETE on branch `phase-6-seats-3d`)
-- **Last completed task:** Added top `2D View | 3D View` segmented toggle on `SeatPlannerScreen.kt`, interactive 3D perspective cabin stage (`BusInterior3DView.kt`) with front windshield + driver cockpit, center aisle, raised 3D seats with initials/avatars, camera rotate/zoom/reset controls & touch gestures, automatic low-memory fallback to 2D View, 2D/3D selection sync tests (`SeatPlanner3DStateTest`), and verified 54 passing JVM unit tests + debug APK.
-- **Current task:** Review/merge `phase-6-seats-3d` into `main`, then proceed to Phase 7 (Live Bus Tracking & Tour Itinerary).
-- **Build status:** SUCCESS - AGP 9.3.3 / Gradle 9.5 (`compileSdk = 36`); 54 JVM unit tests pass across 12 suites; debug APK built (`app/build/outputs/apk/debug/app-debug.apk`).
+- **Current phase:** PHASE 7 - LIVE BUS TRACKING & CONSENT-BASED PASSENGER LOCATION (IN PROGRESS)
+- **Last completed task:** Phase 6 interactive 3D seat view, followed by Phase 7 tracking UI/domain/navigation, consent rules, and location SQL/RLS source.
+- **Current task:** Connect persistent GPS/location updates and family-view approval controls; live services are not configured.
+- **Build status:** Phase 7 `testDebugUnitTest assembleDebug` SUCCESS on AGP 9.3.3 / Gradle 9.5; 58 JVM tests passed, zero failures/errors.
 - **Important blockers:**
-  - Supabase URL/key are not configured in `local.properties`; live backend SQL (`schema.sql`, `phase4_booking_payments.sql`, `phase5_seats.sql`) and RLS have not been exercised against a live Supabase instance.
+  - Supabase URL/key are not configured in `local.properties`; live backend SQL (`schema.sql`, `phase4_booking_payments.sql`, `phase5_seats.sql`, `phase7_location.sql`) and RLS have not been exercised against a live Supabase instance.
   - No Android emulator or connected device is available for runtime UI/instrumentation verification.
   - DNS access to `dl.google.com` may be unavailable; cached dependencies or working repository access are required.
   - SDK tooling prints a non-blocking SDK XML v4 compatibility warning.
-- **Exact next action:** Merge `phase-6-seats-3d` into `main` after review, then begin Phase 7 (Live Bus Tracking & Route Itinerary).
+- **Exact next action:** Configure device GPS and Supabase location delivery, apply the Phase 7 SQL in a non-production project, and verify RLS.
 
 ## 1. Project Overview
 
@@ -94,6 +94,7 @@ yatra/
 │       │   │   ├── auth/{data,domain,presentation}/
 │       │   │   ├── core/{config,di}/
 │   │   │   ├── familybooking/{data,domain,presentation}/
+│   │   │   ├── locationtracking/{domain,presentation}/
 │       │   │   ├── navigation/
 │       │   │   ├── permissions/
 │       │   │   ├── profile/presentation/
@@ -114,7 +115,7 @@ yatra/
 ├── .gitignore
 ├── YATRA_MASTER_CONTEXT.md
 ├── YATRA_PROGRESS.md
-├── supabase/{schema.sql,phase4_booking_payments.sql}
+├── supabase/{schema.sql,phase4_booking_payments.sql,phase5_seats.sql,phase7_location.sql}
 ├── YATRA_CHANGELOG.md
 ├── DEsign/
 └── planing/
@@ -192,12 +193,17 @@ Planned entities:
 - `routes`
 - `route_stops`
 - `location_updates`
+- `location_sessions`
 - `notifications`
 - `notification_recipients`
 - `invite_tokens`
 - `audit_logs`
 
 Phase 4 SQL source now creates/updates `families`, `bookings`, `booking_passengers`, `payments` and immutable `audit_logs`, with payment rollups, audit triggers and RLS. The files have not been applied to a live Supabase project; live schema/RLS validation remains pending.
+
+Phase 7 adds `location_sessions` and `location_updates`. Bus updates are tour-member scoped; passenger updates require explicit sharing consent and are limited to the passenger, approved organizers/team members and passenger-approved family viewers. `supabase/phase7_location.sql` is mirrored in the consolidated `supabase/schema.sql`. Apply after the existing tour-membership and bus migrations, then verify RLS in a non-production Supabase project.
+
+Phase 7 build and unit tests pass. Location display is still an explicitly labeled route preview with illustrative markers: device GPS permission/provider, foreground location collection, Supabase upload/realtime, and actual map tiles are not implemented/configured.
 
 ## 11. Authentication and Permission Model
 
@@ -238,6 +244,7 @@ Phase 4 SQL source now creates/updates `families`, `bookings`, `booking_passenge
 - Family viewers cannot see private passenger records or payments.
 - Stale GPS must not be shown as live.
 - Passenger sharing may be stopped at any time and must honor the tour period.
+- Passenger location remains private unless that passenger opts in and explicitly approves family viewers.
 - GPS suggestions do not complete a route stop; an authorized person must confirm it.
 - Push notifications are not guaranteed emergency delivery; in-app status is retained.
 
@@ -250,8 +257,8 @@ Phase 4 SQL source now creates/updates `families`, `bookings`, `booking_passenge
 4. Family booking and cash-only payments - **COMPLETE** (implementation and 43 unit tests/debug build verified; live Supabase validation pending)
 5. Admin and tour management - pending
 6. Passenger and family management - pending
-7. Bus and seat management - pending
-8. Map and itinerary - pending
+7. Live bus tracking and consent-based passenger location - **IN PROGRESS** (tour-scoped UI/domain/navigation and RLS source; device GPS and live service configuration pending)
+8. Map and itinerary enhancements - pending
 9. Communication - pending
 10. Role dashboards - pending
 11. Backend integration - pending
@@ -267,14 +274,16 @@ Phase 4 SQL source now creates/updates `families`, `bookings`, `booking_passenge
 - Phase 3 client foundations: authentication/session flows, OTP and recovery screens, membership approval routing, tour-scoped permission evaluation and five role dashboards.
 - Keystore-backed encrypted session storage; session and role state are not treated as server-side authorization.
 - Phase 4 family booking list/detail, manual offline payments, booking math, permission gating, SQL source, 43 passing JVM tests and debug APK build.
+- Phase 7 tracking route preview, freshness rules, consent/expiry domain rules, role-aware route gating, and idempotent location SQL source are implemented; live GPS/network delivery is not configured.
 
 ### In Progress
 - Phase 2 runtime navigation/screen verification on Android hardware.
 - Deployment-time Supabase migration/RLS verification for Phase 3 and Phase 4.
+- Phase 7 device/backend integration; Maps, Supabase and Android location services remain unconfigured.
 
 ### Pending
 - Supabase configuration and live phone/OTP/recovery, migration, payment trigger, audit and RLS validation.
-- Admin, tour, passenger, bus, seat, map, itinerary, notification and role-specific screens.
+- Admin, tour, passenger, bus, seat, itinerary, notification and remaining role-specific screens.
 - Device/backend testing and release APK generation.
 
 ## 16. Build and Test Instructions
@@ -305,7 +314,9 @@ Before any build:
 - Firebase: NOT CONFIGURED
 - Google Maps: NOT CONFIGURED
 - Android location services: NOT CONFIGURED
-- Phase 4 schema/RLS source: created in `supabase/schema.sql` and `supabase/phase4_booking_payments.sql`, but NOT applied or live-verified.
+- Phase 4 and Phase 5 schema/RLS sources are not applied or live-verified.
+- Phase 7 `location_sessions` / `location_updates` SQL and RLS are mirrored in `supabase/phase7_location.sql` and `supabase/schema.sql`; not applied or live-verified.
+- Google Maps, Android location permissions/GPS upload, and Supabase location delivery are not configured. The Phase 7 map is an explicitly labeled 2D route preview; illustrative marker positions are never presented as live coordinates.
 
 No secrets or service-role keys belong in source code or documentation.
 

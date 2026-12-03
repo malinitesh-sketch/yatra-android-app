@@ -27,6 +27,8 @@ class YatraRouteTest {
         assertEquals(YatraRoute.PassengerDashboard, YatraRoute.dashboardForRole(UserRole.PASSENGER))
         assertEquals(YatraRoute.FamilyDashboard, YatraRoute.dashboardForRole(UserRole.FAMILY_VIEWER))
         assertTrue(YatraRoute.AdminDashboard.isProtectedRoute)
+        assertTrue(YatraRoute.LiveTracking.isProtectedRoute)
+        assertTrue(YatraRoute.PassengerLocationSharing.isProtectedRoute)
         assertFalse(YatraRoute.Login.isProtectedRoute)
     }
 }

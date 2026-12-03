@@ -5,6 +5,7 @@ import com.yatra.app.auth.domain.model.AuthSession
 import com.yatra.app.auth.domain.model.AuthState
 import com.yatra.app.auth.domain.model.UserProfile
 import com.yatra.app.auth.domain.model.VerificationFlow
+import com.yatra.app.permissions.Permission
 import com.yatra.app.roles.UserRole
 import com.yatra.app.tourselection.domain.MembershipResolution
 import com.yatra.app.tourselection.domain.model.MembershipStatus
@@ -31,6 +32,7 @@ class NavigationGuardTest {
         status: MembershipStatus = MembershipStatus.APPROVED,
         canRecordPayments: Boolean = false,
         canManageSeats: Boolean = false,
+        permissions: Set<Permission> = emptySet(),
     ): MembershipResolution.ActiveTourSelected {
         val membership = TourMembership(
             id = "m-1",
@@ -41,6 +43,7 @@ class NavigationGuardTest {
             status = status,
             canRecordPayments = canRecordPayments,
             canManageSeats = canManageSeats,
+            assignedPermissions = permissions,
         )
         return MembershipResolution.ActiveTourSelected(
             activeMembership = membership,
@@ -65,6 +68,8 @@ class NavigationGuardTest {
             YatraRoute.FamilyBookingList,
             YatraRoute.FamilyBookingDetails,
             YatraRoute.BusSeatPlanner,
+            YatraRoute.LiveTracking,
+            YatraRoute.PassengerLocationSharing,
         )
         protected.forEach { route ->
             val resolved = NavigationGuard.resolveAuthorizedRoute(
@@ -206,6 +211,77 @@ class NavigationGuardTest {
                 YatraRoute.BusSeatPlanner,
                 auth,
                 activeResolution(UserRole.DRIVER),
+                1_000L,
+            ),
+        )
+    }
+
+    @Test
+    fun liveTrackingIsAvailableToApprovedTourRolesButTeamRequiresPermission() {
+        val auth = AuthState.Authenticated(validSession, profile)
+        listOf(
+            UserRole.SUPER_ADMIN,
+            UserRole.DRIVER,
+            UserRole.PASSENGER,
+            UserRole.FAMILY_VIEWER,
+        ).forEach { role ->
+            assertEquals(
+                YatraRoute.LiveTracking,
+                NavigationGuard.resolveAuthorizedRoute(
+                    YatraRoute.LiveTracking,
+                    auth,
+                    activeResolution(role),
+                    1_000L,
+                ),
+            )
+        }
+        assertEquals(
+            YatraRoute.TeamDashboard,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.LiveTracking,
+                auth,
+                activeResolution(UserRole.TEAM_MEMBER),
+                1_000L,
+            ),
+        )
+        assertEquals(
+            YatraRoute.LiveTracking,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.LiveTracking,
+                auth,
+                activeResolution(UserRole.TEAM_MEMBER, permissions = setOf(Permission.LOCATION_VIEW)),
+                1_000L,
+            ),
+        )
+    }
+
+    @Test
+    fun onlyPassengersCanOpenPassengerSharingAndOnlyWithSharePermission() {
+        val auth = AuthState.Authenticated(validSession, profile)
+        assertEquals(
+            YatraRoute.PassengerLocationSharing,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.PassengerLocationSharing,
+                auth,
+                activeResolution(UserRole.PASSENGER),
+                1_000L,
+            ),
+        )
+        assertEquals(
+            YatraRoute.FamilyDashboard,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.PassengerLocationSharing,
+                auth,
+                activeResolution(UserRole.FAMILY_VIEWER),
+                1_000L,
+            ),
+        )
+        assertEquals(
+            YatraRoute.TeamDashboard,
+            NavigationGuard.resolveAuthorizedRoute(
+                YatraRoute.PassengerLocationSharing,
+                auth,
+                activeResolution(UserRole.TEAM_MEMBER),
                 1_000L,
             ),
         )

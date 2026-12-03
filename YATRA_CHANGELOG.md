@@ -101,7 +101,6 @@ All meaningful development tasks and changes are recorded chronologically in thi
 - **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3; `app/build/outputs/apk/debug/app-debug.apk` built).
 - **Test Result:** 50 JVM unit tests passed across 11 test suites (0 failures, 0 errors, 0 skipped), including 6 new `SeatPlannerEngineTest` cases plus new `PermissionEvaluatorTest` and `NavigationGuardTest` cases.
 
-
 ---
 
 ## [PHASE 6] - 2026-12-03
@@ -129,3 +128,20 @@ All meaningful development tasks and changes are recorded chronologically in thi
   - Tapping any 3D seat opens the shared `SeatInspectorSheetContent` bottom sheet.
 - **Build Result:** SUCCESS (`.\gradlew.bat testDebugUnitTest assembleDebug` on Gradle 9.5 / AGP 9.3.3, `compileSdk = 36`; `app/build/outputs/apk/debug/app-debug.apk` built).
 - **Test Result:** 54 JVM unit tests passed across 12 test suites (0 failures, 0 errors, 0 skipped), including 3 new `SeatPlanner3DStateTest` cases for 2D/3D selection sync, camera bounds/reset, and low-memory 2D fallback.
+
+---
+
+## [PHASE 7] - 2026-12-03
+
+- **Task ID:** PHASE 7 LIVE BUS TRACKING & OPT-IN PASSENGER LOCATION
+- **Task Name:** Add multi-bus 2D route tracking preview, freshness/consent domain rules, role-aware navigation and tour-scoped location RLS.
+- **Files Created:** `app/src/main/java/com/yatra/app/locationtracking/domain/LocationTrackingRules.kt`, `app/src/main/java/com/yatra/app/locationtracking/presentation/LiveTrackingViewModel.kt`, `LiveTrackingScreen.kt`, `PassengerLocationSharingScreen.kt`, `app/src/test/java/com/yatra/app/locationtracking/domain/LocationTrackingRulesTest.kt`, `supabase/phase7_location.sql`.
+- **Files Modified:** `YatraRoute.kt`, `navigation/NavigationGuard.kt`, `navigation/YatraNavigation.kt`, role dashboard screens, `ui/screens/PlaceholderScreen.kt`, `YatraRouteTest.kt`, `NavigationGuardTest.kt`, `supabase/schema.sql`, `YATRA_MASTER_CONTEXT.md`, `YATRA_PROGRESS.md`.
+- **Implementation Details:**
+  - Added distinct bus marker colors, route/stop preview, bus switcher, selected-bus details, freshness labels, and 2D fallback when Maps/3D configuration is unavailable. Marker positions are explicitly illustrative; unknown or stale GPS is never labeled live.
+  - Added passenger opt-in/stop controls, tour-window gating and auto-expiry rules, plus pure role/tour/privacy filtering for bus and passenger locations.
+  - Added protected LiveTracking and PassengerLocationSharing routes. Family members can open bus tracking; passenger location visibility requires active sharing plus explicit family approval or authorized organizer/team access.
+  - Added idempotent `location_sessions` / `location_updates` SQL and RLS policies in the migration and consolidated schema.
+- **Integration Limitations:** Supabase credentials, Android GPS permission/provider, Google Maps key/SDK, and live location upload/realtime service are not configured. UI/domain consent state is local and is not a substitute for server persistence or an active GPS foreground service. Live backend/RLS behavior remains unverified.
+- **Build Result:** SUCCESS - `.\gradlew.bat testDebugUnitTest assembleDebug` completed on Gradle 9.5 / AGP 9.3.3 / compileSdk 36.
+- **Test Result:** 58 JVM tests across 12 suites passed, zero failures/errors. Added focused freshness labels, consent/expiry, tour-scoped access, role-filtering and navigation cases.
